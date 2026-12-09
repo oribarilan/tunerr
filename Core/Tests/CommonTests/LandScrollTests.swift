@@ -1,5 +1,6 @@
 import Conductor
 import Foundation
+import TestSupport
 import Testing
 
 @testable import Common
@@ -101,7 +102,7 @@ private func clock(width: Double = 393, moving: Bool = true) -> DetailClock {
     #expect(clock().scrollCopies(of: placed) == -1...1)
 }
 
-@Test func theTrainRidesPaceFollowsItsSectionAndTheSpeedDial() throws {
+@Test(.needsRecordings) func theTrainRidesPaceFollowsItsSectionAndTheSpeedDial() throws {
     let train = try bundledScene("train")
     let pace = { (section: String, user: Double) in
         LandPace(scene: train, section: section, userDials: ["speed": user]).factor
@@ -115,7 +116,7 @@ private func clock(width: Double = 393, moving: Bool = true) -> DetailClock {
     #expect(abs(pace("cruising", 0) - 0.4) < 1e-9)
 }
 
-@Test func aSceneWithNoSpeedDialHasTheArtsOwnPace() throws {
+@Test(.needsRecordings) func aSceneWithNoSpeedDialHasTheArtsOwnPace() throws {
     let forest = try bundledScene("forest")
     let section = try #require(forest.sections.first).id
 
@@ -123,7 +124,7 @@ private func clock(width: Double = 393, moving: Bool = true) -> DetailClock {
 }
 
 @MainActor
-@Test(.enabled(if: hasAudioOutput, "Needs an audio output device"))
+@Test(.needsRecordings, .enabled(if: hasAudioOutput, "Needs an audio output device"))
 func thePlayersLandPaceFollowsTheSpeedDial() async throws {
     let player = try await ScenePlayer.load(
         file: scenesFolder.appending(path: "train.json"), audioFolder: repo.appending(path: "Resources/Audio/train"))
@@ -136,7 +137,7 @@ func thePlayersLandPaceFollowsTheSpeedDial() async throws {
 }
 
 @MainActor
-@Test(.enabled(if: hasAudioOutput, "Needs an audio output device"))
+@Test(.needsRecordings, .enabled(if: hasAudioOutput, "Needs an audio output device"))
 func thePlayersLandPaceFollowsTheSection() async throws {
     let player = try await ScenePlayer.load(
         file: scenesFolder.appending(path: "train.json"), audioFolder: repo.appending(path: "Resources/Audio/train"))
