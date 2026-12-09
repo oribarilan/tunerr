@@ -82,10 +82,13 @@ final class SettingsUITests: XCTestCase {
         setShowTestPanel(on: false)
     }
 
-    func testAboutShowsTheVersionTheNotAMedicalDeviceLineAndTheFreesoundCredit() {
+    func testAboutShowsTheNameTheVersionTheNotAMedicalDeviceLineAndTheFreesoundCredit() {
         openSettings()
         app.buttons["about"].tap()
         XCTAssertTrue(app.navigationBars["About"].waitForExistence(timeout: 2))
+        // The name and its line are one header, so VoiceOver reads the line once.
+        let name = app.descendants(matching: .any)["appName"]
+        XCTAssertEqual(name.label, "Tunerr, Silence is overrated.")
         let version = app.descendants(matching: .any)["version"]
         XCTAssertTrue(version.exists)
         XCTAssertTrue("\(version.label) \(version.value ?? "")".contains("1.0.0 (1)"), version.debugDescription)
@@ -97,10 +100,11 @@ final class SettingsUITests: XCTestCase {
             "Tunerr plays sounds for relaxing, focusing and sleeping. It is not a medical device and does not "
             + "diagnose or treat any condition."
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", line)).firstMatch.exists)
-        // The credit is the last line of About.
+        // The credit is the last line of About. The query lists the header's two texts last, so it goes by place.
         let texts = app.collectionViews.firstMatch.staticTexts.allElementsBoundByIndex
-        XCTAssertEqual(texts.last?.identifier, "freesoundCredit")
-        XCTAssertEqual(texts.last?.label, "Sounds from the Freesound community")
+        let last = texts.max { $0.frame.maxY < $1.frame.maxY }
+        XCTAssertEqual(last?.identifier, "freesoundCredit")
+        XCTAssertEqual(last?.label, "Sounds from the Freesound community")
     }
 
     // MARK: Helpers
