@@ -1,4 +1,5 @@
 import AVFoundation
+import Synchronization
 
 @testable import Conductor
 @testable import Renderer
@@ -148,10 +149,23 @@ func brightness(_ samples: ArraySlice<Float>) -> Double {
 
 func gain(db: Double) -> Double { pow(10, db / 20) }
 
+/// The real time to wait for new schedules before a render. On a loaded machine that runs the tests on its slow cores,
+/// 100 µs still let a few notes in 3000 come late and 500 µs let none; this is twice that.
+private let scheduleWaitSeconds = 0.001
+
+private struct ScheduleMark: Equatable {
+    var ends: [Double]
+    var sampleTime: AVAudioFramePosition
+}
+
+/// The mark after each renderer's last render.
+private let scheduleMarks = Mutex<[ObjectIdentifier: ScheduleMark]>([:])
+
 extension SceneRenderer {
     /// Renders in 10 ms blocks, and steps the ramps before each block as the timer does. With `stepEvery` above 1,
     /// the ramps step only before every that many blocks, as a late timer does in real time.
     func render(seconds: Double, into output: inout Output, stepEvery: Int = 1) throws {
+        waitForNewSchedules()
         let block = AVAudioFrameCount(outputRate / 100)
         let buffer = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: block)!
         for index in 0..<Int((seconds * 100).rounded()) {
@@ -161,6 +175,24 @@ extension SceneRenderer {
             output.left += UnsafeBufferPointer(start: buffer.floatChannelData![0], count: Int(block))
             output.right += UnsafeBufferPointer(start: buffer.floatChannelData![1], count: Int(block))
         }
+        scheduleMarks.withLock { $0[ObjectIdentifier(self)] = scheduleMark }
+    }
+
+    /// A buffer scheduled on a playing player goes to the render side through a background queue of AVFoundation, a
+    /// short real time later. Offline renders run far faster than real time, so a render could pass the note's time
+    /// first and play the note late or not at all. When something was scheduled since the last render, this waits
+    /// the real time that the queue needs, as real-time playback gives it with its lookahead.
+    private func waitForNewSchedules() {
+        guard scheduleMarks.withLock({ $0[ObjectIdentifier(self)] }) != scheduleMark else { return }
+        Thread.sleep(forTimeInterval: scheduleWaitSeconds)
+    }
+
+    /// Each schedule changes the end of its voice. A restart of the engine, after which the held notes are scheduled
+    /// again, sets the engine's sample time back to 0.
+    private var scheduleMark: ScheduleMark {
+        ScheduleMark(
+            ends: events.keys.sorted().flatMap { events[$0]!.voices.map(\.busyUntil) },
+            sampleTime: engine.manualRenderingSampleTime)
     }
 
     /// How many loops the bed holds in memory.
