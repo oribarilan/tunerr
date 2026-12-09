@@ -1,0 +1,4 @@
+# Exceptions to the personal path checks of scripts/check-public.sh, one on each line as "<full commit sha> <path>".
+# An entry exempts the path findings of that one file in that one commit. "<full commit sha> commit-message" exempts
+# the path findings of that commit's message. An entry never exempts an email, the team id, a private string, a secret
+# or a file check.

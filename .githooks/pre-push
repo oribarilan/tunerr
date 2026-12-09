@@ -1,0 +1,29 @@
+#!/bin/sh
+# Stops a push when swift-format finds a problem, a Swift file is over 700 lines, or the pre-publish scan finds
+# something in the pushed commits. It also reminds, without a stop, when .private/ has work to commit or push.
+# Turn it on once after cloning: git config core.hooksPath .githooks
+# The lint and the line count check the files in the working tree, so commit or stash other changes first.
+
+# git gives the pushed refs on stdin; the scan reads them after the lint.
+refs=$(cat)
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# A reminder only, never a stop: .private/ of the main checkout is the checkout of tunerr-private, which the owner
+# commits and pushes on its own. The GIT_* variables of this push must not reach the git calls on that checkout.
+private="$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.private"
+if [ -e "$private/.git" ]; then
+    pgit() { env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_OBJECT_DIRECTORY git -C "$private" "$@"; }
+    if [ -n "$(pgit status --porcelain 2>/dev/null)" ]; then
+        echo "pre-push: reminder: $private has uncommitted changes. Commit and push tunerr-private there." >&2
+    fi
+    if [ -n "$(pgit log --oneline --branches --not --remotes 2>/dev/null)" ]; then
+        echo "pre-push: reminder: $private has commits that are not pushed. Push tunerr-private there." >&2
+    fi
+fi
+
+# The lint and the 700-line check, the same script that CI runs.
+scripts/check-swift.sh || exit 1
+
+# Checks each pushed commit that the remote does not have yet. See scripts/check-public.sh.
+printf '%s\n' "$refs" | scripts/check-public.sh --push "$1" "$2" || exit 1

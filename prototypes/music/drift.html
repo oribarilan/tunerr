@@ -1,0 +1,555 @@
+<title>Tunerr Drift</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same app shell as the Techno and Forest prototypes, without step strips: transport, scene state, one row per element. */
+:root {
+  --bg: #eeedf1;
+  --surface: #f9f8fb;
+  --ink: #1f1e27;
+  --muted: #615e6f;
+  --line: #d6d4de;
+  --accent: #574c88;
+  --signal: #b0622f;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121118; --surface: #1b1a23; --ink: #e6e4ee; --muted: #9b98a8;
+    --line: #2d2b38; --accent: #a99bdc; --signal: #e59b6a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121118; --surface: #1b1a23; --ink: #e6e4ee; --muted: #9b98a8;
+  --line: #2d2b38; --accent: #a99bdc; --signal: #e59b6a;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-direction: column; gap: 2px; padding-block: 4px 6px; }
+.wordmark { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.transport { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; padding: 16px; }
+#play {
+  width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: var(--surface);
+  display: grid; place-items: center; cursor: pointer; grid-row: span 2;
+}
+#play svg { width: 26px; height: 26px; fill: currentColor; }
+.tline { display: flex; align-items: center; gap: 10px; }
+.tline label { font-size: 13px; color: var(--muted); min-width: 52px; }
+.status { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; height: 28px; }
+.lab-e { margin-left: auto; font-size: 12px; color: var(--muted); }
+.energy { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; flex: none; }
+#energy-bar { display: block; height: 100%; width: 30%; background: var(--signal); transition: width .8s; }
+.scene { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.srow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.srow .lab { color: var(--muted); font-size: 13px; min-width: 58px; }
+.scene-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.heard { font-size: 14px; flex: 1; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 13px var(--mono); padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.layers { display: flex; flex-direction: column; }
+.layer { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.layer:first-child { border-top: 0; }
+.lhead { display: flex; align-items: center; gap: 10px; }
+.name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 104px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; transition: background .6s, transform .6s; }
+.dot.on { background: var(--signal); transform: scale(1.5); transition: none; }
+.kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 74px; text-align: right; }
+.kind.rest { color: var(--signal); }
+.more { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 14px; flex: none; }
+.more[aria-expanded="true"] { background: var(--bg); }
+.detail { display: grid; grid-template-columns: 84px 1fr 86px; gap: 6px 10px; align-items: center; font-size: 13px; }
+.detail[hidden] { display: none; }
+.detail .lab { color: var(--muted); }
+.readout { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.mix { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.mix h2 { font-family: var(--display); font-size: 17px; margin: 0; font-weight: 500; }
+.mix p { margin: 0; color: var(--muted); font-size: 13px; }
+#mixcode { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; user-select: all; }
+#copy { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dot, .dot.on, #energy-bar { transition: none; transform: none; } }
+@media (max-width: 420px) {
+  h1 { font-size: 34px; }
+  .name { min-width: 88px; }
+  .kind { min-width: 0; }
+  .detail { grid-template-columns: 72px 1fr 74px; }
+}
+.skip { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 5px 11px; font: 500 13px var(--body); cursor: pointer; }
+</style>
+
+<main>
+  <header>
+    <span class="wordmark">Tunerr · prototype</span>
+    <h1>Drift</h1>
+    <p class="sub">Generated live, with nothing recorded. Slow pads over a drone on the root and fifth, with far-off bells and a high shimmer. The harmony shifts every few minutes, and the piece moves through rising, open, deep and still spells.</p>
+  </header>
+
+  <section class="card transport" aria-label="Playback">
+    <button id="play" aria-label="Play">
+      <svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <div class="tline"><label for="master">Volume</label><input id="master" type="range" min="0" max="100" value="75"></div>
+    <div class="tline"><span class="status" id="status">Tap play</span><span class="lab-e">Energy</span><span class="energy" aria-hidden="true"><span id="energy-bar"></span></span></div>
+  </section>
+
+  <section class="card scene" aria-label="Scene">
+    <div class="srow"><span class="lab">Purpose</span>
+      <span class="seg" role="group" aria-label="Purpose">
+        <button id="p-relax" aria-pressed="true">Relax</button><button id="p-focus" aria-pressed="false">Focus</button><button id="p-sleep" aria-pressed="false">Sleep</button>
+      </span>
+      <label class="toggle" for="fast"><input id="fast" type="checkbox"> Fast-forward (test)</label>
+      <button class="skip" id="skip" type="button">Next section</button>
+    </div>
+    <div class="srow"><span class="lab">Now</span><span class="scene-name" id="scene-name">Rising</span><span class="status" id="scene-info">starts when you play</span></div>
+    <div class="srow"><span class="lab">Heard</span><span class="heard" id="happening">Nothing yet</span></div>
+  </section>
+
+  <section class="card layers" id="layers" aria-label="Elements"></section>
+
+  <section class="card mix" aria-label="Your mix">
+    <h2>Your mix</h2>
+    <p>Paste this back into the chat so I know what you changed.</p>
+    <div id="mixcode"></div>
+    <button id="copy">Copy mix</button>
+  </section>
+
+  <p class="note">Every sound is synthesized in your browser. No sound on iPhone? Turn off silent mode. Playback stops when the screen locks.</p>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = ([a, b]) => a + R() * (b - a);
+const dbToGain = db => Math.pow(10, db / 20);
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const NOTE = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+
+// Chord qualities: pad voicing above the pad root, and the pentatonic the bells use over it.
+const QUAL = {
+  sus2: { label: "sus2", pad: [0, 7, 12, 14, 19], scale: [0, 2, 5, 7, 9] },
+  add9: { label: "add9", pad: [0, 7, 14, 16, 19], scale: [0, 2, 4, 7, 9] },
+  maj7: { label: "maj7", pad: [0, 7, 11, 14, 16], scale: [0, 2, 4, 7, 9] },
+  m9:   { label: "m9",   pad: [0, 7, 10, 14, 15], scale: [0, 3, 5, 7, 10] },
+  m11:  { label: "m11",  pad: [0, 7, 10, 15, 17], scale: [0, 3, 5, 7, 10] },
+};
+let chord = { root: 38, q: "sus2" }; // root is the drone note, A1 (33) to G♯2 (44)
+const chordName = c => `${NOTE[c.root % 12]}${QUAL[c.q].label}`;
+
+const ELS = [
+  { id: "pad", name: "Pads", vol: 0.6, amount: 0.45, dist: 0.5, gain: 4, labels: ["Movement", "Space"] },
+  { id: "drone", name: "Drone", vol: 0.55, amount: 0.5, dist: 0.3, gain: 0.7, labels: ["Fifth", "Space"] },
+  { id: "bells", name: "Bells", vol: 0.5, amount: 0.4, dist: 0.5, gain: 5, labels: ["How often", "Distance"], events: true },
+  { id: "shimmer", name: "Shimmer", vol: 0.4, amount: 0.5, dist: 0.6, gain: 6, labels: ["Sparkle", "Haze"] },
+].map(e => ({ ...e, wiggleAt: 0, secDb: 0 }));
+const E = Object.fromEntries(ELS.map(e => [e.id, e]));
+
+// Each Section sets an energy level, a level offset per element (dB) and how often the bells ring.
+const SECTIONS = {
+  rising: { label: "Rising", energy: 0.6,  bells: 0.7, db: { pad: 0, drone: -2, bells: -4, shimmer: -6 },  note: "The pads swell and the light comes up", next: ["open", "open", "deep"] },
+  open:   { label: "Open",   energy: 0.8,  bells: 1.4, db: { pad: 0, drone: -3, bells: 0, shimmer: 0 },    note: "The sound opens wide and the bells come out", next: ["still", "deep", "rising"] },
+  deep:   { label: "Deep",   energy: 0.35, bells: 0.5, db: { pad: -4, drone: 3, bells: -6, shimmer: -30 }, note: "It sinks to the drone and the shimmer fades", next: ["still", "rising", "open"] },
+  still:  { label: "Still",  energy: 0.12, bells: 0.3, db: { pad: -8, drone: -1, bells: -6, shimmer: -14 }, note: "Everything goes still, with a far bell now and then", next: ["rising", "deep"] },
+};
+// Focus keeps changes small and slow. Sleep only winds down: deep, then still, softer and darker over 30 minutes.
+const PURPOSES = {
+  relax: { scale: 1,   allow: null, slow: 1,   move: 1,   start: "rising" },
+  focus: { scale: 0.4, allow: ["rising", "open", "still"], slow: 1.6, move: 0.5, start: "open" },
+  sleep: { scale: 0.7, allow: ["deep", "still"], slow: 1.3, move: 0.6, start: "deep" },
+};
+const SLEEP_DB = { pad: 6, drone: 4, bells: 10, shimmer: 20 };
+let purpose = "relax", energy = 0.4;
+const scene = { name: "rising", until: 0, chordAt: 0, settle: 0, sleepStart: null };
+const ff = () => $("#fast").checked;
+const settle = () => (purpose === "sleep" ? scene.settle : 0);
+
+let ctx, master, bus, tone, sleepG, reverb, playing = false, started = false, lastCtl = 0;
+const grp = { pad: null, drone: null, shimmer: null };
+const bellState = { nextAt: 0, idx: 4, lastAt: -99 };
+const ui = [];
+
+// ---------- audio graph ----------
+// Each element has two level chains (dry to the bus, wet to the reverb) so per-voice distance can set its own reverb send.
+function levelChain(dest) {
+  const vol = ctx.createGain(), sec = ctx.createGain(), wig = ctx.createGain();
+  vol.connect(sec); sec.connect(wig); wig.connect(dest);
+  return { vol, sec, wig };
+}
+const setLevel = (e, k, v, tc) => { for (const c of [e.dry, e.wet]) c[k].gain.setTargetAtTime(v, ctx.currentTime, tc); };
+function initAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (x) {}
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.03; comp.release.value = 0.4;
+  comp.connect(master);
+  sleepG = ctx.createGain(); sleepG.connect(comp);
+  tone = ctx.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 18000; tone.Q.value = 0.5; tone.connect(sleepG);
+  bus = ctx.createGain(); bus.gain.value = 2; bus.connect(tone);
+  reverb = ctx.createConvolver(); reverb.buffer = longImpulse(9, 6.5);
+  const wet = ctx.createGain(); wet.gain.value = 0.8; reverb.connect(wet); wet.connect(bus);
+  for (const e of ELS) {
+    e.dry = levelChain(bus); e.wet = levelChain(reverb);
+    e.in = ctx.createGain(); e.lp = ctx.createBiquadFilter(); e.lp.type = "lowpass";
+    e.dryG = ctx.createGain(); e.sendG = ctx.createGain();
+    e.in.connect(e.lp); e.lp.connect(e.dryG); e.dryG.connect(e.dry.vol); e.lp.connect(e.sendG); e.sendG.connect(e.wet.vol);
+    applyLayer(e);
+  }
+}
+// A long hall: stereo noise with a slow decay whose tail also grows darker.
+function longImpulse(sec, t60) {
+  const sr = ctx.sampleRate, n = Math.round(sr * sec), pre = Math.round(sr * 0.025), b = ctx.createBuffer(2, n, sr);
+  for (let c = 0; c < 2; c++) {
+    const d = b.getChannelData(c); let y = 0;
+    for (let i = pre; i < n; i++) {
+      const t = (i - pre) / sr, a = 0.55 * Math.exp(-t / 2.5) + 0.04;
+      y += a * ((R() * 2 - 1) - y);
+      d[i] = y / Math.sqrt(a / (2 - a)) * Math.pow(10, -3 * t / t60) * Math.min(1, t / 0.08);
+    }
+  }
+  return b;
+}
+const fifthGain = () => 1.4 * E.drone.amount;
+function applyLayer(e) {
+  if (!ctx) return;
+  const now = ctx.currentTime, d = e.dist;
+  setLevel(e, "vol", e.vol === 0 ? 0 : e.vol * e.vol * e.gain, 0.08);
+  e.lp.frequency.setTargetAtTime(18000 * Math.pow(0.18, d), now, 0.1);
+  e.dryG.gain.setTargetAtTime(dbToGain(-12 * d), now, 0.1);
+  e.sendG.gain.setTargetAtTime(0.08 + 0.8 * d, now, 0.1);
+  if (e.id === "drone" && grp.drone) grp.drone.fifth.gain.setTargetAtTime(fifthGain(), now, 0.3);
+}
+
+// ---------- voices ----------
+function osc(type, f, t, dest, gain) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = gain;
+  o.connect(g); g.connect(dest); o.start(t);
+  return o;
+}
+// A group is one chord's worth of sustained voices; a chord change fades a new group in over the old one.
+function fadeIn(dest, t, fade) {
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(1, t, fade / 3); g.connect(dest);
+  return { g, nodes: [] };
+}
+function fadeOut(gr, t, fade) {
+  if (!gr) return;
+  gr.g.gain.cancelScheduledValues(t); gr.g.gain.setTargetAtTime(0, t, fade / 3);
+  for (const n of gr.nodes) n.stop(t + fade * 1.8);
+}
+const padCut = () => (220 + 1500 * Math.pow(energy, 1.4)) * (1 - 0.6 * settle());
+function padGroup(ch, t, fade) {
+  const gr = fadeIn(E.pad.in, t, fade);
+  gr.lp = ctx.createBiquadFilter(); gr.lp.type = "lowpass"; gr.lp.Q.value = 1.2; gr.lp.frequency.value = padCut(); gr.lp.connect(gr.g);
+  gr.moveAt = 0;
+  for (const iv of QUAL[ch.q].pad) {
+    const f = mtof(ch.root + 12 + iv);
+    for (const side of [-1, 1]) {
+      const pan = ctx.createStereoPanner(); pan.pan.value = side * (0.2 + 0.5 * R()); pan.connect(gr.lp);
+      const o = osc("sawtooth", f, t, pan, 0.05 * (1 - iv / 40));
+      o.detune.value = side * (4 + 5 * R());
+      gr.nodes.push(o, osc("sine", 0.04 + 0.08 * R(), t, o.detune, 3 + 4 * R())); // slow detune drift
+    }
+  }
+  return gr;
+}
+function droneGroup(ch, t, fade) {
+  const gr = fadeIn(E.drone.in, t, fade), f = mtof(ch.root);
+  const breath = ctx.createGain(); breath.gain.value = 0.85; breath.connect(gr.g);
+  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.connect(breath);
+  gr.fifth = ctx.createGain(); gr.fifth.gain.value = fifthGain(); gr.fifth.connect(lp);
+  gr.nodes.push(
+    osc("sine", f, t, lp, 0.32), osc("sine", f * 1.002, t, lp, 0.22), osc("triangle", f * 2, t, lp, 0.12), osc("sawtooth", f, t, lp, 0.035),
+    osc("sine", f * 1.5, t, gr.fifth, 0.2), osc("sine", f * 3, t, gr.fifth, 0.05),
+    osc("sine", 0.03 + 0.03 * R(), t, breath.gain, 0.15), // slow breathing
+  );
+  return gr;
+}
+function shimmerGroup(ch, t, fade) {
+  const gr = fadeIn(E.shimmer.in, t, fade);
+  const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900; hp.connect(gr.g);
+  gr.parts = [];
+  const notes = [...new Set(QUAL[ch.q].pad.map(iv => ch.root + 48 + (iv % 12)))].concat(ch.root + 60);
+  for (const m of notes) {
+    const pg = ctx.createGain(), pan = ctx.createStereoPanner(), f = mtof(m);
+    pg.gain.value = 0; pan.pan.value = (R() * 2 - 1) * 0.85; pg.connect(pan); pan.connect(hp);
+    gr.nodes.push(osc("sine", f, t, pg, 0.5), osc("sine", f + 0.3 + 1.5 * R(), t, pg, 0.5)); // a slow beat between two sines
+    gr.parts.push({ g: pg, at: t + R() * 3 });
+  }
+  return gr;
+}
+// FM bell: a sine carrier with an inharmonic modulator whose depth fades fast, plus a quiet upper partial.
+function bell(t, midi, vel, pan, d) {
+  const e = E.bells, f = mtof(midi), dur = rnd([3.5, 6]) * (1 - 0.25 * clamp((midi - 78) / 20, 0, 1));
+  const g = ctx.createGain(), g2 = ctx.createGain(), mg = ctx.createGain(), lp = ctx.createBiquadFilter(), pn = ctx.createStereoPanner();
+  const car = ctx.createOscillator(), mod = ctx.createOscillator(), p2 = ctx.createOscillator();
+  car.frequency.value = f; mod.frequency.value = f * 3.5; p2.frequency.value = f * 2.756;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel * 0.16, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vel * 0.04, t + 0.003); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.3);
+  mg.gain.setValueAtTime(f * (0.8 + 1.6 * vel), t); mg.gain.exponentialRampToValueAtTime(f * 0.02, t + dur * 0.5);
+  lp.type = "lowpass"; lp.frequency.value = 16000 * Math.pow(0.12, d); pn.pan.value = clamp(pan, -1, 1);
+  const dg = ctx.createGain(), wg = ctx.createGain(); dg.gain.value = dbToGain(-14 * d); wg.gain.value = 0.15 + 0.7 * d;
+  mod.connect(mg); mg.connect(car.frequency); car.connect(g); p2.connect(g2);
+  g.connect(lp); g2.connect(lp); lp.connect(pn); pn.connect(dg); dg.connect(e.dry.vol); pn.connect(wg); wg.connect(e.wet.vol);
+  for (const o of [car, mod, p2]) { o.start(t); o.stop(t + dur + 0.05); }
+}
+
+// ---------- events ----------
+function bellNotes() {
+  const sc = QUAL[chord.q].scale, out = [];
+  for (let m = chord.root + 36; m <= chord.root + 58; m++) if (sc.includes((m - chord.root) % 12)) out.push(m);
+  return out;
+}
+const perMinute = a => 0.5 * Math.pow(40, a); // How often slider 0..1 -> 0.5..20 per minute
+function bellRate() {
+  const sec = SECTIONS[scene.name], P = PURPOSES[purpose];
+  return perMinute(E.bells.amount) * (0.3 + 1.4 * energy) * lerp(1, sec.bells, P.scale) * (1 - 0.85 * settle());
+}
+// One bell, or now and then a short run of them. Returns the gap to the next event.
+function fireBell(t) {
+  const e = E.bells, notes = bellNotes(), st = settle();
+  bellState.idx = clamp(bellState.idx + pick([-2, -1, 0, 1, 2, -3, 3]), 0, notes.length - 1);
+  const pan = (R() * 2 - 1) * 0.8, d = clamp(e.dist + (R() - 0.5) * 0.4 + 0.3 * st, 0, 1);
+  const len = R() < 0.22 * (1 - st) ? 2 + Math.floor(R() * 3) : 1, dir = pick([-1, 1]);
+  let dt = 0;
+  for (let k = 0; k < len; k++) {
+    const i = clamp(bellState.idx + dir * k, 0, notes.length - 1);
+    bell(t + dt, notes[i], (k ? 0.55 : 0.8) * (0.7 + 0.3 * R()) * (1 - 0.4 * st), pan + (R() - 0.5) * 0.2, d);
+    ui.push({ t: t + dt, id: "bells" });
+    dt += rnd([0.25, 0.7]);
+  }
+  bellState.lastAt = t;
+  if (len > 1) noteAt(t, `A run of bells, ${d > 0.6 ? "far off" : "close by"} on the ${pan < -0.25 ? "left" : pan > 0.25 ? "right" : "centre"}`);
+  return dt + Math.max(0.4, -Math.log(1 - R()) * 60 / Math.max(0.05, bellRate()));
+}
+function bellStep(now) {
+  if (bellState.nextAt < now) bellState.nextAt = now + 0.2;
+  if (E.bells.vol === 0) return;
+  while (bellState.nextAt < now + 0.25) bellState.nextAt += fireBell(bellState.nextAt);
+}
+
+// ---------- scene: Sections, harmony, Purpose ----------
+function note(text) { $("#happening").textContent = text; }
+function noteAt(t, text) { setTimeout(() => note(text), Math.max(0, (t - ctx.currentTime) * 1000)); }
+function nextChord(c) {
+  const qs = Object.keys(QUAL), small = purpose !== "relax";
+  if (R() < (small ? 0.6 : 0.35)) return { root: c.root, q: pick(qs.filter(q => q !== c.q)) };
+  let root = c.root + pick(small ? [5, -5, 7, -7] : [5, -5, 7, -7, 2, -2, 3, -3]);
+  while (root > 44) root -= 12;
+  while (root < 33) root += 12;
+  return { root, q: pick(qs) };
+}
+function changeChord(next, t, first) {
+  const fade = first ? (ff() ? 2 : 6) : (ff() ? 4 : rnd([14, 26])) * PURPOSES[purpose].slow;
+  const rootMoved = !grp.drone || next.root !== chord.root;
+  chord = next;
+  fadeOut(grp.pad, t, fade); grp.pad = padGroup(chord, t, fade);
+  fadeOut(grp.shimmer, t, fade); grp.shimmer = shimmerGroup(chord, t, fade);
+  if (rootMoved) { fadeOut(grp.drone, t, fade * 1.3); grp.drone = droneGroup(chord, t, fade * 1.3); }
+  scene.chordAt = t + (ff() ? rnd([12, 20]) : rnd([120, 240])) * PURPOSES[purpose].slow * (1 + 2 * settle());
+  if (!first) note(`The harmony drifts to ${chordName(chord)}`);
+}
+function nextSection(now) {
+  const P = PURPOSES[purpose];
+  let name;
+  if (purpose === "sleep") name = scene.name === "deep" || scene.name === "still" ? "still" : "deep";
+  else {
+    let opts = SECTIONS[scene.name].next.filter(n => !P.allow || P.allow.includes(n));
+    if (!opts.length) opts = P.allow;
+    name = pick(opts);
+  }
+  if (name !== scene.name) note(SECTIONS[name].note);
+  scene.name = name;
+  const stay = purpose === "sleep" && name === "still" && scene.settle >= 1; // fully wound down: stay there
+  scene.until = stay ? Infinity : now + (ff() ? rnd([14, 22]) : rnd([90, 180])) * P.slow;
+}
+function control(now) {
+  const P = PURPOSES[purpose], f = ff();
+  if (purpose === "sleep") {
+    if (scene.sleepStart === null) scene.sleepStart = now;
+    scene.settle = Math.min(1, (now - scene.sleepStart) / (f ? 120 : 1800));
+  }
+  const st = settle();
+  if (now > scene.until) nextSection(now);
+  if (now > scene.chordAt) changeChord(nextChord(chord), now + 0.05, false);
+  const sec = SECTIONS[scene.name];
+  let target = clamp(0.5 + (sec.energy - 0.5) * P.scale - 0.3 * st, 0, 1);
+  if (purpose === "sleep") target = Math.min(target, energy);
+  energy += (target - energy) * (1 - Math.exp(-0.25 / (f ? 4 : 20)));
+  for (const e of ELS) {
+    e.secDb = (sec.db[e.id] || 0) * P.scale - SLEEP_DB[e.id] * st;
+    setLevel(e, "sec", dbToGain(e.secDb), f ? 1.5 : 6);
+    if (now > e.wiggleAt) { setLevel(e, "wig", dbToGain((R() * 2 - 1) * 1.5), 1 + R() * 2); e.wiggleAt = now + 2 + R() * 5; }
+  }
+  tone.frequency.setTargetAtTime(18000 * Math.pow(0.09, st), now, 2);
+  sleepG.gain.setTargetAtTime(dbToGain(-9 * st), now, 2);
+  const pad = grp.pad;
+  if (pad && now > pad.moveAt) { // the pad filter wanders; Movement sets how far and how fast
+    const m = E.pad.amount, span = (0.2 + 1.4 * m) * P.move * (1 - 0.7 * st), tc = lerp(8, 2, m) * (f ? 0.5 : 1);
+    pad.lp.frequency.setTargetAtTime(clamp(padCut() * Math.pow(2, (R() * 2 - 1) * span), 80, 8000), now, tc);
+    pad.moveAt = now + tc * (1 + R() * 2);
+  }
+  if (grp.shimmer) for (const p of grp.shimmer.parts) if (now > p.at) { // each shimmer partial fades in and out on its own
+    const s = E.shimmer.amount, on = R() < 0.2 + 0.7 * s;
+    p.g.gain.setTargetAtTime(on ? 0.035 * (0.3 + 0.7 * R()) : 0, now, rnd([1.5, 4]) * (f ? 0.5 : 1));
+    p.at = now + rnd([3, 9]) * lerp(1.4, 0.6, s);
+  }
+  renderScene(now);
+}
+function tick() {
+  if (!playing) return;
+  const now = ctx.currentTime;
+  bellStep(now);
+  if (now - lastCtl >= 0.25 || now < lastCtl) { lastCtl = now; control(now); }
+}
+
+// ---------- UI ----------
+function renderScene(now) {
+  $("#scene-name").textContent = SECTIONS[scene.name].label;
+  const left = Math.max(0, Math.round(scene.chordAt - now)), cl = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+  $("#scene-info").textContent = `${chordName(chord)} · ${purpose === "sleep" ? `settling ${Math.round(scene.settle * 100)}%` : `harmony moves in ${cl}`}`;
+  $("#energy-bar").style.width = `${Math.round(energy * 100)}%`;
+  for (const e of ELS) {
+    const resting = e.vol === 0 || e.secDb < -18, c = $(`#chip-${e.id}`);
+    c.textContent = resting ? "resting" : e.id === "pad" ? chordName(chord)
+      : e.id === "drone" ? `${NOTE[chord.root % 12]} + ${NOTE[(chord.root + 7) % 12]}`
+      : e.id === "bells" ? (now - bellState.lastAt < 5 ? "ringing" : "waiting")
+      : `${grp.shimmer ? grp.shimmer.parts.filter(p => p.g.gain.value > 0.008).length : 0} glints`;
+    c.classList.toggle("rest", resting);
+  }
+}
+function draw() {
+  if (ctx) {
+    if (ui.length > 200) ui.splice(0, ui.length - 200);
+    while (ui.length && ui[0].t <= ctx.currentTime) {
+      const d = $(`#dot-${ui.shift().id}`); d.classList.add("on"); setTimeout(() => d.classList.remove("on"), 120);
+    }
+  }
+  requestAnimationFrame(draw);
+}
+const word = (x, ws) => ws[Math.min(ws.length - 1, Math.floor(x * ws.length))];
+const SPACE = ["close", "room", "hall", "cathedral"];
+const TEXT = {
+  pad: [a => word(a, ["still", "slow", "drifting", "restless"]), d => word(d, SPACE)],
+  drone: [a => (a === 0 ? "root only" : word(a, ["hint", "soft", "full"])), d => word(d, SPACE)],
+  bells: [a => { const m = perMinute(a); return m < 1 ? `1 per ${Math.round(60 / m)} s` : `${m.toFixed(m < 10 ? 1 : 0)} / min`; }, d => `~${Math.round(3 * Math.pow(100 / 3, d))} m`],
+  shimmer: [a => word(a, ["faint", "glints", "glitter"]), d => word(d, ["clear", "misty", "hazy"])],
+};
+function mixCode() {
+  const parts = [`drift: purpose ${purpose}`];
+  for (const e of ELS) parts.push(`${e.id} vol${Math.round(e.vol * 100)} amount${Math.round(e.amount * 100)} dist${Math.round(e.dist * 100)}`);
+  $("#mixcode").textContent = parts.join(" · ");
+}
+function render() {
+  const root = $("#layers");
+  for (const e of ELS) {
+    const row = document.createElement("div"); row.className = "layer";
+    row.innerHTML = `
+      <div class="lhead">
+        <span class="name"><span class="dot" id="dot-${e.id}"></span>${e.name}</span>
+        <input type="range" id="vol-${e.id}" min="0" max="100" value="${Math.round(e.vol * 100)}" aria-label="${e.name} volume">
+        <span class="kind" id="chip-${e.id}">ready</span>
+        <button class="more" id="more-${e.id}" aria-expanded="false" aria-controls="det-${e.id}" aria-label="Tune ${e.name}">⋯</button>
+      </div>
+      <div class="detail" id="det-${e.id}" hidden>
+        <label class="lab" for="amt-${e.id}">${e.labels[0]}</label>
+        <input type="range" id="amt-${e.id}" min="0" max="100" value="${Math.round(e.amount * 100)}">
+        <span class="readout" id="ar-${e.id}"></span>
+        <label class="lab" for="dist-${e.id}">${e.labels[1]}</label>
+        <input type="range" id="dist-${e.id}" min="0" max="100" value="${Math.round(e.dist * 100)}">
+        <span class="readout" id="dr-${e.id}"></span>
+      </div>`;
+    root.appendChild(row);
+    const upd = () => { $(`#ar-${e.id}`).textContent = TEXT[e.id][0](e.amount); $(`#dr-${e.id}`).textContent = TEXT[e.id][1](e.dist); mixCode(); };
+    $(`#vol-${e.id}`).addEventListener("input", x => { e.vol = x.target.value / 100; applyLayer(e); mixCode(); });
+    $(`#amt-${e.id}`).addEventListener("input", x => {
+      e.amount = x.target.value / 100; upd(); applyLayer(e);
+      if (e.id === "pad" && grp.pad) grp.pad.moveAt = 0;
+      if (e.id === "bells" && ctx) bellState.nextAt = Math.min(bellState.nextAt, ctx.currentTime + 60 / bellRate());
+      if (e.id === "shimmer" && grp.shimmer) grp.shimmer.parts.forEach(p => (p.at = 0));
+    });
+    $(`#dist-${e.id}`).addEventListener("input", x => { e.dist = x.target.value / 100; applyLayer(e); upd(); });
+    $(`#more-${e.id}`).addEventListener("click", x => {
+      const det = $(`#det-${e.id}`), open = det.hidden; det.hidden = !open; x.currentTarget.setAttribute("aria-expanded", open);
+    });
+    upd();
+  }
+}
+
+async function play() {
+  if (!ctx) initAudio();
+  await ctx.resume();
+  playing = true;
+  const now = ctx.currentTime;
+  if (!started) {
+    started = true;
+    scene.name = PURPOSES[purpose].start; energy = SECTIONS[scene.name].energy * 0.7;
+    scene.until = now + (ff() ? rnd([14, 22]) : rnd([90, 180])) * PURPOSES[purpose].slow;
+    changeChord(chord, now + 0.05, true);
+    bellState.nextAt = now + (ff() ? 2 : 8);
+    note(SECTIONS[scene.name].note);
+  }
+  lastCtl = -1; // run the control step on the first tick
+  master.gain.cancelScheduledValues(now);
+  master.gain.setTargetAtTime(Math.pow($("#master").value / 100, 2), now, 0.3);
+  setPlayUI();
+}
+function pause() {
+  playing = false;
+  master.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+  setTimeout(() => { if (!playing) ctx.suspend(); }, 1500);
+  ui.length = 0; setPlayUI();
+}
+function setPlayUI() {
+  $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
+  $("#playicon").innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+  $("#status").textContent = playing ? "Playing" : "Paused";
+}
+
+render(); mixCode();
+$("#play").addEventListener("click", () => (playing ? pause() : play()));
+$("#master").addEventListener("input", x => { if (ctx && playing) master.gain.setTargetAtTime(Math.pow(x.target.value / 100, 2), ctx.currentTime, 0.05); });
+for (const name of Object.keys(PURPOSES)) $(`#p-${name}`).addEventListener("click", () => {
+  purpose = name;
+  for (const n of Object.keys(PURPOSES)) $(`#p-${n}`).setAttribute("aria-pressed", n === name);
+  scene.sleepStart = null; scene.settle = 0;
+  if (!started) $("#scene-name").textContent = SECTIONS[PURPOSES[name].start].label;
+  const allow = PURPOSES[name].allow;
+  if (!isFinite(scene.until) || (allow && !allow.includes(scene.name))) scene.until = 0;
+  mixCode();
+});
+$("#fast").addEventListener("change", () => {
+  if (!ff() || !ctx) return;
+  const soon = ctx.currentTime + 10;
+  scene.until = Math.min(scene.until, soon); scene.chordAt = Math.min(scene.chordAt, soon);
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#mixcode").textContent); $("#copy").textContent = "Copied"; }
+  catch (x) { $("#copy").textContent = "Select the text above to copy"; }
+  setTimeout(() => ($("#copy").textContent = "Copy mix"), 2500);
+});
+setInterval(tick, 50);
+requestAnimationFrame(draw);
+$("#skip").addEventListener("click", () => { scene.until = 0; }); // end the current section at the next chance
+</script>

@@ -1,0 +1,9 @@
+# The gitleaks rules of scripts/check-public.sh: the default rules with one exception.
+[extend]
+useDefault = true
+
+# SUPublicEDKey is Sparkle's public key, which every Mac app ships. It is not a secret.
+[[allowlists]]
+description = "Sparkle public key"
+regexTarget = "line"
+regexes = ['''SUPublicEDKey''']

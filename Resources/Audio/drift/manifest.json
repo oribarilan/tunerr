@@ -1,0 +1,476 @@
+{
+ "bell-69-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-69-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 69,
+  "velocity": 0.55,
+  "levelDb": -19.5
+ },
+ "bell-69-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-69-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 69,
+  "velocity": 0.8,
+  "levelDb": -19.5
+ },
+ "bell-73-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-73-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 73,
+  "velocity": 0.55,
+  "levelDb": -19.5
+ },
+ "bell-73-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-73-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 73,
+  "velocity": 0.8,
+  "levelDb": -19.5
+ },
+ "bell-77-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-77-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 77,
+  "velocity": 0.55,
+  "levelDb": -19.5
+ },
+ "bell-77-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-77-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 77,
+  "velocity": 0.8,
+  "levelDb": -19.5
+ },
+ "bell-81-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-81-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 81,
+  "velocity": 0.55,
+  "levelDb": -19.5
+ },
+ "bell-81-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-81-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 81,
+  "velocity": 0.8,
+  "levelDb": -19.5
+ },
+ "bell-85-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-85-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 85,
+  "velocity": 0.55,
+  "levelDb": -19.5
+ },
+ "bell-85-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-85-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 85,
+  "velocity": 0.8,
+  "levelDb": -19.6
+ },
+ "bell-89-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-89-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 89,
+  "velocity": 0.55,
+  "levelDb": -19.6
+ },
+ "bell-89-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-89-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 89,
+  "velocity": 0.8,
+  "levelDb": -19.6
+ },
+ "bell-93-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-93-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 93,
+  "velocity": 0.55,
+  "levelDb": -19.6
+ },
+ "bell-93-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-93-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 93,
+  "velocity": 0.8,
+  "levelDb": -19.6
+ },
+ "bell-97-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-97-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 97,
+  "velocity": 0.55,
+  "levelDb": -19.6
+ },
+ "bell-97-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-97-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 97,
+  "velocity": 0.8,
+  "levelDb": -19.7
+ },
+ "bell-101-v55": {
+  "kind": "notes",
+  "files": [
+   "bell-101-v55.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 101,
+  "velocity": 0.55,
+  "levelDb": -19.6
+ },
+ "bell-101-v80": {
+  "kind": "notes",
+  "files": [
+   "bell-101-v80.caf"
+  ],
+  "layer": "bells",
+  "voice": "bell",
+  "midi": 101,
+  "velocity": 0.8,
+  "levelDb": -19.6
+ },
+ "pad-45": {
+  "kind": "notes",
+  "files": [
+   "pad-45.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 45,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.3
+ },
+ "pad-49": {
+  "kind": "notes",
+  "files": [
+   "pad-49.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 49,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.2
+ },
+ "pad-53": {
+  "kind": "notes",
+  "files": [
+   "pad-53.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 53,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.2
+ },
+ "pad-57": {
+  "kind": "notes",
+  "files": [
+   "pad-57.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 57,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.2
+ },
+ "pad-61": {
+  "kind": "notes",
+  "files": [
+   "pad-61.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 61,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.3
+ },
+ "pad-65": {
+  "kind": "notes",
+  "files": [
+   "pad-65.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 65,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.3
+ },
+ "pad-69": {
+  "kind": "notes",
+  "files": [
+   "pad-69.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 69,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.3
+ },
+ "pad-73": {
+  "kind": "notes",
+  "files": [
+   "pad-73.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad",
+  "midi": 73,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -29.3
+ },
+ "drone-33": {
+  "kind": "notes",
+  "files": [
+   "drone-33.m4a"
+  ],
+  "layer": "drone",
+  "voice": "drone",
+  "midi": 33,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -10.6
+ },
+ "drone-37": {
+  "kind": "notes",
+  "files": [
+   "drone-37.m4a"
+  ],
+  "layer": "drone",
+  "voice": "drone",
+  "midi": 37,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -10.6
+ },
+ "drone-41": {
+  "kind": "notes",
+  "files": [
+   "drone-41.m4a"
+  ],
+  "layer": "drone",
+  "voice": "drone",
+  "midi": 41,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -10.6
+ },
+ "drone-45": {
+  "kind": "notes",
+  "files": [
+   "drone-45.m4a"
+  ],
+  "layer": "drone",
+  "voice": "drone",
+  "midi": 45,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -10.5
+ },
+ "fifth-33": {
+  "kind": "notes",
+  "files": [
+   "fifth-33.m4a"
+  ],
+  "layer": "drone",
+  "voice": "fifth",
+  "midi": 33,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -16.6
+ },
+ "fifth-37": {
+  "kind": "notes",
+  "files": [
+   "fifth-37.m4a"
+  ],
+  "layer": "drone",
+  "voice": "fifth",
+  "midi": 37,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -16.6
+ },
+ "fifth-41": {
+  "kind": "notes",
+  "files": [
+   "fifth-41.m4a"
+  ],
+  "layer": "drone",
+  "voice": "fifth",
+  "midi": 41,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -16.5
+ },
+ "fifth-45": {
+  "kind": "notes",
+  "files": [
+   "fifth-45.m4a"
+  ],
+  "layer": "drone",
+  "voice": "fifth",
+  "midi": 45,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -16.4
+ },
+ "shimmer-81": {
+  "kind": "notes",
+  "files": [
+   "shimmer-81.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 81,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -34.3
+ },
+ "shimmer-85": {
+  "kind": "notes",
+  "files": [
+   "shimmer-85.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 85,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -33.2
+ },
+ "shimmer-89": {
+  "kind": "notes",
+  "files": [
+   "shimmer-89.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 89,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -33.4
+ },
+ "shimmer-93": {
+  "kind": "notes",
+  "files": [
+   "shimmer-93.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 93,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -33.9
+ },
+ "shimmer-97": {
+  "kind": "notes",
+  "files": [
+   "shimmer-97.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 97,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -34.3
+ },
+ "shimmer-101": {
+  "kind": "notes",
+  "files": [
+   "shimmer-101.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 101,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -34.6
+ },
+ "shimmer-105": {
+  "kind": "notes",
+  "files": [
+   "shimmer-105.m4a"
+  ],
+  "layer": "shimmer",
+  "voice": "shimmer",
+  "midi": 105,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -34.8
+ }
+}

@@ -1,0 +1,32 @@
+# A pull request runs its own copy of ci.yml and of the scripts it calls, so that copy cannot guard itself. This
+# workflow runs on pull_request_target: GitHub takes it, and the scripts below, from the base branch. It checks out
+# only the base branch, never the pull request's code, and reads only the changed file names. Its check rule-files is
+# required on main.
+name: Rule guard
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  rule-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The default ref of pull_request_target is the base branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fail a change to a flagged file by anyone but the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
+          OWNER: ${{ github.repository_owner }}
+        run: scripts/ci-rule-files.sh --pull "$REPO" "$NUMBER"

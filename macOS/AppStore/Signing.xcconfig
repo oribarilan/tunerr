@@ -1,0 +1,8 @@
+// Signing of the Mac App Store target (design.md decision 25). It takes the signing of both apps with the optional
+// local file, then replaces the local file's Mac Release lines: no updater code, and Xcode's automatic signing with the
+// team from the local file. The export signs for the App Store. Later lines with the same condition win.
+#include "../../Config/Signing.xcconfig"
+
+CODE_SIGN_STYLE[config=Release][sdk=macosx*] = Automatic
+CODE_SIGN_IDENTITY[config=Release][sdk=macosx*] = Apple Development
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Release][sdk=macosx*] =

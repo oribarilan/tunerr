@@ -1,0 +1,236 @@
+name: Tunerr
+options:
+  deploymentTarget:
+    iOS: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  Core:
+    path: Core
+  # The Mac updater, Sparkle 2.10.1, pinned to the commit of its tag. Only the TunerrMac target links it.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    revision: ab7d71291238df6e0492143b120c9b696a35f603
+targets:
+  Tunerr:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+      # Folder references keep the folders in the app bundle: Audio/<scene>/ and Scenes/.
+      - path: Resources/Audio
+        type: folder
+      - path: Resources/Scenes
+        type: folder
+      # The Credits page data, at the bundle root: Bundle.main.url(forResource: "credits", withExtension: "json").
+      - path: Resources/credits.json
+        buildPhase: resources
+      # The app icon, made in Icon Composer. Both apps use it.
+      - path: Resources/AppIcon.icon
+    # The recordings of the recorded scenes come from the private repo through scripts/fetch-recordings.py. A build
+    # without them warns, and the app hides those scenes. An archive (ACTION install) without them fails. The phase runs
+    # on every build, and without script sandboxing, so it can read the folders that it checks.
+    preBuildScripts: &recordingsCheck
+      - name: Check the recordings
+        basedOnDependencyAnalysis: false
+        script: |
+          if ! python3 -I "$SRCROOT/scripts/fetch-recordings.py" --check >/dev/null 2>&1; then
+            message="The recordings are missing or differ from scripts/recordings.json, so the recorded scenes are hidden. Run python3 -I scripts/fetch-recordings.py to fetch them."
+            if [ "$ACTION" = install ]; then
+              echo "error: $message An archive needs every recording."
+              exit 1
+            fi
+            echo "warning: $message"
+          fi
+    # Xcode has no INFOPLIST_KEY_ setting for the background modes, so XcodeGen writes them to this file and Xcode
+    # merges it with the generated keys. The audio mode keeps the Scene playing with the screen locked.
+    info:
+      path: iOS/Info.plist
+      properties:
+        UIBackgroundModes: [audio]
+        # XcodeGen writes literal versions into this file unless they name the build settings.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The launch screen is Home's first frame without its content: one colour from iOS/Assets.xcassets, in light
+        # near Relax, in dark between dark Relax and Sleep. It has no name and no logo.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+    dependencies:
+      - package: Core
+        product: Common
+    # The bundle id and the signing come from Config/Signing.xcconfig and the optional local file that it includes.
+    # Target settings would override them, so they are not set here.
+    configFiles: &signing
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        # The iPhone app's own version and build. About shows them. The Mac app has its own pair.
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+  TunerrMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "27.0"
+    sources:
+      - path: macOS
+        # The Mac App Store target's own Info.plist and entitlements.
+        excludes: [AppStore]
+      - path: Resources/Audio
+        type: folder
+      - path: Resources/Scenes
+        type: folder
+      - path: Resources/credits.json
+        buildPhase: resources
+      # Sparkle's license, for the Software section of the Credits pane.
+      - path: THIRD-PARTY-NOTICES
+        buildPhase: resources
+      - path: Resources/AppIcon.icon
+    preBuildScripts: *recordingsCheck
+    dependencies:
+      - package: Core
+        product: Common
+      # The menu's folding rules and the places of its parts.
+      - package: Core
+        product: PlayerLayout
+      - package: Sparkle
+    # The updater's keys (openspec/changes/add-public-repo-and-releases/design.md, decision 11). The app has an updater
+    # only when TUNERR_UPDATES is set, which only the owner's Config/Signing.local.xcconfig does, for Release.
+    info:
+      path: macOS/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SUFeedURL: $(TUNERR_FEED_URL)
+        SUPublicEDKey: $(SUPublicEDKey)
+        SUEnableInstallerLauncherService: true
+        SUEnableDownloaderService: true
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: false
+        SUVerifyUpdateBeforeExtraction: true
+        SURequireSignedFeed: true
+    configFiles: *signing
+    settings:
+      # The Mac App Store target takes these settings too, so the Mac version and build live here only.
+      base: &macBase
+        PRODUCT_NAME: Tunerr
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        # The Mac app's own version and build. About shows them. The iPhone app has its own pair.
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        # The sandbox, and the two names that Sparkle's installer service needs. No network entitlement: Sparkle's
+        # downloader service does the network work.
+        CODE_SIGN_ENTITLEMENTS: macOS/TunerrMac.entitlements
+        # A menu bar app: no Dock icon and no main window.
+        INFOPLIST_KEY_LSUIElement: YES
+        # Where the updater reads the feed: the newest published GitHub release.
+        TUNERR_FEED_URL: https://github.com/oribarilan/tunerr/releases/latest/download/appcast.xml
+        # Sparkle's public EdDSA key, which `generate_keys -p` prints. It is empty until the owner makes the key.
+        SUPublicEDKey: ""
+  # The Mac App Store build (design.md decision 25): the same app without Sparkle. It links no Sparkle package, has no
+  # SU keys, no mach-lookup entitlements and no updater code, and bundles no Sparkle license. Its version and build come
+  # from TunerrMac.
+  TunerrMacAppStore:
+    type: application
+    platform: macOS
+    deploymentTarget: "27.0"
+    sources:
+      - path: macOS
+        # The Developer ID target's generated Info.plist and entitlements.
+        excludes: [Info.plist, TunerrMac.entitlements]
+      - path: Resources/Audio
+        type: folder
+      - path: Resources/Scenes
+        type: folder
+      - path: Resources/credits.json
+        buildPhase: resources
+      - path: Resources/AppIcon.icon
+    preBuildScripts: *recordingsCheck
+    dependencies:
+      - package: Core
+        product: Common
+      - package: Core
+        product: PlayerLayout
+    info:
+      path: macOS/AppStore/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    # Config/Signing.xcconfig, with the local file's Mac Release lines replaced for the App Store.
+    configFiles:
+      Debug: macOS/AppStore/Signing.xcconfig
+      Release: macOS/AppStore/Signing.xcconfig
+    settings:
+      base:
+        <<: *macBase
+        # The sandbox only.
+        CODE_SIGN_ENTITLEMENTS: macOS/AppStore/Tunerr.entitlements
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+  TunerrMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "27.0"
+    sources:
+      - path: TunerrMacTests
+    dependencies:
+      - target: TunerrMac
+    # Signed like the app it runs in.
+    configFiles: *signing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(TUNERR_BUNDLE_ID_PREFIX).TunerrMacTests
+        GENERATE_INFOPLIST_FILE: YES
+        # The Mac app's product is named Tunerr, not after its target.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Tunerr.app/Contents/MacOS/Tunerr
+        BUNDLE_LOADER: $(TEST_HOST)
+  TunerrUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: TunerrUITests
+      # The head estimate's UI test checks the app's own estimate against the measured head.
+      - path: iOS/Home/HeadEstimate.swift
+      # The UI tests read the bundled Scenes through the app's own catalog and stream order.
+      - path: Resources/Scenes
+        type: folder
+    dependencies:
+      - target: Tunerr
+      # The UI tests check the control places against the layout constants.
+      - package: Core
+        product: PlayerLayout
+      - package: Core
+        product: Common
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tunerr.TunerrUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Tunerr
+schemes:
+  Tunerr:
+    build:
+      targets:
+        Tunerr: all
+    test:
+      targets:
+        - TunerrUITests
+  TunerrMac:
+    build:
+      targets:
+        TunerrMac: all
+    test:
+      targets:
+        - TunerrMacTests
+  TunerrMacAppStore:
+    build:
+      targets:
+        TunerrMacAppStore: all

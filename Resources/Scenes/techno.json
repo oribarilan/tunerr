@@ -1,0 +1,759 @@
+{
+ "id": "techno",
+ "title": "Techno",
+ "sub": "A techno set that plays itself: a steady kick, hats, claps and a rolling bass, with chords and an acid line coming in as it builds. It walks from an intro through the groove to a peak, then drops out into a breakdown with a riser.",
+ "line": "A steady kick, rolling bass and acid",
+ "kind": "music",
+ "symbol": "hifispeaker",
+ "fit": {
+  "relax": true,
+  "focus": true,
+  "sleep": "Too driving to fall asleep to"
+ },
+ "//": "Techno follows prototypes/techno/tunerr-techno.html. Its voices are rendered by tools/music-render.",
+ "start": "intro",
+ "space": {
+  "seconds": 2.2,
+  "decay": 3.5,
+  "wet": 1
+ },
+ "music": {
+  "composer": "techno",
+  "tempo": [
+   112,
+   142
+  ],
+  "tempoDial": "tempo",
+  "stepsPerBeat": 4,
+  "beatsPerBar": 4,
+  "swing": 0.12,
+  "delay": {
+   "steps": 3,
+   "feedback": 0.38,
+   "cutoff": 2500
+  },
+  "compressor": {
+   "threshold": -14,
+   "headroom": 7,
+   "attack": 0.005,
+   "release": 0.15
+  },
+  "distance": {
+   "send": [
+    0.04,
+    0.64
+   ],
+   "cutoff": [
+    18000,
+    2700
+   ]
+  },
+  "outputDb": -8.5
+ },
+ "dials": {
+  "tempo": {
+   "label": "Tempo",
+   "user": {
+    "label": "Tempo",
+    "value": 0.4667,
+    "words": [
+     "112 BPM",
+     "113 BPM",
+     "114 BPM",
+     "115 BPM",
+     "116 BPM",
+     "117 BPM",
+     "118 BPM",
+     "119 BPM",
+     "120 BPM",
+     "121 BPM",
+     "122 BPM",
+     "123 BPM",
+     "124 BPM",
+     "125 BPM",
+     "126 BPM",
+     "127 BPM",
+     "128 BPM",
+     "129 BPM",
+     "130 BPM",
+     "131 BPM",
+     "132 BPM",
+     "133 BPM",
+     "134 BPM",
+     "135 BPM",
+     "136 BPM",
+     "137 BPM",
+     "138 BPM",
+     "139 BPM",
+     "140 BPM",
+     "141 BPM",
+     "142 BPM"
+    ]
+   }
+  }
+ },
+ "sections": {
+  "intro": {
+   "label": "Intro",
+   "note": "Kick, hats and perc settle in",
+   "bars": 16,
+   "energy": 0.3,
+   "dials": {},
+   "next": [
+    "groove"
+   ]
+  },
+  "groove": {
+   "label": "Groove",
+   "note": "The full beat with the bass",
+   "bars": 16,
+   "energy": 0.55,
+   "dials": {},
+   "next": [
+    "lift",
+    "stripped",
+    "lift"
+   ]
+  },
+  "stripped": {
+   "label": "Stripped",
+   "note": "Kick, bass and perc only",
+   "bars": 16,
+   "energy": 0.45,
+   "dials": {},
+   "next": [
+    "groove",
+    "lift"
+   ]
+  },
+  "lift": {
+   "label": "Lift",
+   "note": "Chords come in; acid may join",
+   "bars": 16,
+   "energy": 0.72,
+   "dials": {},
+   "next": [
+    "peak",
+    "breakdown",
+    "peak"
+   ]
+  },
+  "peak": {
+   "label": "Peak",
+   "note": "Every layer plays",
+   "bars": 16,
+   "energy": 0.95,
+   "dials": {},
+   "next": [
+    "breakdown",
+    "groove",
+    "peak",
+    "stripped"
+   ]
+  },
+  "breakdown": {
+   "label": "Breakdown",
+   "note": "No kick; a clap roll and a riser build to the drop",
+   "bars": 8,
+   "energy": 0.2,
+   "dials": {},
+   "next": [
+    "peak"
+   ]
+  }
+ },
+ "purposes": {
+  "focus": [
+   "groove",
+   "stripped"
+  ]
+ },
+ "elements": [
+  {
+   "id": "kick",
+   "name": "Kick",
+   "kind": "notes",
+   "vol": 0.8,
+   "amount": 0.2,
+   "dist": 0.05,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "voices": 9,
+   "sources": [
+    "kick"
+   ],
+   "levelDb": {
+    "kick": -10.4
+   }
+  },
+  {
+   "id": "hats",
+   "name": "Hats",
+   "kind": "notes",
+   "vol": 0.5,
+   "amount": 0.5,
+   "dist": 0.25,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "voices": 14,
+   "sources": [
+    "hat-1",
+    "hat-2",
+    "hat-3",
+    "hat-4",
+    "hat-open-b0",
+    "hat-open-b1",
+    "hat-open-b2",
+    "hat-open-b3"
+   ],
+   "levelDb": {
+    "hat-1": -28.3,
+    "hat-2": -28.4,
+    "hat-3": -29.7,
+    "hat-4": -28.8,
+    "hat-open-b0": -25.4,
+    "hat-open-b1": -24.1,
+    "hat-open-b2": -23.5,
+    "hat-open-b3": -22.6
+   }
+  },
+  {
+   "id": "build",
+   "name": "Crash and risers",
+   "kind": "notes",
+   "vol": 1,
+   "tune": false,
+   "send": 1,
+   "voices": 4,
+   "sources": [
+    "crash",
+    "riser-112",
+    "riser-126",
+    "riser-142"
+   ],
+   "levelDb": {
+    "crash": -17.6,
+    "riser-112": -27.3,
+    "riser-126": -27.3,
+    "riser-142": -27.4
+   }
+  },
+  {
+   "id": "clap",
+   "name": "Clap",
+   "kind": "notes",
+   "vol": 0.5,
+   "amount": 0.3,
+   "dist": 0.45,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "voices": 14,
+   "sources": [
+    "clap-1",
+    "clap-2"
+   ],
+   "levelDb": {
+    "clap-1": -25.4,
+    "clap-2": -25.4
+   }
+  },
+  {
+   "id": "perc",
+   "name": "Perc",
+   "kind": "notes",
+   "vol": 0.45,
+   "amount": 0.4,
+   "dist": 0.4,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "voices": 11,
+   "sources": [
+    "rim",
+    "tom-0",
+    "tom-3",
+    "tom-7"
+   ],
+   "levelDb": {
+    "rim": -28.6,
+    "tom-0": -18.8,
+    "tom-3": -18.9,
+    "tom-7": -18.9
+   }
+  },
+  {
+   "id": "bass",
+   "name": "Bass",
+   "kind": "notes",
+   "vol": 0.65,
+   "amount": 0.5,
+   "dist": 0.1,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "dip": {
+    "by": "kick",
+    "depth": 0.35,
+    "hold": 0.02,
+    "recovery": 0.07
+   },
+   "voices": 11,
+   "sources": [
+    "bass-b0-29-v65",
+    "bass-b0-29-v95",
+    "bass-b0-33-v65",
+    "bass-b0-33-v95",
+    "bass-b0-37-v65",
+    "bass-b0-37-v95",
+    "bass-b0-41-v65",
+    "bass-b0-41-v95",
+    "bass-b0-45-v65",
+    "bass-b0-45-v95",
+    "bass-b0-49-v65",
+    "bass-b0-49-v95",
+    "bass-b1-29-v65",
+    "bass-b1-29-v95",
+    "bass-b1-33-v65",
+    "bass-b1-33-v95",
+    "bass-b1-37-v65",
+    "bass-b1-37-v95",
+    "bass-b1-41-v65",
+    "bass-b1-41-v95",
+    "bass-b1-45-v65",
+    "bass-b1-45-v95",
+    "bass-b1-49-v65",
+    "bass-b1-49-v95",
+    "bass-b2-29-v65",
+    "bass-b2-29-v95",
+    "bass-b2-33-v65",
+    "bass-b2-33-v95",
+    "bass-b2-37-v65",
+    "bass-b2-37-v95",
+    "bass-b2-41-v65",
+    "bass-b2-41-v95",
+    "bass-b2-45-v65",
+    "bass-b2-45-v95",
+    "bass-b2-49-v65",
+    "bass-b2-49-v95",
+    "bass-b3-29-v65",
+    "bass-b3-29-v95",
+    "bass-b3-33-v65",
+    "bass-b3-33-v95",
+    "bass-b3-37-v65",
+    "bass-b3-37-v95",
+    "bass-b3-41-v65",
+    "bass-b3-41-v95",
+    "bass-b3-45-v65",
+    "bass-b3-45-v95",
+    "bass-b3-49-v65",
+    "bass-b3-49-v95"
+   ],
+   "levelDb": {
+    "bass-b0-29-v65": -7.5,
+    "bass-b0-29-v95": -7.5,
+    "bass-b0-33-v65": -7.4,
+    "bass-b0-33-v95": -7.4,
+    "bass-b0-37-v65": -7.3,
+    "bass-b0-37-v95": -7.4,
+    "bass-b0-41-v65": -7.1,
+    "bass-b0-41-v95": -7.2,
+    "bass-b0-45-v65": -6.8,
+    "bass-b0-45-v95": -7,
+    "bass-b0-49-v65": -6.3,
+    "bass-b0-49-v95": -6.5,
+    "bass-b1-29-v65": -7.6,
+    "bass-b1-29-v95": -7.6,
+    "bass-b1-33-v65": -7.6,
+    "bass-b1-33-v95": -7.6,
+    "bass-b1-37-v65": -7.5,
+    "bass-b1-37-v95": -7.6,
+    "bass-b1-41-v65": -7.5,
+    "bass-b1-41-v95": -7.6,
+    "bass-b1-45-v65": -7.4,
+    "bass-b1-45-v95": -7.5,
+    "bass-b1-49-v65": -7.2,
+    "bass-b1-49-v95": -7.3,
+    "bass-b2-29-v65": -7.7,
+    "bass-b2-29-v95": -7.7,
+    "bass-b2-33-v65": -7.6,
+    "bass-b2-33-v95": -7.7,
+    "bass-b2-37-v65": -7.7,
+    "bass-b2-37-v95": -7.7,
+    "bass-b2-41-v65": -7.7,
+    "bass-b2-41-v95": -7.7,
+    "bass-b2-45-v65": -7.6,
+    "bass-b2-45-v95": -7.7,
+    "bass-b2-49-v65": -7.5,
+    "bass-b2-49-v95": -7.6,
+    "bass-b3-29-v65": -7.7,
+    "bass-b3-29-v95": -7.7,
+    "bass-b3-33-v65": -7.7,
+    "bass-b3-33-v95": -7.7,
+    "bass-b3-37-v65": -7.7,
+    "bass-b3-37-v95": -7.7,
+    "bass-b3-41-v65": -7.7,
+    "bass-b3-41-v95": -7.8,
+    "bass-b3-45-v65": -7.7,
+    "bass-b3-45-v95": -7.7,
+    "bass-b3-49-v65": -7.7,
+    "bass-b3-49-v95": -7.7
+   }
+  },
+  {
+   "id": "stab",
+   "name": "Chords",
+   "kind": "notes",
+   "vol": 0.45,
+   "amount": 0.4,
+   "dist": 0.6,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "delaySend": [
+    0.45,
+    0.45
+   ],
+   "dip": {
+    "by": "kick",
+    "depth": 0.35,
+    "hold": 0.02,
+    "recovery": 0.07
+   },
+   "voices": 11,
+   "sources": [
+    "stab-am7-b0",
+    "stab-am7-b1",
+    "stab-am7-b2",
+    "stab-am7-b3",
+    "stab-dm7-b0",
+    "stab-dm7-b1",
+    "stab-dm7-b2",
+    "stab-dm7-b3",
+    "stab-fmaj7-b0",
+    "stab-fmaj7-b1",
+    "stab-fmaj7-b2",
+    "stab-fmaj7-b3"
+   ],
+   "levelDb": {
+    "stab-am7-b0": -22.1,
+    "stab-am7-b1": -22.2,
+    "stab-am7-b2": -22.2,
+    "stab-am7-b3": -22.2,
+    "stab-dm7-b0": -21.7,
+    "stab-dm7-b1": -21.8,
+    "stab-dm7-b2": -21.9,
+    "stab-dm7-b3": -21.9,
+    "stab-fmaj7-b0": -21.9,
+    "stab-fmaj7-b1": -22,
+    "stab-fmaj7-b2": -22,
+    "stab-fmaj7-b3": -22
+   }
+  },
+  {
+   "id": "acid",
+   "name": "Acid",
+   "kind": "notes",
+   "vol": 0.4,
+   "amount": 0.5,
+   "dist": 0.35,
+   "labels": {
+    "amount": "Busy",
+    "distance": "Space"
+   },
+   "voices": 14,
+   "sources": [
+    "acid-b0-53-v100",
+    "acid-b0-53-v60",
+    "acid-b0-57-v100",
+    "acid-b0-57-v60",
+    "acid-b0-61-v100",
+    "acid-b0-61-v60",
+    "acid-b0-65-v100",
+    "acid-b0-65-v60",
+    "acid-b0-69-v100",
+    "acid-b0-69-v60",
+    "acid-b0-73-v100",
+    "acid-b0-73-v60",
+    "acid-b0-77-v100",
+    "acid-b0-77-v60",
+    "acid-b1-53-v100",
+    "acid-b1-53-v60",
+    "acid-b1-57-v100",
+    "acid-b1-57-v60",
+    "acid-b1-61-v100",
+    "acid-b1-61-v60",
+    "acid-b1-65-v100",
+    "acid-b1-65-v60",
+    "acid-b1-69-v100",
+    "acid-b1-69-v60",
+    "acid-b1-73-v100",
+    "acid-b1-73-v60",
+    "acid-b1-77-v100",
+    "acid-b1-77-v60",
+    "acid-b2-53-v100",
+    "acid-b2-53-v60",
+    "acid-b2-57-v100",
+    "acid-b2-57-v60",
+    "acid-b2-61-v100",
+    "acid-b2-61-v60",
+    "acid-b2-65-v100",
+    "acid-b2-65-v60",
+    "acid-b2-69-v100",
+    "acid-b2-69-v60",
+    "acid-b2-73-v100",
+    "acid-b2-73-v60",
+    "acid-b2-77-v100",
+    "acid-b2-77-v60",
+    "acid-b3-53-v100",
+    "acid-b3-53-v60",
+    "acid-b3-57-v100",
+    "acid-b3-57-v60",
+    "acid-b3-61-v100",
+    "acid-b3-61-v60",
+    "acid-b3-65-v100",
+    "acid-b3-65-v60",
+    "acid-b3-69-v100",
+    "acid-b3-69-v60",
+    "acid-b3-73-v100",
+    "acid-b3-73-v60",
+    "acid-b3-77-v100",
+    "acid-b3-77-v60"
+   ],
+   "levelDb": {
+    "acid-b0-53-v100": -18.3,
+    "acid-b0-53-v60": -18.2,
+    "acid-b0-57-v100": -17.5,
+    "acid-b0-57-v60": -17.2,
+    "acid-b0-61-v100": -17.7,
+    "acid-b0-61-v60": -17.4,
+    "acid-b0-65-v100": -15.9,
+    "acid-b0-65-v60": -15.9,
+    "acid-b0-69-v100": -14.4,
+    "acid-b0-69-v60": -13.8,
+    "acid-b0-73-v100": -14.9,
+    "acid-b0-73-v60": -14.5,
+    "acid-b0-77-v100": -15.3,
+    "acid-b0-77-v60": -14.8,
+    "acid-b1-53-v100": -19.7,
+    "acid-b1-53-v60": -19.6,
+    "acid-b1-57-v100": -19.3,
+    "acid-b1-57-v60": -19.2,
+    "acid-b1-61-v100": -18.6,
+    "acid-b1-61-v60": -18.4,
+    "acid-b1-65-v100": -18.3,
+    "acid-b1-65-v60": -18.2,
+    "acid-b1-69-v100": -17.6,
+    "acid-b1-69-v60": -17.3,
+    "acid-b1-73-v100": -17.8,
+    "acid-b1-73-v60": -17.5,
+    "acid-b1-77-v100": -15.9,
+    "acid-b1-77-v60": -15.9,
+    "acid-b2-53-v100": -20.6,
+    "acid-b2-53-v60": -20.6,
+    "acid-b2-57-v100": -20.3,
+    "acid-b2-57-v60": -20.2,
+    "acid-b2-61-v100": -20,
+    "acid-b2-61-v60": -19.9,
+    "acid-b2-65-v100": -19.6,
+    "acid-b2-65-v60": -19.5,
+    "acid-b2-69-v100": -19.3,
+    "acid-b2-69-v60": -19.1,
+    "acid-b2-73-v100": -18.8,
+    "acid-b2-73-v60": -18.6,
+    "acid-b2-77-v100": -17.7,
+    "acid-b2-77-v60": -17.6,
+    "acid-b3-53-v100": -21.3,
+    "acid-b3-53-v60": -21.2,
+    "acid-b3-57-v100": -21.1,
+    "acid-b3-57-v60": -21,
+    "acid-b3-61-v100": -20.9,
+    "acid-b3-61-v60": -20.8,
+    "acid-b3-65-v100": -20.6,
+    "acid-b3-65-v60": -20.5,
+    "acid-b3-69-v100": -20.3,
+    "acid-b3-69-v60": -20.2,
+    "acid-b3-73-v100": -19.9,
+    "acid-b3-73-v60": -19.7,
+    "acid-b3-77-v100": -19.4,
+    "acid-b3-77-v60": -19.3
+   }
+  }
+ ],
+ "art": {
+  "palette": [
+   "#101517",
+   "#2f6470",
+   "#c06a2b"
+  ],
+  "ridges": [
+   [[0,108],[26,108],[26,88],[70,88],[70,98],[110,98],[110,116],[150,116],[150,92],[172,92],[172,72],[177,72],[177,92],[196,92],[196,100],[240,100],[240,84],[300,84],[300,76],[304,76],[304,52],[309,52],[309,76],[330,76],[330,104],[360,104],[360,90],[393,90]],
+   [[0,172],[20,172],[20,152],[48,172],[48,152],[76,172],[76,152],[104,172],[104,168],[150,168],[150,156],[200,156],[200,170],[236,170],[236,146],[330,146],[330,164],[393,164]],
+   [[0,212],[48,212],[48,206],[150,206],[150,209],[300,209],[300,203],[352,203],[352,210],[393,210]]
+  ],
+  "details": [
+   {
+    "element": "kick",
+    "shape": "speaker stack",
+    "layer": 2,
+    "x": 0.2,
+    "y": 0.818,
+    "size": 1.6,
+    "event": "pulse",
+    "box": [
+     -19,
+     -46,
+     38,
+     46
+    ],
+    "parts": [
+     {
+      "d": "M-18 -26L18 -26L18 0L-18 0Z",
+      "paint": [
+       "#2d4c57",
+       "#35606d",
+       "#243d46"
+      ]
+     },
+     {
+      "d": "M-14 -46L14 -46L14 -25L-14 -25Z",
+      "paint": [
+       "#2d4c57",
+       "#35606d",
+       "#243d46"
+      ]
+     },
+     {
+      "d": "M10 -13C10 -7.48 5.52 -3 0 -3C-5.52 -3 -10 -7.48 -10 -13C-10 -18.52 -5.52 -23 0 -23C5.52 -23 10 -18.52 10 -13Z",
+      "paint": [
+       "#0b1012",
+       "#0b1012",
+       "#0b1012"
+      ]
+     },
+     {
+      "d": "M6 -13C6 -9.69 3.31 -7 0 -7C-3.31 -7 -6 -9.69 -6 -13C-6 -16.31 -3.31 -19 0 -19C3.31 -19 6 -16.31 6 -13Z",
+      "paint": [
+       "#c06a2b",
+       "#d27a35",
+       "#8f5a33"
+      ]
+     },
+     {
+      "d": "M2 -13C2 -11.9 1.1 -11 0 -11C-1.1 -11 -2 -11.9 -2 -13C-2 -14.1 -1.1 -15 0 -15C1.1 -15 2 -14.1 2 -13Z",
+      "paint": [
+       "#ec9a5c",
+       "#f4a86a",
+       "#b98259"
+      ]
+     },
+     {
+      "d": "M5.5 -36C5.5 -32.96 3.04 -30.5 0 -30.5C-3.04 -30.5 -5.5 -32.96 -5.5 -36C-5.5 -39.04 -3.04 -41.5 0 -41.5C3.04 -41.5 5.5 -39.04 5.5 -36Z",
+      "paint": [
+       "#0b1012",
+       "#0b1012",
+       "#0b1012"
+      ]
+     },
+     {
+      "d": "M3 -36C3 -34.34 1.66 -33 0 -33C-1.66 -33 -3 -34.34 -3 -36C-3 -37.66 -1.66 -39 0 -39C1.66 -39 3 -37.66 3 -36Z",
+      "paint": [
+       "#c06a2b",
+       "#d27a35",
+       "#8f5a33"
+      ]
+     },
+     {
+      "d": "M1.2 -30C1.2 -29.34 0.66 -28.8 0 -28.8C-0.66 -28.8 -1.2 -29.34 -1.2 -30C-1.2 -30.66 -0.66 -31.2 0 -31.2C0.66 -31.2 1.2 -30.66 1.2 -30Z",
+      "paint": [
+       "#ec9a5c",
+       "#f4a86a",
+       "#b98259"
+      ]
+     }
+    ]
+   },
+   {
+    "element": "stab",
+    "shape": "roof light",
+    "layer": 1,
+    "x": 0.72,
+    "y": 0.724,
+    "size": 1.7,
+    "event": "pulse",
+    "box": [
+     -6,
+     -30,
+     12,
+     30
+    ],
+    "parts": [
+     {
+      "d": "M-1 -22L1 -22L1 0L-1 0Z",
+      "paint": [
+       "#243d46",
+       "#2a4a55",
+       "#1b2f36"
+      ]
+     },
+     {
+      "d": "M-4 -3L4 -3L4 0L-4 0Z",
+      "paint": [
+       "#243d46",
+       "#2a4a55",
+       "#1b2f36"
+      ]
+     },
+     {
+      "d": "M4.2 -25C4.2 -22.68 2.32 -20.8 0 -20.8C-2.32 -20.8 -4.2 -22.68 -4.2 -25C-4.2 -27.32 -2.32 -29.2 0 -29.2C2.32 -29.2 4.2 -27.32 4.2 -25Z",
+      "paint": [
+       "#ec9a5c",
+       "#f6b074",
+       "#c9895a"
+      ]
+     },
+     {
+      "d": "M2 -25C2 -23.9 1.1 -23 0 -23C-1.1 -23 -2 -23.9 -2 -25C-2 -26.1 -1.1 -27 0 -27C1.1 -27 2 -26.1 2 -25Z",
+      "paint": [
+       "#fff0dc",
+       "#fff6ea",
+       "#e4cfb9"
+      ]
+     }
+    ],
+    "glows": [
+     {
+      "at": [
+       0,
+       -25,
+       30,
+       30
+      ],
+      "stops": [
+       [
+        0,
+        "#ec9a5cb0"
+       ],
+       [
+        0.45,
+        "#c06a2b40"
+       ],
+       [
+        1,
+        "#c06a2b00"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

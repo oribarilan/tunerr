@@ -1,0 +1,40 @@
+# The paths that may be public, one on each line. A line that ends with / allows the folder and everything in it;
+# any other line allows one file. scripts/make-public-tree.sh copies only these paths, and scripts/check-public.sh
+# fails on any tracked path that is not here. A new top-level folder stays out until someone adds it here on purpose.
+Core/
+iOS/
+macOS/
+TunerrUITests/
+TunerrMacTests/
+Resources/Scenes/
+Resources/AppIcon.icon/
+Resources/credits.json
+Resources/Audio/lofi/
+Resources/Audio/lounge/
+Resources/Audio/techno/
+Resources/Audio/jam/
+Resources/Audio/kalimba/
+Resources/Audio/drift/
+tools/
+scripts/
+openspec/
+Config/Signing.xcconfig
+Config/release.env
+ReleaseNotes/
+docs/
+prototypes/music/
+prototypes/techno/
+.github/
+.githooks/
+AGENTS.md
+CONTRIBUTING.md
+README.md
+LICENSE
+AUDIO-LICENSE
+NOTICE
+THIRD-PARTY-NOTICES
+CREDITS
+project.yml
+.gitignore
+.gitleaks.toml
+.swift-format

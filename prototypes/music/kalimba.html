@@ -1,0 +1,572 @@
+<title>Tunerr Kalimba</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same app shell as the Techno and Forest prototypes, without step strips: transport, scene state, one row per element. */
+:root {
+  --bg: #f1eee8;
+  --surface: #faf8f4;
+  --ink: #26211b;
+  --muted: #685f53;
+  --line: #dcd5ca;
+  --accent: #85552a;
+  --signal: #2c7568;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #16130f; --surface: #201c17; --ink: #ece6dc; --muted: #a59b8d;
+    --line: #352f27; --accent: #d9a46a; --signal: #6fc2b3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16130f; --surface: #201c17; --ink: #ece6dc; --muted: #a59b8d;
+  --line: #352f27; --accent: #d9a46a; --signal: #6fc2b3;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-direction: column; gap: 2px; padding-block: 4px 6px; }
+.wordmark { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.transport { display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; padding: 16px; }
+#play {
+  width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: var(--surface);
+  display: grid; place-items: center; cursor: pointer; grid-row: span 2;
+}
+#play svg { width: 26px; height: 26px; fill: currentColor; }
+.tline { display: flex; align-items: center; gap: 10px; }
+.tline label { font-size: 13px; color: var(--muted); min-width: 52px; }
+.status { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; height: 28px; }
+.lab-e { margin-left: auto; font-size: 12px; color: var(--muted); }
+.energy { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; flex: none; }
+#energy-bar { display: block; height: 100%; width: 30%; background: var(--signal); transition: width .8s; }
+.scene { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.srow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.srow .lab { color: var(--muted); font-size: 13px; min-width: 58px; }
+.scene-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.heard { font-size: 14px; flex: 1; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 13px var(--mono); padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.layers { display: flex; flex-direction: column; }
+.layer { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.layer:first-child { border-top: 0; }
+.lhead { display: flex; align-items: center; gap: 10px; }
+.name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 104px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; transition: background .6s, transform .6s; }
+.dot.on { background: var(--signal); transform: scale(1.5); transition: none; }
+.kind { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 74px; text-align: right; }
+.kind.rest { color: var(--signal); }
+.more { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 14px; flex: none; }
+.more[aria-expanded="true"] { background: var(--bg); }
+.detail { display: grid; grid-template-columns: 84px 1fr 86px; gap: 6px 10px; align-items: center; font-size: 13px; }
+.detail[hidden] { display: none; }
+.detail .lab { color: var(--muted); }
+.readout { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.mix { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.mix h2 { font-family: var(--display); font-size: 17px; margin: 0; font-weight: 500; }
+.mix p { margin: 0; color: var(--muted); font-size: 13px; }
+#mixcode { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; user-select: all; }
+#copy { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dot, .dot.on, #energy-bar { transition: none; transform: none; } }
+@media (max-width: 420px) {
+  h1 { font-size: 34px; }
+  .name { min-width: 88px; }
+  .kind { min-width: 0; }
+  .detail { grid-template-columns: 72px 1fr 74px; }
+}
+.skip { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 5px 11px; font: 500 13px var(--body); cursor: pointer; }
+</style>
+
+<main>
+  <header>
+    <span class="wordmark">Tunerr · prototype</span>
+    <h1>Kalimba</h1>
+    <p class="sub">Generated live, with nothing recorded. A soft kalimba plays short pentatonic phrases with rests over a warm pad, and a second kalimba sometimes answers from the other side. Each spell (sparse, flowing, layered, rest) brings a new root or scale.</p>
+  </header>
+
+  <section class="card transport" aria-label="Playback">
+    <button id="play" aria-label="Play">
+      <svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <div class="tline"><label for="master">Volume</label><input id="master" type="range" min="0" max="100" value="75"></div>
+    <div class="tline"><span class="status" id="status">Tap play</span><span class="lab-e">Energy</span><span class="energy" aria-hidden="true"><span id="energy-bar"></span></span></div>
+  </section>
+
+  <section class="card scene" aria-label="Scene">
+    <div class="srow"><span class="lab">Purpose</span>
+      <span class="seg" role="group" aria-label="Purpose">
+        <button id="p-relax" aria-pressed="true">Relax</button><button id="p-focus" aria-pressed="false">Focus</button><button id="p-sleep" aria-pressed="false">Sleep</button>
+      </span>
+      <label class="toggle" for="fast"><input id="fast" type="checkbox"> Fast-forward (test)</label>
+      <button class="skip" id="skip" type="button">Next section</button>
+    </div>
+    <div class="srow"><span class="lab">Now</span><span class="scene-name" id="scene-name">Sparse</span><span class="status" id="scene-info">starts when you play</span></div>
+    <div class="srow"><span class="lab">Heard</span><span class="heard" id="happening">Nothing yet</span></div>
+  </section>
+
+  <section class="card layers" id="layers" aria-label="Elements"></section>
+
+  <section class="card mix" aria-label="Your mix">
+    <h2>Your mix</h2>
+    <p>Paste this back into the chat so I know what you changed.</p>
+    <div id="mixcode"></div>
+    <button id="copy">Copy mix</button>
+  </section>
+
+  <p class="note">Every sound is synthesized in your browser. No sound on iPhone? Turn off silent mode. Playback stops when the screen locks.</p>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = ([a, b]) => a + R() * (b - a);
+const dbToGain = db => Math.pow(10, db / 20);
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const pc = m => ((m % 12) + 12) % 12;
+const NOTE = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+
+// Pentatonic scales. Each Section picks a new root or scale.
+const SCALES = {
+  major: { label: "major pentatonic", steps: [0, 2, 4, 7, 9] },
+  minor: { label: "minor pentatonic", steps: [0, 3, 5, 7, 10] },
+  yo:    { label: "yo scale", steps: [0, 2, 5, 7, 9] },
+  sus:   { label: "suspended pentatonic", steps: [0, 2, 5, 7, 10] },
+  hira:  { label: "hirajōshi", steps: [0, 2, 3, 7, 8] },
+};
+let key = { root: 62, scale: "major" }; // root is the lowest melody note, G3 (55) to F♯4 (66)
+const keyName = k => `${NOTE[pc(k.root)]} ${SCALES[k.scale].label}`;
+
+const ELS = [
+  { id: "kalimba", name: "Kalimba", vol: 0.7, amount: 0.5, dist: 0.3, gain: 3, labels: ["How busy", "Distance"] },
+  { id: "answer", name: "Answer", vol: 0.55, amount: 0.45, dist: 0.5, gain: 5, labels: ["How often", "Distance"] },
+  { id: "low", name: "Low tines", vol: 0.5, amount: 0.4, dist: 0.35, gain: 7, labels: ["How often", "Distance"] },
+  { id: "pad", name: "Pad", vol: 0.45, amount: 0.4, dist: 0.5, gain: 4, labels: ["Glow", "Space"] },
+].map(e => ({ ...e, wiggleAt: 0, secDb: 0, lastAt: -99 }));
+const E = Object.fromEntries(ELS.map(e => [e.id, e]));
+
+// Each Section sets an energy level (phrase length, rests, tempo), a level offset per element (dB),
+// how often a phrase plays at all, how often the answer and the low tines come in.
+const SECTIONS = {
+  sparse:  { label: "Sparse",  energy: 0.3,  play: 1,   answer: 0.7, low: 0.5, db: {},                                  note: "A few notes, with long rests", next: ["flowing", "flowing", "rest"] },
+  flowing: { label: "Flowing", energy: 0.6,  play: 1,   answer: 1,   low: 0.8, db: { pad: -1 },                         note: "The melody starts to flow", next: ["layered", "sparse", "flowing", "rest"] },
+  layered: { label: "Layered", energy: 0.85, play: 1,   answer: 1.6, low: 1,   db: { pad: 1 }, canon: true,             note: "A second kalimba joins in from the other side", next: ["flowing", "sparse", "rest"] },
+  rest:    { label: "Rest",    energy: 0.1,  play: 0.3, answer: 0,   low: 0.3, db: { kalimba: -3, answer: -6, pad: 2 }, note: "The kalimbas rest and the pad hums on", next: ["sparse", "flowing"] },
+};
+// Focus keeps changes small and slow. Sleep only winds down: sparse, then rest, softer and darker over 30 minutes.
+const PURPOSES = {
+  relax: { scale: 1,   allow: null, slow: 1, react: 1, start: "sparse" },
+  focus: { scale: 0.4, allow: ["sparse", "flowing"], slow: 1.6, react: 0.5, start: "flowing" },
+  sleep: { scale: 0.7, allow: ["sparse", "rest"], slow: 1.3, react: 1, start: "sparse" },
+};
+const SLEEP_DB = { kalimba: 6, answer: 8, low: 6, pad: 5 };
+let purpose = "relax", energy = 0.3;
+const scene = { name: "sparse", until: 0, settle: 0, sleepStart: null };
+const ff = () => $("#fast").checked;
+const settle = () => (purpose === "sleep" ? scene.settle : 0);
+
+let ctx, master, bus, tone, sleepG, reverb, noise, playing = false, started = false, lastCtl = 0, pad = null;
+const mel = { nextAt: 0, idx: 4, dir: 1, last: null, side: -1, canonNoted: false };
+const Q = [];  // planned notes, sorted by time
+const ui = [];
+
+// ---------- audio graph ----------
+// Each element has two level chains (dry to the bus, wet to the reverb) so each note can set its own distance.
+function levelChain(dest) {
+  const vol = ctx.createGain(), sec = ctx.createGain(), wig = ctx.createGain();
+  vol.connect(sec); sec.connect(wig); wig.connect(dest);
+  return { vol, sec, wig };
+}
+const setLevel = (e, k, v, tc) => { for (const c of [e.dry, e.wet]) c[k].gain.setTargetAtTime(v, ctx.currentTime, tc); };
+function initAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (x) {}
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.3;
+  comp.connect(master);
+  sleepG = ctx.createGain(); sleepG.connect(comp);
+  tone = ctx.createBiquadFilter(); tone.type = "lowpass"; tone.frequency.value = 18000; tone.Q.value = 0.5; tone.connect(sleepG);
+  bus = ctx.createGain(); bus.gain.value = 1.4; bus.connect(tone);
+  reverb = ctx.createConvolver(); reverb.buffer = impulse(4.5, 3.2);
+  const wet = ctx.createGain(); wet.gain.value = 0.7; reverb.connect(wet); wet.connect(bus);
+  noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.05), ctx.sampleRate);
+  const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
+  for (const e of ELS) {
+    e.dry = levelChain(bus); e.wet = levelChain(reverb);
+    e.in = ctx.createGain(); e.lp = ctx.createBiquadFilter(); e.lp.type = "lowpass";
+    e.dryG = ctx.createGain(); e.sendG = ctx.createGain();
+    e.in.connect(e.lp); e.lp.connect(e.dryG); e.dryG.connect(e.dry.vol); e.lp.connect(e.sendG); e.sendG.connect(e.wet.vol);
+    applyLayer(e);
+  }
+}
+// A wooden room: stereo noise with a decay whose tail grows darker.
+function impulse(sec, t60) {
+  const sr = ctx.sampleRate, n = Math.round(sr * sec), pre = Math.round(sr * 0.015), b = ctx.createBuffer(2, n, sr);
+  for (let c = 0; c < 2; c++) {
+    const d = b.getChannelData(c); let y = 0;
+    for (let i = pre; i < n; i++) {
+      const t = (i - pre) / sr, a = 0.6 * Math.exp(-t / 1.5) + 0.05;
+      y += a * ((R() * 2 - 1) - y);
+      d[i] = y / Math.sqrt(a / (2 - a)) * Math.pow(10, -3 * t / t60) * Math.min(1, t / 0.03);
+    }
+  }
+  return b;
+}
+function applyLayer(e) {
+  if (!ctx) return;
+  const now = ctx.currentTime, d = e.dist;
+  setLevel(e, "vol", e.vol === 0 ? 0 : e.vol * e.vol * e.gain, 0.08);
+  e.lp.frequency.setTargetAtTime(18000 * Math.pow(0.18, d), now, 0.1);
+  e.dryG.gain.setTargetAtTime(dbToGain(-12 * d), now, 0.1);
+  e.sendG.gain.setTargetAtTime(0.08 + 0.8 * d, now, 0.1);
+}
+
+// ---------- voices ----------
+function osc(type, f, t, dest, gain) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = gain;
+  o.connect(g); g.connect(dest); o.start(t);
+  return o;
+}
+// Kalimba tine: a sine with a short FM pluck, a quick decay, a quiet beating metallic ring and a tiny click.
+function tine(n) {
+  const e = E[n.id], t = n.t, f = mtof(n.midi), v = n.vel, d = clamp(n.d, 0, 1);
+  const dur = lerp(2.6, 0.9, clamp((n.midi - 43) / 50, 0, 1)) * rnd([0.85, 1.15]);
+  const g = ctx.createGain(), mg = ctx.createGain(), rg = ctx.createGain(), cg = ctx.createGain();
+  const lp = ctx.createBiquadFilter(), pn = ctx.createStereoPanner(), dg = ctx.createGain(), wg = ctx.createGain();
+  const car = ctx.createOscillator(), mod = ctx.createOscillator();
+  car.frequency.value = f; mod.frequency.value = f;
+  mg.gain.setValueAtTime(f * 1.4 * v, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.07);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 0.3, t + 0.002); g.gain.setTargetAtTime(0, t + 0.002, dur / 5);
+  rg.gain.setValueAtTime(0, t); rg.gain.linearRampToValueAtTime(v * 0.035, t + 0.002); rg.gain.setTargetAtTime(0, t + 0.002, dur / 12);
+  cg.gain.setValueAtTime(v * 0.12, t); cg.gain.exponentialRampToValueAtTime(0.0001, t + 0.012);
+  mod.connect(mg); mg.connect(car.frequency); car.connect(g); g.connect(lp); rg.connect(lp); cg.connect(lp);
+  const nodes = [car, mod];
+  if (f * 5.43 < ctx.sampleRate * 0.45) nodes.push(osc("sine", f * 5.4, t, rg, 1), osc("sine", f * 5.43, t, rg, 1));
+  const click = ctx.createBufferSource(), bp = ctx.createBiquadFilter();
+  click.buffer = noise; bp.type = "bandpass"; bp.frequency.value = 3000; bp.Q.value = 0.8;
+  click.connect(bp); bp.connect(cg); click.start(t); click.stop(t + 0.02);
+  lp.type = "lowpass"; lp.frequency.value = 14000 * Math.pow(0.15, d); pn.pan.value = clamp(n.pan, -1, 1);
+  dg.gain.value = dbToGain(-14 * d); wg.gain.value = 0.12 + 0.7 * d;
+  lp.connect(pn); pn.connect(dg); dg.connect(e.dry.vol); pn.connect(wg); wg.connect(e.wet.vol);
+  car.start(t); mod.start(t);
+  for (const o of nodes) o.stop(t + dur + 0.1);
+  e.lastAt = t;
+}
+// Soft pad under the melody: detuned triangles on the root, fifth and one scale colour, crossfaded on each key change.
+const padCut = () => (220 + 1400 * Math.pow(E.pad.amount, 1.5)) * (0.7 + 0.6 * energy) * (1 - 0.6 * settle());
+function padGroup(k, t, fade) {
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(1, t, fade / 3); g.connect(E.pad.in);
+  const gr = { g, nodes: [], moveAt: 0 };
+  gr.lp = ctx.createBiquadFilter(); gr.lp.type = "lowpass"; gr.lp.Q.value = 0.8; gr.lp.frequency.value = padCut(); gr.lp.connect(g);
+  const colour = SCALES[k.scale].steps[R() < 0.5 ? 1 : 2];
+  for (const [m, lvl] of [[k.root - 24, 0.5], [k.root - 12, 1], [k.root - 5, 0.8], [k.root + colour, 0.5]]) {
+    for (const side of [-1, 1]) {
+      const pan = ctx.createStereoPanner(); pan.pan.value = side * 0.5 * R(); pan.connect(gr.lp);
+      const o = osc(m < k.root - 18 ? "sine" : "triangle", mtof(m), t, pan, 0.08 * lvl);
+      o.detune.value = side * (3 + 4 * R());
+      gr.nodes.push(o, osc("sine", 0.05 + 0.1 * R(), t, o.detune, 3 + 3 * R()));
+    }
+  }
+  return gr;
+}
+function changePad(t, fade) {
+  if (pad) { pad.g.gain.cancelScheduledValues(t); pad.g.gain.setTargetAtTime(0, t, fade / 3); for (const n of pad.nodes) n.stop(t + fade * 1.8); }
+  pad = padGroup(key, t, fade);
+}
+
+// ---------- melody ----------
+function scaleNotes(lo, hi) {
+  const st = SCALES[key.scale].steps, out = [];
+  for (let m = lo; m <= hi; m++) if (st.includes(pc(m - key.root))) out.push(m);
+  return out;
+}
+const isHome = m => pc(m - key.root) === 0 || pc(m - key.root) === 7;
+function nearestIdx(notes, m) {
+  let best = 0;
+  for (let i = 1; i < notes.length; i++) if (Math.abs(notes[i] - m) < Math.abs(notes[best] - m)) best = i;
+  return best;
+}
+function homeNear(notes, i) {
+  for (let r = 0; r < notes.length; r++) for (const j of [i - r, i + r]) if (j >= 0 && j < notes.length && isHome(notes[j])) return j;
+  return i;
+}
+const beat = () => 60 / (72 * (0.92 + 0.16 * energy) * (1 - 0.25 * settle()));
+// A phrase is a short random walk on the scale that comes to rest on the root or fifth. Sometimes the last motif returns, changed a little.
+function genPhrase() {
+  const notes = scaleNotes(key.root, key.root + 24), en = energy;
+  let ph;
+  if (mel.last && R() < 0.35) {
+    const shift = pick([0, 0, 1, -1]);
+    ph = mel.last.map(n => ({ ...n, midi: notes[clamp(nearestIdx(notes, n.midi) + shift, 0, notes.length - 1)] }));
+    const k = Math.floor(R() * ph.length);
+    ph[k].midi = notes[clamp(nearestIdx(notes, ph[k].midi) + pick([-1, 1]), 0, notes.length - 1)];
+  } else {
+    const len = Math.max(1, Math.round(lerp(1 + 2 * en, 3 + 6 * en, R()) * (0.6 + 0.8 * E.kalimba.amount)));
+    const durs = en < 0.4 ? [1, 1.5, 2, 2, 3] : en < 0.7 ? [0.5, 1, 1, 1.5, 2] : [0.5, 0.5, 1, 1, 1.5];
+    ph = [];
+    for (let k = 0; k < len; k++) {
+      if (R() < 0.3) mel.dir = -mel.dir;
+      const step = R() < 0.12 ? 0 : mel.dir * pick([1, 1, 1, 2, 2, 3]);
+      mel.idx += step;
+      if (mel.idx < 0 || mel.idx >= notes.length) { mel.dir = -mel.dir; mel.idx = clamp(mel.idx - 2 * step, 0, notes.length - 1); }
+      ph.push({ midi: notes[mel.idx], beats: pick(durs), vel: k === 0 ? 0.85 : 0.6 + 0.2 * R() });
+    }
+  }
+  const last = ph[ph.length - 1];
+  mel.idx = homeNear(notes, nearestIdx(notes, last.midi));
+  last.midi = notes[mel.idx]; last.beats = Math.max(last.beats, 2);
+  mel.last = ph;
+  return ph;
+}
+// The answer takes the end of the phrase an octave up, sometimes a step off, and also comes to rest at home.
+function answerPhrase(ph, canon) {
+  const notes = scaleNotes(key.root + 12, key.root + 36), shift = canon ? 0 : pick([0, 0, 1, -1]);
+  const src = canon ? ph : ph.slice(-Math.min(ph.length, 3 + Math.floor(R() * 3)));
+  const out = src.map(n => ({ ...n, midi: notes[clamp(nearestIdx(notes, n.midi + 12) + shift, 0, notes.length - 1)], vel: n.vel * 0.85 }));
+  const last = out[out.length - 1];
+  last.midi = notes[homeNear(notes, nearestIdx(notes, last.midi))];
+  return out;
+}
+function plan(n) { Q.push(n); Q.sort((a, b) => a.t - b.t); }
+function planPhrase(t) {
+  if (t > scene.until) { nextSection(t); t += 2 * beat(); } // a breath between Sections
+  const sec = SECTIONS[scene.name], P = PURPOSES[purpose], st = settle(), b = beat();
+  const rest = lerp(9, 1.5, energy) * rnd([0.8, 1.4]) * (1 + 1.5 * st) * lerp(1.3, 0.7, E.kalimba.amount) * b;
+  if (R() < Math.min(0.9, sec.low * lerp(0.15, 1.5, E.low.amount) * (1 - 0.5 * st))) {
+    plan({ t, id: "low", midi: key.root - pick([12, 12, 5, 24]), vel: 0.7 * (1 - 0.3 * st), pan: (R() - 0.5) * 0.3, d: E.low.dist + 0.3 * st });
+  }
+  if (R() > lerp(1, sec.play, P.scale) * (1 - 0.3 * st)) { mel.nextAt = t + rest; return; } // this time, only a rest
+  const ph = genPhrase(), d = E.kalimba.dist + 0.3 * st;
+  let dt = 0;
+  for (const n of ph) {
+    plan({ t: t + dt + (R() - 0.5) * 0.02, id: "kalimba", midi: n.midi, vel: n.vel * (1 - 0.4 * st), pan: mel.side * 0.4 + (R() - 0.5) * 0.15, d });
+    dt += n.beats * b;
+  }
+  let end = t + dt;
+  const chance = E.answer.amount * 1.6 * lerp(1, sec.answer, P.scale) * P.react * (1 - 0.8 * st);
+  if (E.answer.vol > 0 && R() < Math.min(0.95, chance)) {
+    const canon = sec.canon && P.scale === 1 && R() < 0.6;
+    const ans = answerPhrase(ph, canon), side = mel.side < 0 ? "right" : "left";
+    const at = canon ? t + 2 * b : t + dt - (ph[ph.length - 1].beats - rnd([0.75, 1.5])) * b;
+    let a = 0;
+    for (const n of ans) {
+      plan({ t: at + a + (R() - 0.5) * 0.02, id: "answer", midi: n.midi, vel: n.vel * (1 - 0.4 * st), pan: -mel.side * 0.6 + (R() - 0.5) * 0.15, d: E.answer.dist + 0.3 * st });
+      a += n.beats * b;
+    }
+    end = Math.max(end, at + a);
+    if (canon && !mel.canonNoted) { mel.canonNoted = true; noteAt(at, "The two kalimbas overlap in a round"); }
+    else if (!canon) noteAt(at, `The second kalimba answers from the ${side}`);
+  }
+  mel.nextAt = end + rest;
+}
+
+// ---------- scene: Sections, keys, Purpose ----------
+function note(text) { $("#happening").textContent = text; }
+function noteAt(t, text) { setTimeout(() => note(text), Math.max(0, (t - ctx.currentTime) * 1000)); }
+function nextKey(k) {
+  const small = purpose !== "relax", names = ["major", "minor", "yo", "sus"].concat(small ? [] : ["hira"]); // hirajōshi is dark, so it comes up less
+  if (R() < (small ? 0.6 : 0.4)) return { root: k.root, scale: pick(names.filter(n => n !== k.scale)) };
+  let root = k.root + pick(small ? [5, -5, 7, -7] : [5, -5, 7, -7, 2, -2, 3, -3]);
+  while (root > 66) root -= 12;
+  while (root < 55) root += 12;
+  return { root, scale: small ? k.scale : pick(names) };
+}
+function nextSection(t) {
+  const P = PURPOSES[purpose];
+  let name;
+  if (purpose === "sleep") name = scene.settle > 0.5 || scene.name === "rest" ? "rest" : "sparse";
+  else {
+    let opts = SECTIONS[scene.name].next.filter(n => !P.allow || P.allow.includes(n));
+    if (!opts.length) opts = P.allow;
+    name = pick(opts);
+  }
+  const stay = purpose === "sleep" && name === "rest" && scene.settle >= 1; // fully wound down: stay there
+  scene.until = stay ? Infinity : t + (ff() ? rnd([12, 20]) : rnd([60, 120])) * P.slow;
+  if (name === scene.name) return;
+  scene.name = name; mel.canonNoted = false;
+  if (R() < 0.3) mel.side = -mel.side;
+  key = nextKey(key);
+  changePad(t, (ff() ? 3 : rnd([6, 10])) * P.slow);
+  noteAt(t, `${SECTIONS[name].note}, in ${keyName(key)}`);
+}
+function control(now) {
+  const P = PURPOSES[purpose], f = ff();
+  if (purpose === "sleep") {
+    if (scene.sleepStart === null) scene.sleepStart = now;
+    scene.settle = Math.min(1, (now - scene.sleepStart) / (f ? 120 : 1800));
+  }
+  const st = settle(), sec = SECTIONS[scene.name];
+  let target = clamp(0.5 + (sec.energy - 0.5) * P.scale - 0.3 * st, 0, 1);
+  if (purpose === "sleep") target = Math.min(target, energy);
+  energy += (target - energy) * (1 - Math.exp(-0.25 / (f ? 4 : 15)));
+  for (const e of ELS) {
+    e.secDb = (sec.db[e.id] || 0) * P.scale - SLEEP_DB[e.id] * st;
+    setLevel(e, "sec", dbToGain(e.secDb), f ? 1.5 : 5);
+    if (now > e.wiggleAt) { setLevel(e, "wig", dbToGain((R() * 2 - 1) * 1.5), 1 + R() * 2); e.wiggleAt = now + 2 + R() * 5; }
+  }
+  tone.frequency.setTargetAtTime(18000 * Math.pow(0.09, st), now, 2);
+  sleepG.gain.setTargetAtTime(dbToGain(-8 * st), now, 2);
+  if (pad && now > pad.moveAt) { // the pad filter breathes slowly around the Glow setting
+    const tc = rnd([4, 9]);
+    pad.lp.frequency.setTargetAtTime(clamp(padCut() * Math.pow(2, (R() * 2 - 1) * 0.5 * (1 - 0.6 * st)), 80, 6000), now, tc);
+    pad.moveAt = now + tc * (1 + R());
+  }
+  renderScene(now);
+}
+function tick() {
+  if (!playing) return;
+  const now = ctx.currentTime;
+  if (mel.nextAt < now) mel.nextAt = now + 0.3;
+  while (mel.nextAt < now + 0.6) planPhrase(mel.nextAt);
+  while (Q.length && Q[0].t < now + 0.15) {
+    const n = Q.shift();
+    if (n.t < now - 0.05 || E[n.id].vol === 0) continue;
+    tine(n); ui.push({ t: n.t, id: n.id });
+  }
+  if (now - lastCtl >= 0.25 || now < lastCtl) { lastCtl = now; control(now); }
+}
+
+// ---------- UI ----------
+function renderScene(now) {
+  $("#scene-name").textContent = SECTIONS[scene.name].label;
+  const left = Math.max(0, Math.round(scene.until - now));
+  const when = isFinite(left) ? `changes in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "staying";
+  $("#scene-info").textContent = `${keyName(key)} · ${purpose === "sleep" ? `settling ${Math.round(scene.settle * 100)}%` : when}`;
+  $("#energy-bar").style.width = `${Math.round(energy * 100)}%`;
+  for (const e of ELS) {
+    const recent = now - e.lastAt < 2.5 || Q.some(n => n.id === e.id && n.t < now + 1);
+    const resting = e.vol === 0 || e.secDb < -18 || (e.id !== "pad" && !recent), c = $(`#chip-${e.id}`);
+    c.textContent = e.id === "pad" ? (e.vol === 0 ? "off" : `on ${NOTE[pc(key.root)]}`)
+      : e.vol === 0 ? "off" : e.id === "kalimba" ? (resting ? "resting" : "playing")
+      : e.id === "answer" ? (resting ? "listening" : "answering") : (resting ? "quiet" : "ringing");
+    c.classList.toggle("rest", resting);
+  }
+}
+function draw() {
+  if (ctx) {
+    if (ui.length > 200) ui.splice(0, ui.length - 200);
+    while (ui.length && ui[0].t <= ctx.currentTime) {
+      const d = $(`#dot-${ui.shift().id}`); d.classList.add("on"); setTimeout(() => d.classList.remove("on"), 120);
+    }
+  }
+  requestAnimationFrame(draw);
+}
+const word = (x, ws) => ws[Math.min(ws.length - 1, Math.floor(x * ws.length))];
+const metres = d => `~${Math.round(2 * Math.pow(25, d))} m`;
+const TEXT = {
+  kalimba: [a => word(a, ["sparse", "easy", "busy"]), metres],
+  answer: [a => word(a, ["rarely", "sometimes", "often", "nearly always"]), metres],
+  low: [a => word(a, ["rarely", "sometimes", "often"]), metres],
+  pad: [a => word(a, ["dark", "warm", "glowing", "bright"]), d => word(d, ["close", "room", "hall"])],
+};
+function mixCode() {
+  const parts = [`kalimba: purpose ${purpose}`];
+  for (const e of ELS) parts.push(`${e.id} vol${Math.round(e.vol * 100)} amount${Math.round(e.amount * 100)} dist${Math.round(e.dist * 100)}`);
+  $("#mixcode").textContent = parts.join(" · ");
+}
+function render() {
+  const root = $("#layers");
+  for (const e of ELS) {
+    const row = document.createElement("div"); row.className = "layer";
+    row.innerHTML = `
+      <div class="lhead">
+        <span class="name"><span class="dot" id="dot-${e.id}"></span>${e.name}</span>
+        <input type="range" id="vol-${e.id}" min="0" max="100" value="${Math.round(e.vol * 100)}" aria-label="${e.name} volume">
+        <span class="kind" id="chip-${e.id}">ready</span>
+        <button class="more" id="more-${e.id}" aria-expanded="false" aria-controls="det-${e.id}" aria-label="Tune ${e.name}">⋯</button>
+      </div>
+      <div class="detail" id="det-${e.id}" hidden>
+        <label class="lab" for="amt-${e.id}">${e.labels[0]}</label>
+        <input type="range" id="amt-${e.id}" min="0" max="100" value="${Math.round(e.amount * 100)}">
+        <span class="readout" id="ar-${e.id}"></span>
+        <label class="lab" for="dist-${e.id}">${e.labels[1]}</label>
+        <input type="range" id="dist-${e.id}" min="0" max="100" value="${Math.round(e.dist * 100)}">
+        <span class="readout" id="dr-${e.id}"></span>
+      </div>`;
+    root.appendChild(row);
+    const upd = () => { $(`#ar-${e.id}`).textContent = TEXT[e.id][0](e.amount); $(`#dr-${e.id}`).textContent = TEXT[e.id][1](e.dist); mixCode(); };
+    $(`#vol-${e.id}`).addEventListener("input", x => { e.vol = x.target.value / 100; applyLayer(e); mixCode(); });
+    $(`#amt-${e.id}`).addEventListener("input", x => { e.amount = x.target.value / 100; upd(); if (e.id === "pad" && pad) pad.moveAt = 0; });
+    $(`#dist-${e.id}`).addEventListener("input", x => { e.dist = x.target.value / 100; applyLayer(e); upd(); });
+    $(`#more-${e.id}`).addEventListener("click", x => {
+      const det = $(`#det-${e.id}`), open = det.hidden; det.hidden = !open; x.currentTarget.setAttribute("aria-expanded", open);
+    });
+    upd();
+  }
+}
+
+async function play() {
+  if (!ctx) initAudio();
+  await ctx.resume();
+  playing = true;
+  const now = ctx.currentTime;
+  if (!started) {
+    started = true;
+    scene.name = PURPOSES[purpose].start; energy = SECTIONS[scene.name].energy;
+    scene.until = now + (ff() ? rnd([12, 20]) : rnd([60, 120])) * PURPOSES[purpose].slow;
+    changePad(now + 0.05, ff() ? 2 : 5);
+    mel.nextAt = now + 1.5;
+    note(`${SECTIONS[scene.name].note}, in ${keyName(key)}`);
+  }
+  lastCtl = -1; // run the control step on the first tick
+  master.gain.cancelScheduledValues(now);
+  master.gain.setTargetAtTime(Math.pow($("#master").value / 100, 2), now, 0.3);
+  setPlayUI();
+}
+function pause() {
+  playing = false;
+  master.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+  setTimeout(() => { if (!playing) ctx.suspend(); }, 1500);
+  ui.length = 0; setPlayUI();
+}
+function setPlayUI() {
+  $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
+  $("#playicon").innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+  $("#status").textContent = playing ? "Playing" : "Paused";
+}
+
+render(); mixCode();
+$("#play").addEventListener("click", () => (playing ? pause() : play()));
+$("#master").addEventListener("input", x => { if (ctx && playing) master.gain.setTargetAtTime(Math.pow(x.target.value / 100, 2), ctx.currentTime, 0.05); });
+for (const name of Object.keys(PURPOSES)) $(`#p-${name}`).addEventListener("click", () => {
+  purpose = name;
+  for (const n of Object.keys(PURPOSES)) $(`#p-${n}`).setAttribute("aria-pressed", n === name);
+  scene.sleepStart = null; scene.settle = 0;
+  if (!started) $("#scene-name").textContent = SECTIONS[PURPOSES[name].start].label;
+  const allow = PURPOSES[name].allow;
+  if (!isFinite(scene.until) || (allow && !allow.includes(scene.name))) scene.until = 0;
+  mixCode();
+});
+$("#fast").addEventListener("change", () => { if (ff() && ctx) scene.until = Math.min(scene.until, ctx.currentTime + 10); });
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#mixcode").textContent); $("#copy").textContent = "Copied"; }
+  catch (x) { $("#copy").textContent = "Select the text above to copy"; }
+  setTimeout(() => ($("#copy").textContent = "Copy mix"), 2500);
+});
+setInterval(tick, 50);
+requestAnimationFrame(draw);
+$("#skip").addEventListener("click", () => { scene.until = 0; }); // end the current section at the next chance
+</script>

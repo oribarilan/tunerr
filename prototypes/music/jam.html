@@ -1,0 +1,861 @@
+<title>Tunerr Jam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same app shell as the Techno prototype, plus the Forest scene card for Purpose, Now and Heard. */
+:root {
+  --bg: #f0ede8;
+  --surface: #faf8f5;
+  --ink: #241f1b;
+  --muted: #6a625a;
+  --line: #ddd5cc;
+  --accent: #8a4b2a;
+  --signal: #c2861f;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #171310; --surface: #211b17; --ink: #ece4dc; --muted: #a59a8f;
+    --line: #3a3029; --accent: #e09a6c; --signal: #ecb85c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171310; --surface: #211b17; --ink: #ece4dc; --muted: #a59a8f;
+  --line: #3a3029; --accent: #e09a6c; --signal: #ecb85c;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-direction: column; gap: 2px; padding-block: 4px 6px; }
+.wordmark { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.transport { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; padding: 16px; }
+#play {
+  width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: var(--surface);
+  display: grid; place-items: center; cursor: pointer; grid-row: span 3;
+}
+#play svg { width: 26px; height: 26px; fill: currentColor; }
+.tline { display: flex; align-items: center; gap: 10px; }
+.tline label { font-size: 13px; color: var(--muted); min-width: 52px; }
+.tline .readout { min-width: 64px; }
+.status { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; height: 28px; }
+.scene { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.srow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.srow .lab { color: var(--muted); font-size: 13px; min-width: 58px; }
+.scene-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.heard { font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 13px var(--mono); padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.layers { display: flex; flex-direction: column; }
+.layer { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.layer:first-child { border-top: 0; }
+.lhead { display: flex; align-items: center; gap: 10px; }
+.name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 104px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; transition: background .25s, transform .25s; }
+.dot.on { background: var(--signal); transform: scale(1.5); transition: none; }
+.more { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 14px; flex: none; }
+.more[aria-expanded="true"] { background: var(--bg); }
+.detail { display: grid; grid-template-columns: 84px 1fr 86px; gap: 6px 10px; align-items: center; font-size: 13px; }
+.detail[hidden] { display: none; }
+.detail .lab { color: var(--muted); }
+.readout { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.strip { display: flex; align-items: center; gap: 10px; }
+.steps { flex: 1; display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.step { height: 10px; border-radius: 2px; background: var(--line); opacity: .6; }
+.step:nth-child(4n+1) { opacity: 1; }
+.step.hit { background: var(--accent); opacity: .6; }
+.step.hit.loud { opacity: 1; }
+.step.now { box-shadow: 0 0 0 1.5px var(--signal); }
+.lab-e { margin-left: auto; font-size: 12px; color: var(--muted); }
+.energy { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; flex: none; }
+#energy-bar { display: block; height: 100%; width: 45%; background: var(--signal); transition: width .8s; }
+.chip { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 84px; text-align: right; }
+.chip.rest { color: var(--signal); }
+.mix { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.mix h2 { font-family: var(--display); font-size: 17px; margin: 0; font-weight: 500; }
+.mix p { margin: 0; color: var(--muted); font-size: 13px; }
+#mixcode { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; user-select: all; }
+#copy { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dot, .dot.on { transition: none; transform: none; } #energy-bar { transition: none; } }
+@media (max-width: 420px) {
+  h1 { font-size: 34px; }
+  .name { min-width: 88px; }
+  .chip { min-width: 70px; }
+  .detail { grid-template-columns: 72px 1fr 74px; }
+}
+.skip { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 5px 11px; font: 500 13px var(--body); cursor: pointer; }
+</style>
+
+<main>
+  <header>
+    <span class="wordmark">Tunerr · prototype</span>
+    <h1>Jam</h1>
+    <p class="sub">A small funk and soul band, generated live with nothing recorded. It jams on a vamp through grooves, solos, trades, breakdowns and hits, and the players listen to each other.</p>
+  </header>
+
+  <section class="card transport" aria-label="Playback">
+    <button id="play" aria-label="Play">
+      <svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <div class="tline"><label for="master">Volume</label><input id="master" type="range" min="0" max="100" value="75"></div>
+    <div class="tline"><label for="tempo">Tempo</label><input id="tempo" type="range" min="92" max="112" value="100"><span class="readout" id="tempo-r"></span></div>
+    <div class="tline"><label for="swing">Swing</label><input id="swing" type="range" min="0" max="60" value="22"><span class="readout" id="swing-r"></span></div>
+    <span></span>
+    <div class="tline" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <label class="toggle" for="evolve"><input id="evolve" type="checkbox" checked> Evolve</label>
+      <label class="toggle" for="fast"><input id="fast" type="checkbox"> Fast-forward (test)</label>
+      <button class="skip" id="skip" type="button">Next section</button>
+    </div>
+    <span></span>
+    <div class="tline"><span class="status" id="status">Tap play</span><span class="lab-e">Energy</span><span class="energy" aria-hidden="true"><span id="energy-bar"></span></span></div>
+  </section>
+
+  <section class="card scene" aria-label="Band">
+    <div class="srow"><span class="lab">Purpose</span>
+      <span class="seg" role="group" aria-label="Purpose">
+        <button id="p-relax" aria-pressed="true">Relax</button><button id="p-focus" aria-pressed="false">Focus</button><button id="p-sleep" aria-pressed="false">Sleep</button>
+      </span>
+    </div>
+    <div class="srow"><span class="lab">Now</span><span class="scene-name" id="scene-name">Groove</span><span class="status" id="scene-info">starts when you play</span></div>
+    <div class="srow"><span class="lab">Vamp</span><span class="heard" id="vamp"></span></div>
+    <div class="srow"><span class="lab">Heard</span><span class="heard" id="happening" aria-live="polite">Nothing yet</span></div>
+  </section>
+
+  <section class="card layers" id="layers" aria-label="Players"></section>
+
+  <section class="card mix" aria-label="Your mix">
+    <h2>Your mix</h2>
+    <p>Paste this back into the chat so I know what you changed.</p>
+    <div id="mixcode"></div>
+    <button id="copy">Copy mix</button>
+  </section>
+
+  <p class="note">Every sound is synthesized in your browser. No sound on iPhone? Turn off silent mode. Playback stops when the screen locks.</p>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const mod = (x, n) => ((x % n) + n) % n;
+const dbToGain = db => Math.pow(10, db / 20);
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const gauss = () => (R() + R() + R() - 1.5) / 1.5; // -1..1, most values near 0
+const hv = () => 0.9 + R() * 0.2;                 // velocity humanizing
+
+// ---------- harmony ----------
+// A vamp is one or two chords that alternate every `bars` bars. Voicings are rootless, in the middle register;
+// `root` is the bass note. Leads solo on the Dorian scale of `key`.
+const VAMPS = [
+  { name: "Em9 to A13", key: 64, bars: 2, chords: [
+    { name: "Em9", root: 28, q: "m", voicing: [55, 59, 62, 66] },
+    { name: "A13", root: 33, q: "7", voicing: [55, 61, 66, 71] }] },
+  { name: "Dm9 to G13", key: 62, bars: 2, chords: [
+    { name: "Dm9", root: 38, q: "m", voicing: [53, 57, 60, 64] },
+    { name: "G13", root: 31, q: "7", voicing: [53, 59, 64, 69] }] },
+  { name: "Am9 to D9", key: 69, bars: 1, chords: [
+    { name: "Am9", root: 33, q: "m", voicing: [55, 60, 64, 71] },
+    { name: "D9", root: 38, q: "7", voicing: [54, 60, 64, 69] }] },
+  { name: "Cm9 to F13", key: 60, bars: 2, chords: [
+    { name: "Cm9", root: 36, q: "m", voicing: [51, 55, 58, 62] },
+    { name: "F13", root: 29, q: "7", voicing: [51, 57, 62, 67] }] },
+  { name: "Gm9", key: 67, bars: 4, chords: [
+    { name: "Gm9", root: 31, q: "m", voicing: [53, 58, 62, 69] }] },
+];
+const DOR = [0, 2, 3, 5, 7, 9, 10];
+const deg = (key, i) => key + DOR[mod(i, 7)] + 12 * Math.floor(i / 7);
+const CHORD_TONES = { m: [0, 3, 7, 10, 14], "7": [0, 4, 7, 10, 14, 21] };
+const BASS_TONES = { m: [0, 12, 7, 10, 3, 5, -2], "7": [0, 12, 7, 10, 4, 9, -2] }; // root, octave, fifth, seventh, third, sixth, low seventh
+const chordPcs = (ch, key) => CHORD_TONES[ch.q].map(x => mod(ch.root - key + x, 12));
+function snap(i, pcs) { for (const d of [0, 1, -1, 2, -2]) if (pcs.includes(DOR[mod(i + d, 7)])) return i + d; return i; }
+
+// ---------- players ----------
+// feel: how far the player sits behind (+) or ahead (-) of the beat, in seconds. jit: how loose each note is.
+const LAYERS = [
+  { id: "drums", name: "Drums", vol: 0.8, busy: 0.5, space: 0.2, amt: "Busy", dist: "Room", feel: 0, jit: 0.003 },
+  { id: "bass", name: "Bass", vol: 0.72, busy: 0.5, space: 0.1, amt: "Moves", dist: "Depth", feel: 0.006, jit: 0.005 },
+  { id: "clav", name: "Clav", vol: 0.62, busy: 0.5, space: 0.3, amt: "Chops", dist: "Space", feel: -0.003, jit: 0.005 },
+  { id: "keys", name: "Keys", vol: 0.5, busy: 0.4, space: 0.5, amt: "Swell", dist: "Wash", feel: 0.012, jit: 0.008 },
+  { id: "guitar", name: "Guitar", vol: 0.55, busy: 0.5, space: 0.35, amt: "Licks", dist: "Echo", feel: 0.004, jit: 0.011 },
+  { id: "horn", name: "Horn", vol: 0.55, busy: 0.5, space: 0.45, amt: "Blow", dist: "Hall", feel: 0.012, jit: 0.014 },
+].map(l => ({ ...l, active: true, pattern: Array(16).fill(null), wiggleAt: 0, push: 0, pos: 0, motif: null, fill: null, fillStart: 16, run: null }));
+const L = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+const LEADS = ["guitar", "horn"];
+const isLead = l => LEADS.includes(l.id);
+const otherLead = l => L[l.id === "guitar" ? "horn" : "guitar"];
+// Lead range and register in scale steps from the key; the register climbs by `rise` as a solo builds.
+const LEADCFG = { guitar: { lo: 0, hi: 14, center: 5, rise: 5 }, horn: { lo: -5, hi: 9, center: 0, rise: 5 } };
+L.guitar.pos = LEADCFG.guitar.center; L.horn.pos = LEADCFG.horn.center;
+// How many dB each player drops when Sleep has fully settled.
+const SLEEP_DB = { drums: 10, bass: 6, clav: 14, keys: 3, guitar: 12, horn: 12 };
+
+// ---------- sections ----------
+// energy: where the section sits; build: how much it climbs from its first bar to its last. len/ff: bars (fast-forward).
+const ALL = LAYERS.map(l => l.id);
+const SECTIONS = {
+  groove:    { label: "Groove", energy: 0.5, len: 16, ff: 4, parts: ALL, next: ["solo", "solo", "trade", "breakdown", "hits", "simmer"] },
+  solo:      { label: "Solo", energy: 0.52, build: 0.38, len: 16, ff: 6, parts: ALL, next: ["groove", "trade", "hits"] },
+  trade:     { label: "Trade", energy: 0.62, build: 0.18, len: 16, ff: 4, parts: ALL, next: ["groove", "hits", "solo"] },
+  breakdown: { label: "Breakdown", energy: 0.32, len: 8, ff: 2, parts: ["drums", "bass"], next: ["groove", "hits"] },
+  hits:      { label: "Hits", energy: 0.82, len: 4, ff: 2, parts: ALL, next: ["groove"] },
+  simmer:    { label: "Simmer", energy: 0.28, len: 16, ff: 4, parts: ["drums", "bass", "keys"], next: ["groove", "solo"] },
+};
+const VAMP_CHANCE = { groove: 0.45, simmer: 0.3, solo: 0.2 };
+const FIGURES = [[0, 3, 6], [0, 3, 6, 10], [0, 6, 10, 12], [0, 3, 8, 11, 14], [0, 7, 10]];
+// Relax plays the full arc. Focus keeps a narrow middle band. Sleep only winds down (30 min, 2 min in fast-forward).
+const PURPOSES = { relax: { allow: null }, focus: { allow: ["groove", "solo", "trade"] }, sleep: { allow: ["groove", "simmer"] } };
+
+let section = "groove", secBar = 0, secLen = 16, energy = 0.45, vampIdx = 0, pending = null;
+let soloist = L.horn, solo = null, trade = null, hitsFig = FIGURES[0];
+let dropBack = false, heat = 0, crashNext = false, drift = 0, purpose = "relax", settle = 0, lastTick = 0;
+const fast = () => $("#fast").checked;
+const evolve = () => $("#evolve").checked;
+// Busy, pushed by energy, by a building solo (drums) and by a breakdown (bass), and pulled down as Sleep settles.
+const eb = l => clamp((l.busy + (energy - 0.5) * 0.7 + (l.id === "drums" ? heat * 0.4 : 0) + (section === "breakdown" && l.id === "bass" ? 0.2 : 0)) * (1 - 0.8 * settle), 0, 1);
+const thin = () => section === "solo" ? 0.45 : section === "trade" ? 0.65 : 1; // the comping leaves room for a soloist
+
+let ctx, master, bus, reverb, noise, pulse, echo, playing = false, timer;
+let step = 0, bar = 0, nextTime = 0;
+const ui = [];
+const bpmNow = () => +$("#tempo").value + drift;
+const stepDur = () => 60 / bpmNow() / 4;
+const vamp = () => VAMPS[vampIdx];
+const curChord = () => vamp().chords[Math.floor(secBar / vamp().bars) % vamp().chords.length];
+function nextChord() {
+  if (secBar + 1 < secLen) return vamp().chords[Math.floor((secBar + 1) / vamp().bars) % vamp().chords.length];
+  return VAMPS[pending && pending.vamp != null ? pending.vamp : vampIdx].chords[0];
+}
+
+// ---------- patterns ----------
+const KICK_W = [1, 0, 0.12, 0.3, 0, 0, 0.3, 0.42, 0.15, 0, 0.55, 0.3, 0, 0, 0.28, 0.18];
+const GHOST_W = [0, 0.15, 0.25, 0.5, 0, 0.3, 0.2, 0.6, 0, 0.5, 0.3, 0.35, 0, 0.25, 0.35, 0.55];
+const BASS_W = [0, 0.15, 0.35, 0.5, 0.25, 0.2, 0.55, 0.45, 0.3, 0.15, 0.5, 0.45, 0.2, 0.35, 0.5, 0.4];
+const CLAV_W = [0.25, 0.1, 0.65, 0.45, 0.15, 0.55, 0.35, 0.6, 0.2, 0.1, 0.65, 0.45, 0.15, 0.55, 0.35, 0.5];
+function genHits(l, s) {
+  const on = hitsFig.includes(s), first = s === hitsFig[0];
+  switch (l.id) {
+    case "drums": return on ? { k: 1, sn: 0.85, h: 0 } : s % 2 === 0 ? { k: 0, sn: 0, h: 0.35 } : null;
+    case "bass": return on ? { vel: first ? 1 : 0.85, ti: first ? 0 : pick([0, 1]), len: 2 } : null;
+    case "clav": return on ? { vel: 0.95, n: 4, mute: false, up: true } : null;
+    case "keys": return on ? { vel: 0.8, len: 2 } : null;
+  }
+  return null;
+}
+function genStep(l, s) {
+  if (section === "hits") return genHits(l, s);
+  const b = eb(l);
+  switch (l.id) {
+    case "drums": {
+      const k = s === 0 ? 1 : R() < KICK_W[s] * (0.25 + b) ? 0.55 + 0.35 * R() : 0;
+      let sn = s === 4 || s === 12 ? 1 : 0;
+      if (!sn && !k && R() < GHOST_W[s] * b * 1.2) sn = 0.1 + 0.14 * R(); // ghost notes
+      let h = 0, ho = false;
+      if (s % 4 === 0) h = 0.75;
+      else if (s % 2 === 0) h = R() < 0.4 + b ? 0.5 : 0;
+      else h = R() < b * 0.65 ? 0.28 : 0;
+      if ((s === 14 && R() < 0.2 + 0.3 * b) || (s === 6 && R() < 0.1 * b)) { h = 0.6; ho = true; }
+      return k || sn || h ? { k, sn, h, ho } : null;
+    }
+    case "bass":
+      if (s === 0) return { vel: 1, ti: 0, len: pick([2, 3, 3, 4]) };
+      if (R() > BASS_W[s] * (0.4 + 1.1 * b)) return null;
+      if (R() < 0.18) return { vel: 0.35, dead: true, len: 1 };
+      return { vel: 0.55 + 0.4 * R(), ti: pick([0, 0, 1, 1, 2, 2, 3, 4, 5, 6]), len: pick([1, 1, 2, 2, 3]), slide: R() < 0.12 };
+    case "clav":
+      return R() < CLAV_W[s] * (0.25 + b) * thin() ? { vel: 0.5 + 0.45 * R(), n: thin() < 1 ? 2 : pick([3, 3, 4]), mute: R() < 0.3, up: s % 2 === 0 } : null;
+    case "keys":
+      if (s === 0) return { vel: 0.6 + 0.15 * R(), len: 16 };
+      return [3, 6, 10, 11, 14].includes(s) && R() < b * 0.28 ? { vel: 0.4 + 0.2 * R(), len: 2 + Math.floor(R() * 3) } : null;
+  }
+  return null; // leads are planned bar by bar in planLeads
+}
+function tidy(l) {
+  if (l.id === "clav" && section !== "hits" && l.pattern.filter(Boolean).length < 2) l.pattern[pick([2, 10])] = { vel: 0.8, n: 3, mute: false, up: true };
+  if (l.id === "bass") { // a bass note rings until the next one
+    let next = 16;
+    for (let s = 15; s >= 0; s--) if (l.pattern[s]) { l.pattern[s].len = Math.min(l.pattern[s].len, next - s); next = s; }
+  }
+}
+function generate(l) {
+  if (isLead(l)) return;
+  l.pattern = Array.from({ length: 16 }, (_, s) => genStep(l, s));
+  tidy(l);
+}
+function mutate(l) {
+  for (let k = 0, n = 1 + Math.floor(R() * 3); k < n; k++) { const s = Math.floor(R() * 16); l.pattern[s] = genStep(l, s); }
+  tidy(l);
+}
+const onsets = p => p.map((x, s) => (x ? s : -1)).filter(s => s >= 0);
+
+// One bar of a lead line: a walk on the scale that lands on chord tones on the beat and at phrase ends.
+// o: { build 0..1, from, to (steps), endPhrase, rhythm (onsets to reuse, for motifs and answers), ch }
+function phraseBar(l, o) {
+  const c = LEADCFG[l.id], key = vamp().key, pcs = chordPcs(o.ch, key), pat = Array(16).fill(null);
+  const d = clamp(0.05 + l.busy * 0.5 + o.build * 0.55, 0.1, 0.95);
+  let ons = o.rhythm ? o.rhythm.filter(s => s >= o.from && s < o.to) : [];
+  if (!ons.length) for (let s = o.from; s < o.to; s++) if (R() < (s % 2 ? 0.7 * d * d : 0.2 + 0.6 * d)) ons.push(s);
+  if (!ons.length) ons.push(o.from);
+  const center = c.center + c.rise * o.build;
+  if (o.rhythm) l.pos = clamp(l.pos + pick([-2, -1, 1, 2]), c.lo, c.hi); // restate the motif a step away
+  ons.forEach((s, k) => {
+    const last = k === ons.length - 1;
+    if (k > 0 || !o.rhythm) {
+      const mv = R() < 0.55 ? 1 : R() < 0.6 ? 2 : 3 + Math.floor(R() * 3);
+      const up = l.pos < center - 2 ? R() < 0.75 : l.pos > center + 2 ? R() < 0.25 : R() < 0.5;
+      l.pos = clamp(l.pos + (up ? mv : -mv), c.lo, c.hi);
+    }
+    if (s % 4 === 0 || last) l.pos = clamp(snap(l.pos, pcs), c.lo, c.hi);
+    const next = last ? (o.endPhrase ? 16 : o.to) : ons[k + 1];
+    const len = last && o.endPhrase ? Math.max(2, Math.min(next - s, 6)) : R() < 0.22 ? 1 : next - s;
+    pat[s] = {
+      note: deg(key, l.pos), len: clamp(len, 1, 8),
+      vel: clamp(0.55 + 0.3 * o.build + (s % 4 === 0 ? 0.08 : 0) + (l.pos - center) * 0.02 + gauss() * 0.08, 0.3, 1),
+      bend: l.id === "guitar" && len >= 2 && R() < 0.2 ? pick([1, 2]) : 0,
+      fall: l.id === "horn" && last && o.endPhrase && R() < 0.35,
+    };
+  });
+  return pat;
+}
+// A solo is phrases of one to three bars with rests between them; rests get rarer as it builds.
+function soloPlan(n) {
+  const plan = [];
+  while (plan.length < n) {
+    const p = plan.length / n;
+    for (let k = 1 + Math.floor(R() * (p < 0.5 ? 2 : 3)); k > 0; k--) plan.push(true);
+    if (R() < 0.8 - 0.6 * p) plan.push(false);
+  }
+  plan.length = n; plan[n - 1] = true;
+  if (n >= 4 && !plan.includes(false)) plan[2] = false;
+  return plan;
+}
+function makeFill(start) {
+  const f = Array(16).fill(null), type = pick(["snare", "toms", "mix"]), dense = energy > 0.5;
+  for (let s = start; s < 16; s++) {
+    if (!dense && s % 2 && R() < 0.7) continue;
+    const prog = (s - start) / (16 - start);
+    const kind = type === "snare" ? "sn" : type === "toms" ? ["t0", "t1", "t2"][Math.min(2, Math.floor(prog * 3))] : s % 2 ? "sn" : pick(["t0", "t1", "t2", "sn"]);
+    f[s] = { kind, vel: 0.45 + 0.5 * prog };
+  }
+  return f;
+}
+
+// ---------- audio graph ----------
+function gainNode(v) { const g = ctx.createGain(); g.gain.value = v; return g; }
+function filt(type, f, q) { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; if (q != null) x.Q.value = q; return x; }
+function osc(type, f, t, stop) { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.start(t); if (stop != null) o.stop(stop); return o; }
+function initAudio(c) {
+  ctx = c || new (window.AudioContext || window.webkitAudioContext)();
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  master = gainNode(0); master.connect(ctx.destination);
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.ratio.value = 3.5; comp.attack.value = 0.006; comp.release.value = 0.2;
+  comp.connect(master);
+  bus = gainNode(1); bus.connect(comp);
+  reverb = ctx.createConvolver(); reverb.buffer = impulse(1.9, 3.2); reverb.connect(bus);
+  noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
+  pulse = pulseWave(0.22);
+  for (const l of LAYERS) {
+    l.in = gainNode(1); l.lp = filt("lowpass", 18000); l.out = gainNode(0); l.wiggle = gainNode(1); l.sg = gainNode(1);
+    l.mute = gainNode(l.active ? 1 : 0); l.send = gainNode(0);
+    l.in.connect(l.lp); l.lp.connect(l.out); l.out.connect(l.wiggle); l.wiggle.connect(l.sg); l.sg.connect(l.mute);
+    l.mute.connect(bus); l.mute.connect(l.send); l.send.connect(reverb);
+    l.vin = l.in;
+  }
+  // Keys: a tremolo, like a suitcase electric piano.
+  const trem = gainNode(0.82), lfo = osc("sine", 4.3, ctx.currentTime), depth = gainNode(0.18);
+  lfo.connect(depth); depth.connect(trem.gain); trem.connect(L.keys.in); L.keys.vin = trem;
+  // Guitar: a little amp drive, then a dotted-eighth echo.
+  const pre = gainNode(2.5), shaper = ctx.createWaveShaper(), post = gainNode(0.8), curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) curve[i] = Math.tanh(2.2 * (i / 511.5 - 1));
+  shaper.curve = curve; pre.connect(shaper); shaper.connect(post); post.connect(L.guitar.in); L.guitar.vin = pre;
+  echo = ctx.createDelay(2); const fb = gainNode(0.32), el = filt("lowpass", 2400);
+  L.guitar.echoSend = gainNode(0); L.guitar.mute.connect(L.guitar.echoSend); L.guitar.echoSend.connect(echo);
+  echo.connect(el); el.connect(fb); fb.connect(echo); el.connect(bus);
+  LAYERS.forEach(applyLayer);
+}
+function pulseWave(duty) {
+  const n = 48, re = new Float32Array(n), im = new Float32Array(n);
+  for (let k = 1; k < n; k++) re[k] = Math.sin(k * Math.PI * duty) / k;
+  return ctx.createPeriodicWave(re, im);
+}
+function impulse(sec, decay) {
+  const n = Math.round(ctx.sampleRate * sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / n, decay); }
+  return b;
+}
+function applyLayer(l) {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  l.out.gain.setTargetAtTime(l.vol === 0 ? 0 : Math.pow(l.vol, 2), now, 0.05);
+  l.lp.frequency.setTargetAtTime(18000 * Math.pow(0.15, l.space), now, 0.05);
+  l.send.gain.setTargetAtTime(0.04 + 0.6 * l.space, now, 0.05);
+  if (l.echoSend) l.echoSend.gain.setTargetAtTime(0.05 + 0.4 * l.space, now, 0.05);
+}
+
+// ---------- voices ----------
+const env = (g, t, peak, decay) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + decay); };
+function noiseSrc(t, dur) { const s = ctx.createBufferSource(); s.buffer = noise; s.start(t, R() * 0.5); s.stop(t + dur); return s; }
+function loopNoise(t, dur) { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.start(t, R()); s.stop(t + dur); return s; }
+function voiceKick(l, t, v) {
+  const o = osc("sine", 135, t, t + 0.45), g = gainNode(0);
+  o.frequency.setValueAtTime(135, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.08);
+  env(g, t, v * 0.95, 0.34); o.connect(g); g.connect(l.vin);
+  const c = noiseSrc(t, 0.03), cf = filt("bandpass", 2800, 1.2), cg = gainNode(0);
+  env(cg, t, v * 0.12, 0.018); c.connect(cf); cf.connect(cg); cg.connect(l.vin);
+}
+function voiceSnare(l, t, v, rim) {
+  if (rim) { // cross-stick for the quiet sections
+    const o = osc("triangle", 1650, t, t + 0.06), g = gainNode(0); env(g, t, v * 0.22, 0.035); o.connect(g); g.connect(l.vin);
+    const n = noiseSrc(t, 0.05), f = filt("bandpass", 3200, 1.5), ng = gainNode(0); env(ng, t, v * 0.12, 0.03);
+    n.connect(f); f.connect(ng); ng.connect(l.vin);
+    return;
+  }
+  const n = noiseSrc(t, 0.3), hp = filt("highpass", 1400), lp = filt("lowpass", 9000), ng = gainNode(0);
+  env(ng, t, v * 0.5, 0.08 + 0.14 * v); n.connect(hp); hp.connect(lp); lp.connect(ng); ng.connect(l.vin);
+  const o = osc("triangle", 220, t, t + 0.15), og = gainNode(0);
+  o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(170, t + 0.05);
+  env(og, t, v * 0.4, 0.06 + 0.05 * v); o.connect(og); og.connect(l.vin);
+}
+const METAL = [2, 3, 4.16, 5.43, 6.79, 8.21];
+function metal(t, stop, base) { const sum = gainNode(1 / 6); for (const r of METAL) osc("square", base * r, t, stop).connect(sum); return sum; }
+function voiceHat(l, t, v, open) {
+  if (l.choke) { l.choke.gain.setTargetAtTime(0, t, 0.006); l.choke = null; } // a new hat closes an open one
+  const dur = open ? 0.32 : 0.03 + 0.025 * v, m = metal(t, t + dur + 0.05, 40), bp = filt("bandpass", 10000, 0.8), hp = filt("highpass", 7000), g = gainNode(0);
+  env(g, t, v * 0.32, dur); m.connect(bp); bp.connect(hp); hp.connect(g);
+  if (open) { const c = gainNode(1); g.connect(c); c.connect(l.vin); l.choke = c; } else g.connect(l.vin);
+}
+function voiceCrash(l, t, v) {
+  const m = metal(t, t + 2.2, 63), n = loopNoise(t, 2.2), ng = gainNode(0.6), hp = filt("highpass", 4500), g = gainNode(0);
+  env(g, t, v * 0.28, 1.9); m.connect(hp); n.connect(ng); ng.connect(hp); hp.connect(g); g.connect(l.vin);
+}
+function voiceTom(l, t, v, i) {
+  const f = [196, 147, 110][i], o = osc("sine", f, t, t + 0.4), g = gainNode(0);
+  o.frequency.setValueAtTime(f * 1.5, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+  env(g, t, v * 0.6, 0.28); o.connect(g); g.connect(l.vin);
+}
+function voiceBass(l, t, v, m, dur, dead, slide) {
+  const f = mtof(m), end = t + dur + 0.3, o = osc("sawtooth", f, t, end), sub = osc("sine", f, t, end), sg = gainNode(0.6), lp = filt("lowpass", 400, 1.5), g = gainNode(0);
+  if (slide) for (const x of [o, sub]) { x.frequency.setValueAtTime(f * 0.944, t); x.frequency.setTargetAtTime(f, t + 0.01, 0.025); } // hammer-on from a semitone below
+  const cut = dead ? 380 : 260 + 700 * v + 500 * energy, peak = v * (dead ? 0.21 : 0.32);
+  lp.frequency.setValueAtTime(cut * 2.4, t); lp.frequency.setTargetAtTime(cut * 0.7, t + 0.005, 0.09);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+  g.gain.setTargetAtTime(peak * 0.55, t + 0.01, 0.2);
+  g.gain.setTargetAtTime(0.0001, t + (dead ? 0.04 : dur), dead ? 0.012 : 0.03);
+  o.connect(lp); sub.connect(sg); sg.connect(lp); lp.connect(g); g.connect(l.vin);
+}
+function voiceClav(l, t, m, v, mute) {
+  const dur = mute ? 0.045 : 0.16 + 0.08 * v, o = ctx.createOscillator();
+  o.setPeriodicWave(pulse); o.frequency.value = mtof(m); o.start(t); o.stop(t + dur + 0.1);
+  const hp = filt("highpass", 250), bp = filt("lowpass", 1200, 5), g = gainNode(0);
+  bp.frequency.setValueAtTime(mute ? 1400 : 1800 + 4200 * v, t); bp.frequency.setTargetAtTime(mute ? 900 : 1100, t, 0.06); // a quick wah on each chop
+  env(g, t, v * (mute ? 0.35 : 0.6), dur); o.connect(hp); hp.connect(bp); bp.connect(g); g.connect(l.vin);
+}
+function voiceKeys(l, t, m, v, dur) { // two-operator FM electric piano with a tine bark on the attack
+  const f = mtof(m), stop = t + dur + 1.5, car = osc("sine", f, t, stop), md = osc("sine", f, t, stop), mg = gainNode(0);
+  const tine = osc("sine", f * 14, t, t + 0.2), tg = gainNode(0), g = gainNode(0), peak = v * 0.2;
+  mg.gain.setValueAtTime(f * (0.8 + 1.6 * v), t); mg.gain.setTargetAtTime(f * 0.18, t, 0.35);
+  tg.gain.setValueAtTime(f * 1.2 * v, t); tg.gain.setTargetAtTime(0, t, 0.02);
+  md.connect(mg); mg.connect(car.frequency); tine.connect(tg); tg.connect(car.frequency);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.006);
+  g.gain.setTargetAtTime(peak * 0.4, t + 0.01, 0.8); g.gain.setTargetAtTime(0.0001, t + dur, 0.3);
+  car.connect(g); g.connect(l.vin);
+}
+function vibrato(t, rate, cents, after, full, targets, stop) {
+  const lfo = osc("sine", rate, t, stop), vg = gainNode(0);
+  vg.gain.setValueAtTime(0, t + after); vg.gain.linearRampToValueAtTime(cents, t + full);
+  lfo.connect(vg); for (const p of targets) vg.connect(p);
+}
+function voiceGuitar(l, t, m, v, dur, bend) {
+  const f = mtof(m), stop = t + dur + 0.4, o1 = osc("sawtooth", f, t, stop), o2 = osc("sawtooth", f, t, stop);
+  o1.detune.value = -7; o2.detune.value = 7;
+  if (bend) for (const o of [o1, o2]) { o.frequency.setValueAtTime(f * Math.pow(2, -bend / 12), t); o.frequency.setTargetAtTime(f, t + 0.04, 0.05); }
+  if (dur > 0.22) vibrato(t, 5.2 + R() * 0.8, 22, 0.15, Math.min(dur, 0.6), [o1.detune, o2.detune], stop);
+  const lp = filt("lowpass", 2000, 3), g = gainNode(0), peak = v * 0.12;
+  lp.frequency.setValueAtTime(1600 + 3000 * v, t); lp.frequency.setTargetAtTime(1100 + 1400 * v, t + 0.01, 0.25);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+  g.gain.setTargetAtTime(peak * 0.7, t + 0.01, 0.3); g.gain.setTargetAtTime(0.0001, t + dur, 0.05);
+  o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(l.vin);
+}
+function voiceHorn(l, t, m, v, dur, fall) {
+  const f = mtof(m), stop = t + dur + 0.5, o = osc("sawtooth", f, t, stop), o2 = osc("triangle", f, t, stop);
+  o2.detune.value = 5;
+  for (const x of [o, o2]) { // scoop up into the note; sometimes fall off the end of a phrase
+    x.frequency.setValueAtTime(f * 0.97, t); x.frequency.setTargetAtTime(f, t, 0.035);
+    if (fall) x.frequency.setTargetAtTime(f * 0.84, t + dur - 0.03, 0.06);
+  }
+  if (dur > 0.25) vibrato(t, 4.8 + R() * 0.5, 15, 0.2, Math.min(dur, 0.7), [o.detune, o2.detune], stop);
+  const lp = filt("lowpass", 350, 1.2);
+  lp.frequency.setValueAtTime(350, t); lp.frequency.setTargetAtTime(800 + 2400 * v, t, 0.03);
+  lp.frequency.setTargetAtTime(650 + 1500 * v, t + 0.1, 0.3); lp.frequency.setTargetAtTime(400, t + dur, 0.08);
+  const br = loopNoise(t, dur + 0.4), bp = filt("bandpass", 1500 + f, 0.9), bg = gainNode(0);
+  bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(v * 0.05, t + 0.02);
+  bg.gain.setTargetAtTime(v * 0.02, t + 0.03, 0.1); bg.gain.setTargetAtTime(0.0001, t + dur, 0.04);
+  const g = gainNode(0), peak = v * 0.32;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.03);
+  g.gain.setTargetAtTime(peak * 0.85, t + 0.04, 0.2); g.gain.setTargetAtTime(0.0001, t + dur + (fall ? 0.08 : 0), 0.05);
+  o.connect(lp); o2.connect(lp); lp.connect(g); br.connect(bp); bp.connect(bg); bg.connect(g); g.connect(l.vin);
+}
+
+// ---------- players: what each one plays on a step ----------
+function playDrums(l, s, t) {
+  const p = l.pattern[s], inFill = l.fill && s >= l.fillStart;
+  const dyn = (0.72 + 0.4 * energy + 0.12 * heat) * (dropBack ? 0.75 : 1) * (1 + 0.03 * (secBar % 4)) * (1 - 0.35 * settle);
+  let any = false;
+  if (s === 0 && crashNext) { voiceCrash(l, t, 0.8 * dyn); crashNext = false; any = true; }
+  if (inFill) {
+    const f = l.fill[s];
+    if (f) { if (f.kind === "sn") voiceSnare(l, t, f.vel * dyn * hv()); else voiceTom(l, t, f.vel * dyn * hv(), +f.kind[1]); any = true; }
+    if (s === l.fillStart && p && p.k) voiceKick(l, t, p.k * dyn * hv());
+    return any;
+  }
+  if (!p) return any;
+  if (p.k) { voiceKick(l, t, p.k * dyn * hv()); any = true; }
+  if (p.sn) {
+    const ghost = p.sn < 0.5; // the backbeat sits a hair behind
+    voiceSnare(l, t + (ghost ? 0 : 0.007), p.sn * dyn * hv(), !ghost && energy < 0.32); any = true;
+  }
+  if (p.h && !(dropBack && s % 2)) voiceHat(l, t, p.h * dyn * hv(), p.ho);
+  return any;
+}
+function playBass(l, s, t, ch) {
+  let p = l.pattern[s], m = null;
+  if (l.run && l.run[s] != null) { p = { vel: 0.7 + 0.08 * (s - 13), len: 1 }; m = l.run[s]; }
+  else if (s === 15 && section !== "hits") { // lead into a chord change from a semitone away
+    const nc = nextChord();
+    if (nc.root !== ch.root && R() < 0.45) { p = { vel: 0.75, len: 1 }; m = nc.root + pick([-1, 1]); }
+  }
+  if (!p) return false;
+  if (m == null) m = ch.root + (p.dead ? 12 : BASS_TONES[ch.q][p.ti]);
+  const dyn = (0.75 + 0.35 * energy) * (dropBack ? 0.85 : 1);
+  voiceBass(l, t, p.vel * dyn * hv(), m, p.len * stepDur() * 0.92, p.dead, p.slide);
+  return true;
+}
+function playClav(l, s, t, ch) {
+  const p = l.pattern[s];
+  if (!p || (dropBack && R() < 0.5)) return false;
+  const dyn = (0.7 + 0.35 * energy) * (dropBack ? 0.8 : 1), notes = ch.voicing.slice(4 - p.n).map(m => m + 12);
+  (p.up ? notes : notes.reverse()).forEach((m, i) => voiceClav(l, t + i * 0.005, m, p.vel * dyn * hv(), p.mute));
+  return true;
+}
+function playKeys(l, s, t, ch) {
+  const p = l.pattern[s];
+  if (!p) return false;
+  const dyn = (0.7 + 0.35 * energy) * (dropBack ? 0.8 : 1) * (section === "solo" ? 0.8 : 1);
+  const notes = section === "simmer" ? [ch.root + 24, ...ch.voicing] : ch.voicing;
+  notes.forEach((m, i) => voiceKeys(l, t + i * (0.006 + 0.01 * R()), m, p.vel * dyn * hv(), p.len * stepDur()));
+  return true;
+}
+function playLead(l, s, t) {
+  const p = l.pattern[s];
+  if (!p) return false;
+  const v = p.vel * (0.8 + 0.3 * energy) * (1 - 0.3 * settle) * hv(), dur = p.len * stepDur() * 0.95;
+  if (l.id === "guitar") voiceGuitar(l, t, p.note, v, dur, p.bend); else voiceHorn(l, t, p.note, v, dur, p.fall);
+  return true;
+}
+const PLAY = { drums: playDrums, bass: playBass, clav: playClav, keys: playKeys, guitar: playLead, horn: playLead };
+
+// ---------- the band: sections, bars and reactions ----------
+function note(text, t) { ui.push({ t, note: text }); }
+const allowed = name => !PURPOSES[purpose].allow || PURPOSES[purpose].allow.includes(name);
+function nextSection() {
+  if (purpose === "sleep") return section === "simmer" || settle > 0.3 ? "simmer" : pick(["groove", "simmer"]);
+  let opts = SECTIONS[section].next.filter(allowed);
+  if (!opts.length) opts = PURPOSES[purpose].allow;
+  return pick(opts);
+}
+function newVamp() { let i; do i = Math.floor(R() * VAMPS.length); while (i === vampIdx); return i; }
+function sectionLabel() { return section === "solo" ? `${soloist.name} solo` : SECTIONS[section].label; }
+function sectionLine(name, prev, changed, first) {
+  const v = vamp().name;
+  switch (name) {
+    case "groove":
+      if (first) return `The band settles into a groove on ${v}`;
+      if (changed) return `New vamp, ${v}: the band settles in`;
+      return prev === "breakdown" ? "The band comes back in on the groove" : prev === "hits" ? "Back to the groove" : "The band settles back into the groove";
+    case "solo": return `The ${soloist.name.toLowerCase()} takes a solo${changed ? ` over a new vamp, ${v}` : ""}`;
+    case "trade": return `The ${trade.first.name.toLowerCase()} and the ${otherLead(trade.first).name.toLowerCase()} trade phrases`;
+    case "breakdown": return "Breakdown: just drums and bass";
+    case "hits": return "The band hits the stabs together";
+    case "simmer": return changed ? `New vamp, ${v}: the band simmers down` : prev === "simmer" ? "The band keeps it low and easy" : "The band simmers down";
+  }
+}
+function startSection(name, t) {
+  const prev = section, first = bar === 0, changed = !!pending && pending.vamp != null;
+  if (changed) vampIdx = pending.vamp;
+  pending = null;
+  const sec = SECTIONS[name];
+  section = name; secBar = 0; secLen = fast() ? sec.ff : sec.len;
+  if (name === "solo") { soloist = L[pick(LEADS)]; solo = { plan: soloPlan(secLen), dug: false, ended: false }; }
+  if (name === "trade") trade = { first: L[pick(LEADS)], call: [] };
+  if (name === "hits") hitsFig = pick(FIGURES);
+  for (const l of LAYERS) {
+    let on = sec.parts.includes(l.id);
+    if (name === "solo" && isLead(l)) on = l === soloist;
+    if (on && name === "groove" && (l.id === "clav" || l.id === "keys") && R() < 0.12) on = false; // a player sits out now and then
+    setActive(l, on, t);
+    generate(l);
+  }
+  crashNext = !first && name !== "breakdown" && name !== "simmer";
+  note(sectionLine(name, prev, changed, first), t);
+}
+function energyTarget(prog) {
+  const sec = SECTIONS[section];
+  let e = sec.energy + (sec.build || 0) * prog;
+  if (purpose === "focus") e = 0.52 + (e - 0.52) * 0.3;
+  if (purpose === "sleep") e = Math.min(lerp(e, 0.12, settle), energy); // Sleep never climbs
+  return e;
+}
+function updateDrift() { // the tempo breathes with the music, within 2 BPM, and each player pushes or lays back a little
+  const target = (energy - 0.5) * 2 - 1.2 * settle;
+  drift = clamp(drift + (target - drift) * 0.15 + gauss() * 0.25, -2, 2);
+  for (const l of LAYERS) l.push = clamp(l.push * 0.7 + gauss() * 0.004 * (l.id === "drums" ? 0.3 : 1), -0.01, 0.01);
+}
+function planSolo(t, prog, ch, last) {
+  const s = soloist, plan = solo.plan;
+  if (plan[secBar] === false) { // the soloist rests and the band drops back with them
+    dropBack = true; solo.ended = true;
+    note(`The ${s.name.toLowerCase()} takes a breath and the band drops back`, t);
+    return;
+  }
+  const start = secBar === 0 || solo.ended, end = last || plan[secBar + 1] === false || (!start && R() < 0.3);
+  s.pattern = phraseBar(s, { build: prog, from: start ? pick([0, 0, 1, 2]) : 0, to: end ? 10 + Math.floor(R() * 4) : 16, endPhrase: end, rhythm: start && s.motif && R() < 0.4 ? s.motif : null, ch });
+  if (start) s.motif = onsets(s.pattern);
+  solo.ended = end;
+  if (secBar === 1) note("The clav thins out under the solo", t);
+  if (!solo.dug && prog >= 0.5) { solo.dug = true; note("The drummer digs in as the solo builds", t); }
+}
+function planTrade(t, prog, ch) {
+  const tl = fast() ? 1 : 2, turn = Math.floor(secBar / tl), j = secBar % tl, caller = trade.first, answering = turn % 2 === 1;
+  const who = answering ? otherLead(caller) : caller, end = j === tl - 1, cw = LEADCFG[who.id];
+  if (j === 0) { const from = otherLead(who); who.pos = clamp(from.pos - LEADCFG[from.id].center + cw.center, cw.lo, cw.hi); } // pick up where the other left off
+  const echoes = answering && trade.call[j] && R() < 0.7;
+  who.pattern = phraseBar(who, { build: 0.25 + 0.55 * prog, from: 0, to: end ? 10 + Math.floor(R() * 3) : 16, endPhrase: end, rhythm: echoes ? trade.call[j] : null, ch });
+  if (!answering) trade.call[j] = onsets(who.pattern);
+  if (answering && j === 0 && (turn === 1 || R() < 0.5))
+    note(echoes ? `The ${who.name.toLowerCase()} echoes the ${caller.name.toLowerCase()}'s lick` : `The ${who.name.toLowerCase()} answers the ${caller.name.toLowerCase()}`, t);
+}
+function planBar(t, fresh) {
+  const prog = secLen > 1 ? secBar / (secLen - 1) : 1, last = secBar === secLen - 1, ch = curChord();
+  dropBack = false;
+  heat = section === "solo" ? prog : section === "trade" ? 0.5 * prog : 0;
+  energy += (energyTarget(prog) - energy) * 0.5;
+  if (purpose === "focus") energy = clamp(energy, 0.45, 0.6);
+  updateDrift();
+  if (!fresh && section !== "hits") { // the parts keep shifting a little; the drums get busier through a solo
+    if (secBar % (fast() ? 1 : 2) === 0) ["drums", "bass", "clav"].forEach(id => mutate(L[id]));
+    if (section === "solo") mutate(L.drums);
+    if (secBar % 4 === 0) mutate(L.keys);
+  }
+  for (const id of LEADS) L[id].pattern = Array(16).fill(null);
+  if (section === "solo") planSolo(t, prog, ch, last);
+  else if (section === "trade") planTrade(t, prog, ch);
+  else if (section === "hits") for (const id of LEADS) L[id].pattern = Array.from({ length: 16 }, (_, s) => hitsFig.includes(s) ? { note: ch.voicing[id === "guitar" ? 3 : 2] + 12, vel: 0.9, len: 2 } : null);
+  else if (section === "groove" && secBar % 4 === 3 && !last && R() < 0.3 * (1 - settle)) {
+    const w = L[pick(LEADS)];
+    if (w.active) { w.pattern = phraseBar(w, { build: 0.15, from: 8, to: 15, endPhrase: true, ch }); note(`The ${w.name.toLowerCase()} slips in a short lick`, t); }
+  }
+  if (last) pending = { name: evolve() || !allowed(section) ? nextSection() : section, vamp: null };
+  if (last && evolve() && R() < (VAMP_CHANCE[pending.name] || 0)) pending.vamp = newVamp();
+  // Fills at the ends of phrases and sections; a bigger one into a new section.
+  const d = L.drums; d.fill = null; d.fillStart = 16;
+  if (section !== "hits" || last) {
+    const chance = last ? 0.9 : secBar % 4 === 3 ? 0.35 + 0.45 * energy : 0.05 * energy;
+    if (R() < chance * (1 - 0.9 * settle)) { d.fillStart = last ? (energy > 0.55 ? 8 : 12) : pick([12, 12, 14]); d.fill = makeFill(d.fillStart); }
+  }
+  L.bass.run = null;
+  if (last && section !== "hits" && R() < 0.55 * (1 - settle)) { // a chromatic walk into the next section's root
+    const root = VAMPS[pending.vamp != null ? pending.vamp : vampIdx].chords[0].root, dir = root >= 31 ? -1 : 1;
+    L.bass.run = { 13: root + 3 * dir, 14: root + 2 * dir, 15: root + dir };
+  }
+  ui.push({ t, patterns: true });
+  ui.push({
+    t, bar: true, scene: sectionLabel(), vamp: vamp().name, energy, chips: LAYERS.map(chipText),
+    status: `${SECTIONS[section].label} ${secBar + 1}/${secLen} · ${ch.name} · ${bpmNow().toFixed(1)} BPM`,
+    info: purpose === "sleep" ? `settling ${Math.round(settle * 100)}%` : `${secLen - secBar} ${secLen - secBar === 1 ? "bar" : "bars"} left`,
+  });
+}
+function onBar(t) {
+  let fresh = false;
+  if (bar === 0) { startSection("groove", t); fresh = true; }
+  else if (++secBar >= secLen) { startSection(pending ? pending.name : evolve() || !allowed(section) ? nextSection() : section, t); fresh = true; }
+  planBar(t, fresh);
+}
+function setActive(l, on, t) { l.active = on; if (l.mute) l.mute.gain.setTargetAtTime(on ? 1 : 0, t, 0.01); }
+
+function scheduleStep(s, t) {
+  if (s % 2 === 1) t += (+$("#swing").value / 100) * stepDur() * 0.66;
+  const ch = curChord(), hits = [];
+  for (const l of LAYERS) {
+    if (!l.active || l.vol === 0) continue;
+    const tt = Math.max(ctx.currentTime, t + l.feel + l.push + gauss() * l.jit);
+    if (PLAY[l.id](l, s, tt, ch)) hits.push(l.id);
+  }
+  ui.push({ t, s, hits });
+}
+function scheduler() {
+  const now = ctx.currentTime;
+  if (purpose === "sleep") settle = Math.min(1, settle + Math.max(0, now - lastTick) / (fast() ? 120 : 1800));
+  lastTick = now;
+  for (const l of LAYERS) {
+    if (now > l.wiggleAt) { l.wiggle.gain.setTargetAtTime(dbToGain((R() * 2 - 1) * 1.5), now, 1 + R() * 2); l.wiggleAt = now + 2 + R() * 5; } // every level wanders a little
+    l.sg.gain.setTargetAtTime(dbToGain(-SLEEP_DB[l.id] * settle), now, 0.5);
+  }
+  echo.delayTime.setTargetAtTime(stepDur() * 3, now, 0.05);
+  while (nextTime < now + 0.12) {
+    if (step === 0) onBar(nextTime);
+    scheduleStep(step, nextTime);
+    nextTime += stepDur();
+    if (++step === 16) { step = 0; bar++; }
+  }
+  flush();
+}
+
+// ---------- UI ----------
+function chipText(l) {
+  if (!l.active) return ["resting", true];
+  const has = l.pattern.some(Boolean);
+  if (section === "hits") return ["hits", false];
+  if (isLead(l)) {
+    if (section === "solo") return has ? ["soloing", false] : ["breathing", true];
+    if (section === "trade") return has ? ["trading", false] : ["listening", true];
+    return has ? ["lick", false] : ["waiting", true];
+  }
+  if (dropBack) return ["drops back", false];
+  if (l.id === "drums") return [l.fill ? "fill" : heat > 0.5 ? "digging in" : "playing", false];
+  if (l.id === "clav") return [thin() < 1 ? "thin comp" : "comping", false];
+  return ["playing", false];
+}
+function flush() {
+  if (!ctx) return;
+  while (ui.length && ui[0].t <= ctx.currentTime) {
+    const e = ui.shift();
+    if (e.note) { $("#happening").textContent = e.note; continue; }
+    if (e.patterns) { LAYERS.forEach(renderSteps); continue; }
+    if (e.bar) {
+      $("#status").textContent = e.status; $("#scene-name").textContent = e.scene; $("#scene-info").textContent = e.info;
+      $("#vamp").textContent = e.vamp; $("#energy-bar").style.width = `${Math.round(e.energy * 100)}%`;
+      LAYERS.forEach((l, i) => { const c = $(`#chip-${l.id}`); c.textContent = e.chips[i][0]; c.classList.toggle("rest", e.chips[i][1]); });
+      continue;
+    }
+    document.querySelectorAll(".step.now").forEach(x => x.classList.remove("now"));
+    document.querySelectorAll(`.step[data-s="${e.s}"]`).forEach(x => x.classList.add("now"));
+    for (const id of e.hits) { const d = $(`#dot-${id}`); d.classList.add("on"); setTimeout(() => d.classList.remove("on"), 70); }
+  }
+}
+function draw() { flush(); requestAnimationFrame(draw); }
+function renderSteps(l) {
+  l.pattern.forEach((p, s) => {
+    let hit = !!p && (l.id !== "drums" || p.k > 0 || p.sn > 0), loud = hit && (l.id === "drums" ? p.k > 0 || p.sn >= 0.7 : p.vel > 0.7);
+    if (l.id === "drums" && l.fill && s >= l.fillStart) { const f = l.fill[s]; hit = !!f; loud = !!f && f.vel > 0.7; }
+    const el = $(`#st-${l.id}-${s}`);
+    el.classList.toggle("hit", hit); el.classList.toggle("loud", loud);
+  });
+}
+const busyText = b => b < 0.25 ? "sparse" : b < 0.6 ? "steady" : "busy";
+const spaceText = s => s < 0.2 ? "close" : s < 0.55 ? "room" : "far";
+function mixCode() {
+  const parts = [`tempo${$("#tempo").value} swing${$("#swing").value} purpose ${purpose} evolve ${evolve() ? "on" : "off"}`];
+  for (const l of LAYERS) parts.push(`${l.id} vol${Math.round(l.vol * 100)} ${l.amt.toLowerCase()}${Math.round(l.busy * 100)} ${l.dist.toLowerCase()}${Math.round(l.space * 100)}`);
+  $("#mixcode").textContent = parts.join(" · ");
+}
+function render() {
+  const root = $("#layers");
+  for (const l of LAYERS) {
+    const row = document.createElement("div"); row.className = "layer";
+    row.innerHTML = `
+      <div class="lhead">
+        <span class="name"><span class="dot" id="dot-${l.id}"></span>${l.name}</span>
+        <input type="range" id="vol-${l.id}" min="0" max="100" value="${Math.round(l.vol * 100)}" aria-label="${l.name} volume">
+        <button class="more" id="more-${l.id}" aria-expanded="false" aria-controls="det-${l.id}" aria-label="Tune ${l.name}">⋯</button>
+      </div>
+      <div class="detail" id="det-${l.id}" hidden>
+        <label class="lab" for="busy-${l.id}">${l.amt}</label>
+        <input type="range" id="busy-${l.id}" min="0" max="100" value="${Math.round(l.busy * 100)}">
+        <span class="readout" id="br-${l.id}"></span>
+        <label class="lab" for="space-${l.id}">${l.dist}</label>
+        <input type="range" id="space-${l.id}" min="0" max="100" value="${Math.round(l.space * 100)}">
+        <span class="readout" id="sr-${l.id}"></span>
+      </div>
+      <div class="strip">
+        <div class="steps" aria-hidden="true">${Array.from({ length: 16 }, (_, s) => `<span class="step" id="st-${l.id}-${s}" data-s="${s}"></span>`).join("")}</div>
+        <span class="chip kind" id="chip-${l.id}">ready</span>
+      </div>`;
+    root.appendChild(row);
+    const upd = () => { $(`#br-${l.id}`).textContent = busyText(l.busy); $(`#sr-${l.id}`).textContent = spaceText(l.space); mixCode(); };
+    $(`#vol-${l.id}`).addEventListener("input", e => { l.vol = e.target.value / 100; applyLayer(l); mixCode(); });
+    $(`#busy-${l.id}`).addEventListener("input", e => { l.busy = e.target.value / 100; generate(l); renderSteps(l); upd(); });
+    $(`#space-${l.id}`).addEventListener("input", e => { l.space = e.target.value / 100; applyLayer(l); upd(); });
+    $(`#more-${l.id}`).addEventListener("click", e => {
+      const det = $(`#det-${l.id}`), open = det.hidden; det.hidden = !open; e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    generate(l); renderSteps(l); upd();
+  }
+  $("#vamp").textContent = vamp().name;
+}
+
+async function play() {
+  if (!ctx) initAudio();
+  await ctx.resume();
+  playing = true; lastTick = ctx.currentTime;
+  nextTime = ctx.currentTime + 0.1; step = 0;
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(Math.pow($("#master").value / 100, 2), ctx.currentTime, 0.05);
+  timer = setInterval(scheduler, 25);
+  setPlayUI();
+}
+function pause() {
+  playing = false; clearInterval(timer);
+  master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+  setTimeout(() => { if (!playing) ctx.suspend(); }, 800);
+  ui.length = 0; setPlayUI();
+}
+function setPlayUI() {
+  $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
+  $("#playicon").innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+  if (!playing) $("#status").textContent = "Paused";
+}
+const tr = () => { $("#tempo-r").textContent = `${$("#tempo").value} BPM`; $("#swing-r").textContent = `${$("#swing").value}%`; mixCode(); };
+
+render(); tr();
+$("#play").addEventListener("click", () => (playing ? pause() : play()));
+$("#master").addEventListener("input", e => { if (ctx && playing) master.gain.setTargetAtTime(Math.pow(e.target.value / 100, 2), ctx.currentTime, 0.05); });
+$("#tempo").addEventListener("input", tr);
+$("#swing").addEventListener("input", tr);
+$("#evolve").addEventListener("change", mixCode);
+$("#fast").addEventListener("change", () => { const ff = SECTIONS[section].ff; if (fast() && secLen > ff) secLen = Math.max(secBar + 1, ff); });
+for (const name of Object.keys(PURPOSES)) $(`#p-${name}`).addEventListener("click", () => {
+  purpose = name; settle = 0; pending = null;
+  for (const n of Object.keys(PURPOSES)) $(`#p-${n}`).setAttribute("aria-pressed", n === name);
+  if (!allowed(section)) secLen = Math.min(secLen, secBar + 1); // leave a section this purpose does not allow at the next bar
+  note(name === "sleep" ? "Sleep: the band starts to wind down" : name === "focus" ? "Focus: the band keeps it steady" : "Relax: the band plays the full arc", ctx ? ctx.currentTime : 0);
+  mixCode();
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#mixcode").textContent); $("#copy").textContent = "Copied"; }
+  catch (e) { $("#copy").textContent = "Select the text above to copy"; }
+  setTimeout(() => ($("#copy").textContent = "Copy mix"), 2500);
+});
+requestAnimationFrame(draw);
+$("#skip").addEventListener("click", () => { secLen = Math.min(secLen, secBar + 1); }); // end the current section at the next chance
+</script>

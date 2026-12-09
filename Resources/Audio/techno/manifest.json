@@ -1,0 +1,1456 @@
+{
+ "kick": {
+  "kind": "notes",
+  "files": [
+   "kick.caf"
+  ],
+  "layer": "kick",
+  "voice": "kick",
+  "velocity": 1,
+  "levelDb": -10.4
+ },
+ "hat-1": {
+  "kind": "notes",
+  "files": [
+   "hat-1.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-1",
+  "velocity": 1,
+  "levelDb": -28.3
+ },
+ "hat-2": {
+  "kind": "notes",
+  "files": [
+   "hat-2.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-2",
+  "velocity": 1,
+  "levelDb": -28.4
+ },
+ "hat-3": {
+  "kind": "notes",
+  "files": [
+   "hat-3.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-3",
+  "velocity": 1,
+  "levelDb": -29.7
+ },
+ "hat-4": {
+  "kind": "notes",
+  "files": [
+   "hat-4.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-4",
+  "velocity": 1,
+  "levelDb": -28.8
+ },
+ "hat-open-b0": {
+  "kind": "notes",
+  "files": [
+   "hat-open-b0.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-open-b0",
+  "velocity": 1,
+  "levelDb": -25.4
+ },
+ "hat-open-b1": {
+  "kind": "notes",
+  "files": [
+   "hat-open-b1.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-open-b1",
+  "velocity": 1,
+  "levelDb": -24.1
+ },
+ "hat-open-b2": {
+  "kind": "notes",
+  "files": [
+   "hat-open-b2.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-open-b2",
+  "velocity": 1,
+  "levelDb": -23.5
+ },
+ "hat-open-b3": {
+  "kind": "notes",
+  "files": [
+   "hat-open-b3.caf"
+  ],
+  "layer": "hats",
+  "voice": "hat-open-b3",
+  "velocity": 1,
+  "levelDb": -22.6
+ },
+ "crash": {
+  "kind": "notes",
+  "files": [
+   "crash.caf"
+  ],
+  "layer": "build",
+  "voice": "crash",
+  "velocity": 1,
+  "levelDb": -17.6
+ },
+ "riser-112": {
+  "kind": "notes",
+  "files": [
+   "riser-112.caf"
+  ],
+  "layer": "build",
+  "voice": "riser-112",
+  "velocity": 1,
+  "levelDb": -27.3
+ },
+ "riser-126": {
+  "kind": "notes",
+  "files": [
+   "riser-126.caf"
+  ],
+  "layer": "build",
+  "voice": "riser-126",
+  "velocity": 1,
+  "levelDb": -27.3
+ },
+ "riser-142": {
+  "kind": "notes",
+  "files": [
+   "riser-142.caf"
+  ],
+  "layer": "build",
+  "voice": "riser-142",
+  "velocity": 1,
+  "levelDb": -27.4
+ },
+ "clap-1": {
+  "kind": "notes",
+  "files": [
+   "clap-1.caf"
+  ],
+  "layer": "clap",
+  "voice": "clap-1",
+  "velocity": 1,
+  "levelDb": -25.4
+ },
+ "clap-2": {
+  "kind": "notes",
+  "files": [
+   "clap-2.caf"
+  ],
+  "layer": "clap",
+  "voice": "clap-2",
+  "velocity": 1,
+  "levelDb": -25.4
+ },
+ "rim": {
+  "kind": "notes",
+  "files": [
+   "rim.caf"
+  ],
+  "layer": "perc",
+  "voice": "rim",
+  "velocity": 1,
+  "levelDb": -28.6
+ },
+ "tom-0": {
+  "kind": "notes",
+  "files": [
+   "tom-0.caf"
+  ],
+  "layer": "perc",
+  "voice": "tom-0",
+  "velocity": 1,
+  "levelDb": -18.8
+ },
+ "tom-3": {
+  "kind": "notes",
+  "files": [
+   "tom-3.caf"
+  ],
+  "layer": "perc",
+  "voice": "tom-3",
+  "velocity": 1,
+  "levelDb": -18.9
+ },
+ "tom-7": {
+  "kind": "notes",
+  "files": [
+   "tom-7.caf"
+  ],
+  "layer": "perc",
+  "voice": "tom-7",
+  "velocity": 1,
+  "levelDb": -18.9
+ },
+ "bass-b0-29-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-29-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 29,
+  "velocity": 0.65,
+  "levelDb": -7.5
+ },
+ "bass-b0-29-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-29-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 29,
+  "velocity": 0.95,
+  "levelDb": -7.5
+ },
+ "bass-b0-33-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-33-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 33,
+  "velocity": 0.65,
+  "levelDb": -7.4
+ },
+ "bass-b0-33-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-33-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 33,
+  "velocity": 0.95,
+  "levelDb": -7.4
+ },
+ "bass-b0-37-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-37-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 37,
+  "velocity": 0.65,
+  "levelDb": -7.3
+ },
+ "bass-b0-37-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-37-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 37,
+  "velocity": 0.95,
+  "levelDb": -7.4
+ },
+ "bass-b0-41-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-41-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 41,
+  "velocity": 0.65,
+  "levelDb": -7.1
+ },
+ "bass-b0-41-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-41-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 41,
+  "velocity": 0.95,
+  "levelDb": -7.2
+ },
+ "bass-b0-45-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-45-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 45,
+  "velocity": 0.65,
+  "levelDb": -6.8
+ },
+ "bass-b0-45-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-45-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 45,
+  "velocity": 0.95,
+  "levelDb": -7
+ },
+ "bass-b0-49-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-49-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 49,
+  "velocity": 0.65,
+  "levelDb": -6.3
+ },
+ "bass-b0-49-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-49-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 49,
+  "velocity": 0.95,
+  "levelDb": -6.5
+ },
+ "bass-b1-29-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-29-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 29,
+  "velocity": 0.65,
+  "levelDb": -7.6
+ },
+ "bass-b1-29-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-29-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 29,
+  "velocity": 0.95,
+  "levelDb": -7.6
+ },
+ "bass-b1-33-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-33-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 33,
+  "velocity": 0.65,
+  "levelDb": -7.6
+ },
+ "bass-b1-33-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-33-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 33,
+  "velocity": 0.95,
+  "levelDb": -7.6
+ },
+ "bass-b1-37-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-37-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 37,
+  "velocity": 0.65,
+  "levelDb": -7.5
+ },
+ "bass-b1-37-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-37-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 37,
+  "velocity": 0.95,
+  "levelDb": -7.6
+ },
+ "bass-b1-41-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-41-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 41,
+  "velocity": 0.65,
+  "levelDb": -7.5
+ },
+ "bass-b1-41-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-41-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 41,
+  "velocity": 0.95,
+  "levelDb": -7.6
+ },
+ "bass-b1-45-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-45-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 45,
+  "velocity": 0.65,
+  "levelDb": -7.4
+ },
+ "bass-b1-45-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-45-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 45,
+  "velocity": 0.95,
+  "levelDb": -7.5
+ },
+ "bass-b1-49-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-49-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 49,
+  "velocity": 0.65,
+  "levelDb": -7.2
+ },
+ "bass-b1-49-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-49-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 49,
+  "velocity": 0.95,
+  "levelDb": -7.3
+ },
+ "bass-b2-29-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-29-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 29,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b2-29-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-29-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 29,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b2-33-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-33-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 33,
+  "velocity": 0.65,
+  "levelDb": -7.6
+ },
+ "bass-b2-33-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-33-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 33,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b2-37-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-37-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 37,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b2-37-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-37-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 37,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b2-41-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-41-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 41,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b2-41-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-41-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 41,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b2-45-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-45-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 45,
+  "velocity": 0.65,
+  "levelDb": -7.6
+ },
+ "bass-b2-45-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-45-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 45,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b2-49-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-49-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 49,
+  "velocity": 0.65,
+  "levelDb": -7.5
+ },
+ "bass-b2-49-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-49-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 49,
+  "velocity": 0.95,
+  "levelDb": -7.6
+ },
+ "bass-b3-29-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-29-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 29,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-29-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-29-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 29,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b3-33-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-33-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 33,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-33-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-33-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 33,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b3-37-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-37-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 37,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-37-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-37-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 37,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b3-41-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-41-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 41,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-41-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-41-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 41,
+  "velocity": 0.95,
+  "levelDb": -7.8
+ },
+ "bass-b3-45-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-45-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 45,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-45-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-45-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 45,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "bass-b3-49-v65": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-49-v65.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 49,
+  "velocity": 0.65,
+  "levelDb": -7.7
+ },
+ "bass-b3-49-v95": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-49-v95.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 49,
+  "velocity": 0.95,
+  "levelDb": -7.7
+ },
+ "stab-am7-b0": {
+  "kind": "notes",
+  "files": [
+   "stab-am7-b0.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-am7-b0",
+  "velocity": 1,
+  "levelDb": -22.1
+ },
+ "stab-am7-b1": {
+  "kind": "notes",
+  "files": [
+   "stab-am7-b1.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-am7-b1",
+  "velocity": 1,
+  "levelDb": -22.2
+ },
+ "stab-am7-b2": {
+  "kind": "notes",
+  "files": [
+   "stab-am7-b2.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-am7-b2",
+  "velocity": 1,
+  "levelDb": -22.2
+ },
+ "stab-am7-b3": {
+  "kind": "notes",
+  "files": [
+   "stab-am7-b3.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-am7-b3",
+  "velocity": 1,
+  "levelDb": -22.2
+ },
+ "stab-fmaj7-b0": {
+  "kind": "notes",
+  "files": [
+   "stab-fmaj7-b0.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-fmaj7-b0",
+  "velocity": 1,
+  "levelDb": -21.9
+ },
+ "stab-fmaj7-b1": {
+  "kind": "notes",
+  "files": [
+   "stab-fmaj7-b1.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-fmaj7-b1",
+  "velocity": 1,
+  "levelDb": -22
+ },
+ "stab-fmaj7-b2": {
+  "kind": "notes",
+  "files": [
+   "stab-fmaj7-b2.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-fmaj7-b2",
+  "velocity": 1,
+  "levelDb": -22
+ },
+ "stab-fmaj7-b3": {
+  "kind": "notes",
+  "files": [
+   "stab-fmaj7-b3.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-fmaj7-b3",
+  "velocity": 1,
+  "levelDb": -22
+ },
+ "stab-dm7-b0": {
+  "kind": "notes",
+  "files": [
+   "stab-dm7-b0.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-dm7-b0",
+  "velocity": 1,
+  "levelDb": -21.7
+ },
+ "stab-dm7-b1": {
+  "kind": "notes",
+  "files": [
+   "stab-dm7-b1.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-dm7-b1",
+  "velocity": 1,
+  "levelDb": -21.8
+ },
+ "stab-dm7-b2": {
+  "kind": "notes",
+  "files": [
+   "stab-dm7-b2.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-dm7-b2",
+  "velocity": 1,
+  "levelDb": -21.9
+ },
+ "stab-dm7-b3": {
+  "kind": "notes",
+  "files": [
+   "stab-dm7-b3.caf"
+  ],
+  "layer": "stab",
+  "voice": "stab-dm7-b3",
+  "velocity": 1,
+  "levelDb": -21.9
+ },
+ "acid-b0-53-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-53-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 53,
+  "velocity": 0.6,
+  "levelDb": -18.2
+ },
+ "acid-b0-53-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-53-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 53,
+  "velocity": 1,
+  "levelDb": -18.3
+ },
+ "acid-b0-57-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-57-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 57,
+  "velocity": 0.6,
+  "levelDb": -17.2
+ },
+ "acid-b0-57-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-57-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 57,
+  "velocity": 1,
+  "levelDb": -17.5
+ },
+ "acid-b0-61-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-61-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 61,
+  "velocity": 0.6,
+  "levelDb": -17.4
+ },
+ "acid-b0-61-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-61-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 61,
+  "velocity": 1,
+  "levelDb": -17.7
+ },
+ "acid-b0-65-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-65-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 65,
+  "velocity": 0.6,
+  "levelDb": -15.9
+ },
+ "acid-b0-65-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-65-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 65,
+  "velocity": 1,
+  "levelDb": -15.9
+ },
+ "acid-b0-69-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-69-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 69,
+  "velocity": 0.6,
+  "levelDb": -13.8
+ },
+ "acid-b0-69-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-69-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 69,
+  "velocity": 1,
+  "levelDb": -14.4
+ },
+ "acid-b0-73-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-73-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 73,
+  "velocity": 0.6,
+  "levelDb": -14.5
+ },
+ "acid-b0-73-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-73-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 73,
+  "velocity": 1,
+  "levelDb": -14.9
+ },
+ "acid-b0-77-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-77-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 77,
+  "velocity": 0.6,
+  "levelDb": -14.8
+ },
+ "acid-b0-77-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b0-77-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b0",
+  "midi": 77,
+  "velocity": 1,
+  "levelDb": -15.3
+ },
+ "acid-b1-53-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-53-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 53,
+  "velocity": 0.6,
+  "levelDb": -19.6
+ },
+ "acid-b1-53-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-53-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 53,
+  "velocity": 1,
+  "levelDb": -19.7
+ },
+ "acid-b1-57-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-57-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 57,
+  "velocity": 0.6,
+  "levelDb": -19.2
+ },
+ "acid-b1-57-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-57-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 57,
+  "velocity": 1,
+  "levelDb": -19.3
+ },
+ "acid-b1-61-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-61-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 61,
+  "velocity": 0.6,
+  "levelDb": -18.4
+ },
+ "acid-b1-61-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-61-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 61,
+  "velocity": 1,
+  "levelDb": -18.6
+ },
+ "acid-b1-65-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-65-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 65,
+  "velocity": 0.6,
+  "levelDb": -18.2
+ },
+ "acid-b1-65-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-65-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 65,
+  "velocity": 1,
+  "levelDb": -18.3
+ },
+ "acid-b1-69-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-69-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 69,
+  "velocity": 0.6,
+  "levelDb": -17.3
+ },
+ "acid-b1-69-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-69-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 69,
+  "velocity": 1,
+  "levelDb": -17.6
+ },
+ "acid-b1-73-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-73-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 73,
+  "velocity": 0.6,
+  "levelDb": -17.5
+ },
+ "acid-b1-73-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-73-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 73,
+  "velocity": 1,
+  "levelDb": -17.8
+ },
+ "acid-b1-77-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-77-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 77,
+  "velocity": 0.6,
+  "levelDb": -15.9
+ },
+ "acid-b1-77-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b1-77-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b1",
+  "midi": 77,
+  "velocity": 1,
+  "levelDb": -15.9
+ },
+ "acid-b2-53-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-53-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 53,
+  "velocity": 0.6,
+  "levelDb": -20.6
+ },
+ "acid-b2-53-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-53-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 53,
+  "velocity": 1,
+  "levelDb": -20.6
+ },
+ "acid-b2-57-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-57-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 57,
+  "velocity": 0.6,
+  "levelDb": -20.2
+ },
+ "acid-b2-57-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-57-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 57,
+  "velocity": 1,
+  "levelDb": -20.3
+ },
+ "acid-b2-61-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-61-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 61,
+  "velocity": 0.6,
+  "levelDb": -19.9
+ },
+ "acid-b2-61-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-61-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 61,
+  "velocity": 1,
+  "levelDb": -20
+ },
+ "acid-b2-65-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-65-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 65,
+  "velocity": 0.6,
+  "levelDb": -19.5
+ },
+ "acid-b2-65-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-65-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 65,
+  "velocity": 1,
+  "levelDb": -19.6
+ },
+ "acid-b2-69-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-69-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 69,
+  "velocity": 0.6,
+  "levelDb": -19.1
+ },
+ "acid-b2-69-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-69-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 69,
+  "velocity": 1,
+  "levelDb": -19.3
+ },
+ "acid-b2-73-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-73-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 73,
+  "velocity": 0.6,
+  "levelDb": -18.6
+ },
+ "acid-b2-73-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-73-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 73,
+  "velocity": 1,
+  "levelDb": -18.8
+ },
+ "acid-b2-77-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-77-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 77,
+  "velocity": 0.6,
+  "levelDb": -17.6
+ },
+ "acid-b2-77-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b2-77-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b2",
+  "midi": 77,
+  "velocity": 1,
+  "levelDb": -17.7
+ },
+ "acid-b3-53-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-53-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 53,
+  "velocity": 0.6,
+  "levelDb": -21.2
+ },
+ "acid-b3-53-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-53-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 53,
+  "velocity": 1,
+  "levelDb": -21.3
+ },
+ "acid-b3-57-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-57-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 57,
+  "velocity": 0.6,
+  "levelDb": -21
+ },
+ "acid-b3-57-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-57-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 57,
+  "velocity": 1,
+  "levelDb": -21.1
+ },
+ "acid-b3-61-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-61-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 61,
+  "velocity": 0.6,
+  "levelDb": -20.8
+ },
+ "acid-b3-61-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-61-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 61,
+  "velocity": 1,
+  "levelDb": -20.9
+ },
+ "acid-b3-65-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-65-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 65,
+  "velocity": 0.6,
+  "levelDb": -20.5
+ },
+ "acid-b3-65-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-65-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 65,
+  "velocity": 1,
+  "levelDb": -20.6
+ },
+ "acid-b3-69-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-69-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 69,
+  "velocity": 0.6,
+  "levelDb": -20.2
+ },
+ "acid-b3-69-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-69-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 69,
+  "velocity": 1,
+  "levelDb": -20.3
+ },
+ "acid-b3-73-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-73-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 73,
+  "velocity": 0.6,
+  "levelDb": -19.7
+ },
+ "acid-b3-73-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-73-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 73,
+  "velocity": 1,
+  "levelDb": -19.9
+ },
+ "acid-b3-77-v60": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-77-v60.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 77,
+  "velocity": 0.6,
+  "levelDb": -19.3
+ },
+ "acid-b3-77-v100": {
+  "kind": "notes",
+  "files": [
+   "acid-b3-77-v100.caf"
+  ],
+  "layer": "acid",
+  "voice": "acid-b3",
+  "midi": 77,
+  "velocity": 1,
+  "levelDb": -19.4
+ }
+}

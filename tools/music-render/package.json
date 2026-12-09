@@ -1,0 +1,13 @@
+{
+  "name": "music-render",
+  "private": true,
+  "type": "module",
+  "description": "Renders a music prototype's own voice functions to audio files for the app.",
+  "scripts": {
+    "render": "node render.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

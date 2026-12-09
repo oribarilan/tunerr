@@ -1,0 +1,564 @@
+{
+ "tine-31-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-31-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 31,
+  "velocity": 0.6,
+  "levelDb": -14.2
+ },
+ "tine-31-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-31-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 31,
+  "velocity": 0.85,
+  "levelDb": -14.3
+ },
+ "tine-35-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-35-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 35,
+  "velocity": 0.6,
+  "levelDb": -14.3
+ },
+ "tine-35-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-35-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 35,
+  "velocity": 0.85,
+  "levelDb": -14.4
+ },
+ "tine-39-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-39-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 39,
+  "velocity": 0.6,
+  "levelDb": -14.3
+ },
+ "tine-39-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-39-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 39,
+  "velocity": 0.85,
+  "levelDb": -14.4
+ },
+ "tine-43-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-43-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 43,
+  "velocity": 0.6,
+  "levelDb": -14.3
+ },
+ "tine-43-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-43-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 43,
+  "velocity": 0.85,
+  "levelDb": -14.4
+ },
+ "tine-47-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-47-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 47,
+  "velocity": 0.6,
+  "levelDb": -14.4
+ },
+ "tine-47-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-47-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 47,
+  "velocity": 0.85,
+  "levelDb": -14.5
+ },
+ "tine-51-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-51-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 51,
+  "velocity": 0.6,
+  "levelDb": -14.5
+ },
+ "tine-51-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-51-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 51,
+  "velocity": 0.85,
+  "levelDb": -14.6
+ },
+ "tine-55-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-55-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 55,
+  "velocity": 0.6,
+  "levelDb": -14.6
+ },
+ "tine-55-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-55-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 55,
+  "velocity": 0.85,
+  "levelDb": -14.7
+ },
+ "tine-59-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-59-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 59,
+  "velocity": 0.6,
+  "levelDb": -14.6
+ },
+ "tine-59-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-59-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 59,
+  "velocity": 0.85,
+  "levelDb": -14.8
+ },
+ "tine-63-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-63-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 63,
+  "velocity": 0.6,
+  "levelDb": -14.7
+ },
+ "tine-63-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-63-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 63,
+  "velocity": 0.85,
+  "levelDb": -14.9
+ },
+ "tine-67-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-67-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 67,
+  "velocity": 0.6,
+  "levelDb": -14.9
+ },
+ "tine-67-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-67-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 67,
+  "velocity": 0.85,
+  "levelDb": -14.9
+ },
+ "tine-71-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-71-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 71,
+  "velocity": 0.6,
+  "levelDb": -15
+ },
+ "tine-71-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-71-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 71,
+  "velocity": 0.85,
+  "levelDb": -15.1
+ },
+ "tine-75-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-75-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 75,
+  "velocity": 0.6,
+  "levelDb": -15.1
+ },
+ "tine-75-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-75-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 75,
+  "velocity": 0.85,
+  "levelDb": -15.2
+ },
+ "tine-79-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-79-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 79,
+  "velocity": 0.6,
+  "levelDb": -15.2
+ },
+ "tine-79-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-79-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 79,
+  "velocity": 0.85,
+  "levelDb": -15.4
+ },
+ "tine-83-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-83-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 83,
+  "velocity": 0.6,
+  "levelDb": -15.4
+ },
+ "tine-83-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-83-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 83,
+  "velocity": 0.85,
+  "levelDb": -15.5
+ },
+ "tine-87-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-87-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 87,
+  "velocity": 0.6,
+  "levelDb": -15.6
+ },
+ "tine-87-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-87-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 87,
+  "velocity": 0.85,
+  "levelDb": -15.8
+ },
+ "tine-91-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-91-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 91,
+  "velocity": 0.6,
+  "levelDb": -15.9
+ },
+ "tine-91-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-91-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 91,
+  "velocity": 0.85,
+  "levelDb": -16
+ },
+ "tine-95-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-95-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 95,
+  "velocity": 0.6,
+  "levelDb": -16.1
+ },
+ "tine-95-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-95-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 95,
+  "velocity": 0.85,
+  "levelDb": -16.2
+ },
+ "tine-99-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-99-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 99,
+  "velocity": 0.6,
+  "levelDb": -16
+ },
+ "tine-99-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-99-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 99,
+  "velocity": 0.85,
+  "levelDb": -16.2
+ },
+ "tine-103-v60": {
+  "kind": "notes",
+  "files": [
+   "tine-103-v60.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 103,
+  "velocity": 0.6,
+  "levelDb": -16.1
+ },
+ "tine-103-v85": {
+  "kind": "notes",
+  "files": [
+   "tine-103-v85.caf"
+  ],
+  "layer": "kalimba",
+  "voice": "tine",
+  "midi": 103,
+  "velocity": 0.85,
+  "levelDb": -16.2
+ },
+ "pad-sine-31": {
+  "kind": "notes",
+  "files": [
+   "pad-sine-31.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-sine",
+  "midi": 31,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -21.8
+ },
+ "pad-sine-35": {
+  "kind": "notes",
+  "files": [
+   "pad-sine-35.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-sine",
+  "midi": 35,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -21.9
+ },
+ "pad-sine-39": {
+  "kind": "notes",
+  "files": [
+   "pad-sine-39.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-sine",
+  "midi": 39,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -21.9
+ },
+ "pad-sine-43": {
+  "kind": "notes",
+  "files": [
+   "pad-sine-43.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-sine",
+  "midi": 43,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -21.9
+ },
+ "pad-tri-43": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-43.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 43,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-47": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-47.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 47,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-51": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-51.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 51,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-55": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-55.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 55,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.5
+ },
+ "pad-tri-59": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-59.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 59,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-63": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-63.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 63,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-67": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-67.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 67,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ },
+ "pad-tri-71": {
+  "kind": "notes",
+  "files": [
+   "pad-tri-71.m4a"
+  ],
+  "layer": "pad",
+  "voice": "pad-tri",
+  "midi": 71,
+  "velocity": 1,
+  "loop": true,
+  "levelDb": -23.7
+ }
+}

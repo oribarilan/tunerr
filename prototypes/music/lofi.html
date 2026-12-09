@@ -1,0 +1,693 @@
+<title>Tunerr Lofi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the Techno shell (transport, element rows with 16-step strips, mix code) plus the Forest scene card (Purpose, Now, Heard). */
+:root {
+  --bg: #efebe6;
+  --surface: #faf8f5;
+  --ink: #26201c;
+  --muted: #6b625a;
+  --line: #ddd5cc;
+  --accent: #7a5a3e;
+  --signal: #b8652f;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #15120f; --surface: #1e1a16; --ink: #ece5dd; --muted: #a3988c;
+    --line: #342d26; --accent: #d2a77c; --signal: #e8935a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15120f; --surface: #1e1a16; --ink: #ece5dd; --muted: #a3988c;
+  --line: #342d26; --accent: #d2a77c; --signal: #e8935a;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-direction: column; gap: 2px; padding-block: 4px 6px; }
+.wordmark { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.transport { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; padding: 16px; }
+#play {
+  width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--accent); color: var(--surface);
+  display: grid; place-items: center; cursor: pointer; grid-row: span 3;
+}
+#play svg { width: 26px; height: 26px; fill: currentColor; }
+.tline { display: flex; align-items: center; gap: 10px; }
+.tline label { font-size: 13px; color: var(--muted); min-width: 52px; }
+.tline .readout { min-width: 64px; }
+.status { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; user-select: none; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; height: 28px; }
+.scene { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.srow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.srow .lab { color: var(--muted); font-size: 13px; min-width: 58px; }
+.scene-name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.heard { font-size: 14px; }
+.chords { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.chords b { color: var(--ink); font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; color: var(--ink); font: 500 13px var(--mono); padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.layers { display: flex; flex-direction: column; }
+.layer { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); }
+.layer:first-child { border-top: 0; }
+.lhead { display: flex; align-items: center; gap: 10px; }
+.name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; min-width: 104px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; transition: background .25s, transform .25s; }
+.dot.on { background: var(--signal); transform: scale(1.5); transition: none; }
+.more { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 14px; flex: none; }
+.more[aria-expanded="true"] { background: var(--bg); }
+.detail { display: grid; grid-template-columns: 84px 1fr 86px; gap: 6px 10px; align-items: center; font-size: 13px; }
+.detail[hidden] { display: none; }
+.detail .lab { color: var(--muted); }
+.readout { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.strip { display: flex; align-items: center; gap: 10px; }
+.steps { flex: 1; display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.step { height: 10px; border-radius: 2px; background: var(--line); opacity: .6; }
+.step:nth-child(4n+1) { opacity: 1; }
+.step.hit { background: var(--accent); opacity: .6; }
+.step.hit.loud { opacity: 1; }
+.step.now { box-shadow: 0 0 0 1.5px var(--signal); }
+.lab-e { margin-left: auto; font-size: 12px; color: var(--muted); }
+.energy { width: 90px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; flex: none; }
+#energy-bar { display: block; height: 100%; width: 20%; background: var(--signal); transition: width .8s; }
+.chip { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 62px; text-align: right; }
+.chip.rest { color: var(--signal); }
+.mix { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.mix h2 { font-family: var(--display); font-size: 17px; margin: 0; font-weight: 500; }
+.mix p { margin: 0; color: var(--muted); font-size: 13px; }
+#mixcode { font-family: var(--mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-wrap: anywhere; user-select: all; }
+#copy { align-self: flex-start; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
+.note { font-size: 12px; color: var(--muted); margin: 0; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .dot, .dot.on { transition: none; transform: none; } }
+@media (max-width: 420px) {
+  h1 { font-size: 34px; }
+  .name { min-width: 88px; }
+  .detail { grid-template-columns: 72px 1fr 74px; }
+}
+.skip { border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 8px; padding: 5px 11px; font: 500 13px var(--body); cursor: pointer; }
+</style>
+
+<main>
+  <header>
+    <span class="wordmark">Tunerr · prototype</span>
+    <h1>Lofi</h1>
+    <p class="sub">A dusty, swung beat with electric-piano chords, a soft bass and vinyl crackle, all generated live. The track moves through sections (intro, groove, variation, breakdown, back), so it never loops exactly.</p>
+  </header>
+
+  <section class="card transport" aria-label="Playback">
+    <button id="play" aria-label="Play">
+      <svg viewBox="0 0 24 24" id="playicon"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <div class="tline"><label for="master">Volume</label><input id="master" type="range" min="0" max="100" value="75"></div>
+    <div class="tline"><label for="tempo">Tempo</label><input id="tempo" type="range" min="70" max="90" value="80"><span class="readout" id="tempo-r"></span></div>
+    <div class="tline"><label for="swing">Swing</label><input id="swing" type="range" min="0" max="75" value="50"><span class="readout" id="swing-r"></span></div>
+    <span></span>
+    <div class="tline"><span class="status" id="status">Tap play</span><span class="lab-e">Energy</span><span class="energy" aria-hidden="true"><span id="energy-bar"></span></span></div>
+  </section>
+
+  <section class="card scene" aria-label="Track">
+    <div class="srow"><span class="lab">Purpose</span>
+      <span class="seg" role="group" aria-label="Purpose">
+        <button id="p-relax" aria-pressed="true">Relax</button><button id="p-focus" aria-pressed="false">Focus</button><button id="p-sleep" aria-pressed="false">Sleep</button>
+      </span>
+      <label class="toggle" for="fast"><input id="fast" type="checkbox"> Fast-forward (test)</label>
+      <button class="skip" id="skip" type="button">Next section</button>
+    </div>
+    <div class="srow"><span class="lab">Now</span><span class="scene-name" id="scene-name">Intro</span><span class="status" id="scene-info">starts when you play</span></div>
+    <div class="srow"><span class="lab">Chords</span><span class="chords" id="chords">–</span></div>
+    <div class="srow"><span class="lab">Heard</span><span class="heard" id="happening">Nothing yet</span></div>
+  </section>
+
+  <section class="card layers" id="layers" aria-label="Elements"></section>
+
+  <section class="card mix" aria-label="Your mix">
+    <h2>Your mix</h2>
+    <p>Paste this back into the chat so I know what you changed.</p>
+    <div id="mixcode"></div>
+    <button id="copy">Copy mix</button>
+  </section>
+
+  <p class="note">Every sound is synthesized in your browser. No sound on iPhone? Turn off silent mode. Playback stops when the screen locks.</p>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const dbToGain = db => Math.pow(10, db / 20);
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const NOTE = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+
+// ---------- harmony ----------
+// Rootless voicings: the chord tones above the root that the keys play. The bass plays the root.
+const TONES = {
+  maj9: [4, 7, 11, 14], "6/9": [4, 7, 9, 14], m9: [3, 7, 10, 14], m11: [3, 5, 10, 14], m6: [3, 7, 9, 14],
+  "9": [4, 7, 10, 14], "13": [4, 9, 10, 14], "7b9": [4, 7, 10, 13], m7b5: [0, 3, 6, 10],
+};
+const KEY = pick([5, 2, 9, 3]); // F, D, A or Eb major
+// Progressions as [semitones above the key, quality], one chord per bar.
+const PROGS = [
+  [[0, "maj9"], [9, "m9"], [2, "m9"], [7, "13"]],     // I vi ii V
+  [[5, "maj9"], [4, "m9"], [2, "m11"], [0, "maj9"]],  // IV iii ii I
+  [[5, "maj9"], [5, "m6"], [0, "6/9"], [9, "m9"]],    // IV iv I vi
+  [[2, "m9"], [7, "13"], [0, "maj9"], [9, "7b9"]],    // ii V I VI
+  [[9, "m9"], [2, "m11"], [7, "9"], [0, "maj9"]],     // vi ii V I
+  [[0, "maj9"], [4, "m7b5"], [9, "7b9"], [2, "m9"]],  // I iii(b5) VI ii
+];
+const chordName = c => NOTE[c.root] + c.q;
+const drop2 = v => [v[2] - 12, v[0], v[1], v[3]].sort((a, b) => a - b);
+// Pick the close or drop-2 voicing that moves the least from the last chord, kept near the middle of the keys.
+function voice(root, q, prev, lo = 50, hi = 77) {
+  const pcs = TONES[q].map(i => (root + i) % 12), mid = (lo + hi) / 2;
+  let best = null, bestCost = Infinity;
+  for (let base = lo; base < lo + 12; base++) {
+    const close = pcs.map(pc => base + (((pc - base) % 12) + 12) % 12).sort((a, b) => a - b);
+    for (const v of [close, drop2(close)]) {
+      if (v[0] < lo || v[3] > hi) continue;
+      const centre = Math.abs((v[0] + v[3]) / 2 - mid);
+      const cost = (prev ? v.reduce((c, n, i) => c + Math.abs(n - prev[i]), 0) : 0) + 0.4 * centre + R() * 0.6;
+      if (cost < bestCost) { bestCost = cost; best = v; }
+    }
+  }
+  return best;
+}
+
+// ---------- elements ----------
+const LAYERS = [
+  { id: "drums",  name: "Drums",  vol: 0.8,  busy: 0.4,  dist: 0.2,  amt: "Busy",      aw: ["sparse", "steady", "busy"],   dst: "Room",   dw: ["dry", "room", "hall"],       edb: [-3, 1],  sleepDb: 14 },
+  { id: "hats",   name: "Hats",   vol: 0.45, busy: 0.45, dist: 0.25, amt: "Busy",      aw: ["sparse", "steady", "busy"],   dst: "Room",   dw: ["dry", "room", "hall"],       edb: [-6, 1],  sleepDb: 16 },
+  { id: "keys",   name: "Keys",   vol: 0.7,  busy: 0.45, dist: 0.4,  amt: "Comping",   aw: ["held", "light", "busy"],      dst: "Space",  dw: ["close", "room", "wide"],     edb: [1, -1],  sleepDb: 6 },
+  { id: "bass",   name: "Bass",   vol: 0.7,  busy: 0.35, dist: 0.1,  amt: "Walk",      aw: ["roots", "some", "walking"],   dst: "Space",  dw: ["close", "room", "wide"],     edb: [-2, 1],  sleepDb: 9 },
+  { id: "melody", name: "Melody", vol: 0.5,  busy: 0.35, dist: 0.5,  amt: "How often", aw: ["rare", "sometimes", "often"], dst: "Echo",   dw: ["dry", "echo", "washy"],      edb: [0, 0],   sleepDb: 10 },
+  { id: "vinyl",  name: "Vinyl",  vol: 0.45, busy: 0.45, dist: 0.3,  amt: "Crackle",   aw: ["clean", "dusty", "worn"],     dst: "Muffle", dw: ["clear", "soft", "muffled"],  edb: [0, -2],  sleepDb: 3 },
+].map(l => ({ ...l, active: true, pattern: [], wiggleAt: 0 }));
+const L = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+
+// Each Section sets an energy level, the parts that play and what happens to the chords.
+const SECTIONS = {
+  intro:     { label: "Intro",     energy: 0.2,  len: 8,  parts: ["keys", "vinyl"], prog: "home", note: "Keys and crackle, nothing else yet", next: ["groove"] },
+  groove:    { label: "Groove",    energy: 0.5,  len: 16, parts: ["drums", "hats", "keys", "bass", "vinyl"], melody: 0.4, prog: "home", note: "The beat comes in", next: ["variation", "groove", "breakdown", "variation"] },
+  variation: { label: "Variation", energy: 0.6,  len: 16, parts: ["drums", "hats", "keys", "bass", "melody", "vinyl"], prog: "new", note: "New chords", next: ["groove", "breakdown", "variation"] },
+  breakdown: { label: "Breakdown", energy: 0.25, len: 8,  parts: ["keys", "bass", "melody", "vinyl"], prog: "keep", note: "The drums drop out", next: ["back", "back", "drift"] },
+  back:      { label: "Back",      energy: 0.65, len: 16, parts: ["drums", "hats", "keys", "bass", "melody", "vinyl"], prog: "home", note: "The beat drops back in on the first chords", next: ["groove", "variation"] },
+  drift:     { label: "Drift",     energy: 0.1,  len: 8,  parts: ["keys", "vinyl"], prog: "keep", note: "Down to keys and crackle", next: ["intro"] },
+};
+// Relax allows the whole arc. Focus stays in the middle. Sleep walks down this path and stays at the end.
+const FOCUS = ["groove", "variation"], SLEEP_PATH = ["groove", "breakdown", "drift"];
+
+let purpose = "relax", sleepStart = null, settle = 0;
+let energy = 0.2, section = null, secBar = 0, secLen = 8, upcoming = "groove", fillBar = false;
+let home = PROGS[0], progSrc = null, prog = null, chordIdx = 0, chord = null, notes = null;
+let motif = null, motifPlays = 0;
+const fast = () => $("#fast").checked;
+const eb = l => clamp(l.busy + (energy - 0.5) * 0.6 - 0.5 * settle, 0, 1); // Amount, pushed up or down by energy
+
+let ctx, master, bus, reverb, noise, tapeLP, wowDepth, playing = false, timer, sweepUntil = 0, wowUntil = 0;
+let step = 0, bar = 0, nextTime = 0;
+const ui = [];
+const bpm = () => +$("#tempo").value;
+const stepDur = () => 60 / bpm() / 4;
+
+// ---------- patterns ----------
+function genStep(l, s) {
+  const b = eb(l);
+  switch (l.id) {
+    case "drums": {
+      let kick = 0, snare = 0;
+      if (s === 0) kick = 1;
+      else if (s === 10) kick = R() < 0.8 ? 0.85 : 0;
+      else if ([3, 7, 11, 15].includes(s) && R() < b * 0.3) kick = 0.5;
+      if (s === 4 || s === 12) snare = 1;
+      else if ([2, 7, 9, 14, 15].includes(s) && R() < b * 0.25) snare = 0.22;
+      return kick || snare ? { vel: Math.max(kick, snare), kick, snare } : null;
+    }
+    case "hats":
+      if (s % 2 === 0) return R() < 0.85 + b * 0.15 ? { vel: s % 4 === 2 ? 0.75 : 0.5, open: s === 14 && R() < b * 0.35 } : null;
+      return R() < b * 0.45 ? { vel: 0.25 + 0.15 * R() } : null;
+    case "keys": {
+      if (s === 0) return R() < 0.92 ? { vel: 0.8 } : null;
+      const w = { 3: 0.15, 6: 0.45, 7: 0.3, 10: 0.4, 11: 0.2, 14: 0.35 }[s] || 0;
+      return R() < w * b * 1.6 ? { vel: 0.45 + 0.3 * R() } : null;
+    }
+    case "bass": {
+      if (s === 0) return { vel: 0.9, off: 0 };
+      if (s === 10) return R() < 0.75 ? { vel: 0.75, off: pick([0, 0, 7, 12]) } : null;
+      if (s === 15) return R() < b * 0.6 ? { vel: 0.5, approach: true } : null;
+      const w = { 3: 0.25, 6: 0.3, 7: 0.35, 13: 0.3 }[s] || 0;
+      return R() < w * b * 1.5 ? { vel: 0.55, off: pick([0, 7, 12, 10, 5]) } : null;
+    }
+    case "vinyl": return R() < 0.015 + 0.1 * b ? { vel: 0.3 + 0.7 * R() } : null;
+    default: return null; // melody bars come from the motif
+  }
+}
+function generate(l) {
+  l.pattern = Array.from({ length: 16 }, (_, s) => genStep(l, s));
+  if (l.id === "keys" && !l.pattern.some(Boolean)) l.pattern[0] = { vel: 0.8 };
+}
+function mutate(l) {
+  if (l.id === "melody") return;
+  for (let k = 0, n = 1 + Math.floor(R() * 3); k < n; k++) { const s = Math.floor(R() * 16); l.pattern[s] = genStep(l, s); }
+  if (l.id === "keys" && !l.pattern.some(Boolean)) l.pattern[0] = { vel: 0.8 };
+}
+const nextHit = (l, s) => { for (let i = s + 1; i < 16; i++) if (l.pattern[i]) return i; return 16; };
+
+// A motif is a few notes of the key's major pentatonic. It repeats with small changes and answers on even bars.
+const PENTA = [0, 2, 4, 7, 9];
+const SCALE = []; for (let m = 64; m <= 86; m++) if (PENTA.includes((m - KEY + 120) % 12)) SCALE.push(m);
+function newMotif() {
+  const slots = [pick([0, 2, 3])];
+  for (const s of [4, 6, 7, 8, 10, 11, 12]) if (slots.length < 6 && R() < 0.45) slots.push(s);
+  if (slots.length < 3) slots.push(6, 10);
+  slots.sort((a, b) => a - b);
+  let i = Math.floor(SCALE.length / 2) + Math.floor(R() * 3) - 1;
+  motif = slots.map(s => { i = clamp(i + pick([-2, -1, -1, 1, 1, 2, 0]), 0, SCALE.length - 1); return { s, i }; });
+  motifPlays = 0;
+}
+function melodyBar() {
+  const l = L.melody;
+  l.pattern = Array(16).fill(null);
+  if (!l.active || secBar % 2 === 0 || R() > (0.25 + 0.6 * eb(l)) * (1 - 0.7 * settle)) return false;
+  if (motifPlays > 0 && motifPlays % 2 === 0) { // vary one note
+    const k = Math.floor(R() * motif.length);
+    motif[k].i = clamp(motif[k].i + pick([-1, 1, 2, -2]), 0, SCALE.length - 1);
+  }
+  motif.forEach((m, k) => {
+    const end = k + 1 < motif.length ? motif[k + 1].s : Math.min(16, m.s + 6);
+    l.pattern[m.s] = { vel: k === 0 ? 0.85 : 0.55 + 0.3 * R(), note: SCALE[m.i], len: end - m.s };
+  });
+  return motifPlays++ === 0;
+}
+
+// ---------- audio graph ----------
+function initAudio() {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2;
+  comp.connect(master);
+  // Tape: soft saturation, a gentle low-pass, and a slowly wavering delay that bends the pitch a few cents.
+  const wob = ctx.createDelay(0.1); wob.delayTime.value = 0.015; wob.connect(comp);
+  const wow = ctx.createOscillator(), flutter = ctx.createOscillator(), flutterDepth = ctx.createGain();
+  wowDepth = ctx.createGain(); wow.frequency.value = 0.42; flutter.frequency.value = 6.3;
+  wowDepth.gain.value = 0.0011; flutterDepth.gain.value = 0.00005;
+  wow.connect(wowDepth); wowDepth.connect(wob.delayTime); flutter.connect(flutterDepth); flutterDepth.connect(wob.delayTime);
+  wow.start(); flutter.start();
+  tapeLP = ctx.createBiquadFilter(); tapeLP.type = "lowpass"; tapeLP.Q.value = 0.6; tapeLP.frequency.value = tapeBase(); tapeLP.connect(wob);
+  const sat = ctx.createWaveShaper(), curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(1.6 * x) / Math.tanh(1.6); }
+  sat.curve = curve; sat.oversample = "2x"; sat.connect(tapeLP);
+  bus = ctx.createGain(); bus.gain.value = 0.8; bus.connect(sat);
+  reverb = ctx.createConvolver(); reverb.buffer = impulse(2.4, 3.2); reverb.connect(bus);
+  noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+  const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
+  for (const l of LAYERS) {
+    l.in = ctx.createGain(); l.lp = ctx.createBiquadFilter(); l.lp.type = "lowpass";
+    l.out = ctx.createGain(); l.wiggle = ctx.createGain(); l.scene = ctx.createGain(); l.mute = ctx.createGain(); l.send = ctx.createGain();
+    l.in.connect(l.lp); l.lp.connect(l.out); l.out.connect(l.wiggle); l.wiggle.connect(l.scene); l.scene.connect(l.mute);
+    l.mute.connect(bus); l.mute.connect(l.send); l.send.connect(reverb);
+    applyLayer(l);
+  }
+  // Keys: a slow tremolo, like a Rhodes or Wurlitzer amp.
+  const trem = ctx.createOscillator(), tremDepth = ctx.createGain();
+  trem.frequency.value = 3.4; tremDepth.gain.value = 0.12; trem.connect(tremDepth); tremDepth.connect(L.keys.wiggle.gain); trem.start();
+  // Melody: a dotted-eighth echo.
+  L.melody.delay = ctx.createDelay(2); const fb = ctx.createGain(), dl = ctx.createBiquadFilter();
+  fb.gain.value = 0.35; dl.type = "lowpass"; dl.frequency.value = 2200;
+  L.melody.delay.connect(dl); dl.connect(fb); fb.connect(L.melody.delay); dl.connect(L.melody.lp);
+  L.melody.delayIn = ctx.createGain(); L.melody.delayIn.connect(L.melody.delay); applyLayer(L.melody);
+  startVinyl();
+}
+function impulse(sec, decay) {
+  const n = Math.round(ctx.sampleRate * sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (R() * 2 - 1) * Math.pow(1 - i / n, decay); }
+  return b;
+}
+function applyLayer(l) {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  l.out.gain.setTargetAtTime(l.vol === 0 ? 0 : Math.pow(l.vol, 2), now, 0.05);
+  l.lp.frequency.setTargetAtTime(18000 * Math.pow(0.1, l.dist), now, 0.05);
+  l.send.gain.setTargetAtTime(l.id === "vinyl" ? 0 : 0.03 + 0.5 * l.dist, now, 0.05);
+  if (l.delayIn) l.delayIn.gain.setTargetAtTime(0.1 + 0.6 * l.dist, now, 0.05);
+  if (l.crackle) l.crackle.gain.setTargetAtTime(0.25 + 1.5 * l.busy, now, 0.1);
+}
+const tapeBase = () => (3800 + 5200 * energy) * (1 - 0.45 * settle);
+
+// ---------- voices ----------
+const env = (g, t, peak, decay) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + decay); };
+function noiseSrc(t, dur) { const s = ctx.createBufferSource(); s.buffer = noise; s.start(t, R() * 1.5); s.stop(t + dur); return s; }
+function loopNoise(t) { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; s.start(t, R() * 1.5); return s; }
+function voiceKick(l, t, v) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(115, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.12);
+  env(g, t, v * 0.9, 0.5); o.connect(g); g.connect(l.in); o.start(t); o.stop(t + 0.55);
+  const n = noiseSrc(t, 0.03), f = ctx.createBiquadFilter(), ng = ctx.createGain(); // beater
+  f.type = "lowpass"; f.frequency.value = 2200; env(ng, t, v * 0.12, 0.02); n.connect(f); f.connect(ng); ng.connect(l.in);
+}
+function voiceSnare(l, t, v) {
+  const o = ctx.createOscillator(), og = ctx.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(200, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.08);
+  env(og, t, v * 0.3, 0.12); o.connect(og); og.connect(l.in); o.start(t); o.stop(t + 0.15);
+  const n = noiseSrc(t, 0.3), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = "bandpass"; f.frequency.value = 1700; f.Q.value = 0.7;
+  env(g, t, v * 0.45, 0.16 + 0.08 * v); n.connect(f); f.connect(g); g.connect(l.in);
+}
+function voiceHat(l, t, v, open) {
+  const s = noiseSrc(t, open ? 0.3 : 0.06), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = "bandpass"; f.frequency.value = open ? 6000 : 7000; f.Q.value = 0.7;
+  env(g, t, v * 0.7, open ? 0.24 : 0.04); s.connect(f); f.connect(g); g.connect(l.in);
+}
+// Electric piano: two-operator FM with the modulator at the carrier frequency; the bright attack fades to a warm sine.
+function epNote(l, t, midi, v, dur) {
+  const f = mtof(midi), c = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+  c.frequency.value = f; m.frequency.value = f; c.detune.value = (R() - 0.5) * 8;
+  const idx = f * (0.6 + 1.4 * v);
+  mg.gain.setValueAtTime(idx, t); mg.gain.exponentialRampToValueAtTime(idx * 0.12, t + 0.7);
+  const pk = v * 0.13;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + 0.006);
+  g.gain.setTargetAtTime(pk * 0.35, t + 0.01, 0.6); g.gain.setTargetAtTime(0.0001, t + dur, 0.15);
+  m.connect(mg); mg.connect(c.frequency); c.connect(g); g.connect(l.in);
+  c.start(t); m.start(t); c.stop(t + dur + 1); m.stop(t + dur + 1);
+}
+function voiceKeys(l, t, v, dur) {
+  const up = R() < 0.7, gap = 0.006 + R() * 0.012; // a loose roll, mostly upward
+  (up ? notes : [...notes].reverse()).forEach((n, i) => epNote(l, t + i * gap, n, v * (0.85 + 0.3 * R()), dur));
+}
+function voiceBass(l, t, v, midi, dur) {
+  const f = mtof(midi), o = ctx.createOscillator(), o2 = ctx.createOscillator(), o2g = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.frequency.value = f; o2.type = "triangle"; o2.frequency.value = f; o2g.gain.value = 0.35;
+  lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.7;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * 0.42, t + 0.015);
+  g.gain.setTargetAtTime(v * 0.25, t + 0.02, 0.2); g.gain.setTargetAtTime(0.0001, t + dur, 0.06);
+  o.connect(lp); o2.connect(o2g); o2g.connect(lp); lp.connect(g); g.connect(l.in);
+  o.start(t); o2.start(t); o.stop(t + dur + 0.4); o2.stop(t + dur + 0.4);
+}
+// Melody: a soft bell-like tone that scoops up into pitch.
+function voiceMelody(l, t, v, midi, dur) {
+  const f = mtof(midi), g = ctx.createGain(), end = t + dur + 1.2;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * 0.3, t + 0.012);
+  g.gain.setTargetAtTime(v * 0.11, t + 0.02, 0.35); g.gain.setTargetAtTime(0.0001, t + dur, 0.2);
+  for (const [mult, type, amp] of [[1, "sine", 1], [1, "triangle", 0.3], [2, "sine", 0.12]]) {
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = type; o.frequency.value = f * mult; o.detune.setValueAtTime(-25, t); o.detune.linearRampToValueAtTime(0, t + 0.05);
+    og.gain.value = amp; o.connect(og); og.connect(g); o.start(t); o.stop(end);
+  }
+  g.connect(l.in); g.connect(l.delayIn);
+}
+// Vinyl: hiss and rumble from noise, plus two crackle loops of different lengths so the pattern rarely repeats.
+function crackleBuffer(sec) {
+  const n = Math.round(ctx.sampleRate * sec), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  for (let k = 0, count = Math.round(sec * 45); k < count; k++) {
+    const i = Math.floor(R() * (n - 40)), a = (R() < 0.08 ? 0.6 : 0.1) * (0.3 + R()) * (R() < 0.5 ? -1 : 1), w = 2 + Math.floor(R() * 8);
+    for (let j = 0; j < w; j++) d[i + j] += a * Math.exp(-j / (w / 3)) * (j % 2 ? -0.6 : 1);
+  }
+  return b;
+}
+function startVinyl() {
+  const l = L.vinyl, t = ctx.currentTime;
+  const hiss = loopNoise(t), hf = ctx.createBiquadFilter(), hg = ctx.createGain();
+  hf.type = "highpass"; hf.frequency.value = 3200; hg.gain.value = 0.05; hiss.connect(hf); hf.connect(hg); hg.connect(l.in);
+  const rum = loopNoise(t), rf = ctx.createBiquadFilter(), rg = ctx.createGain();
+  rf.type = "lowpass"; rf.frequency.value = 90; rg.gain.value = 0.12; rum.connect(rf); rf.connect(rg); rg.connect(l.in);
+  l.crackle = ctx.createGain();
+  const cf = ctx.createBiquadFilter(); cf.type = "highpass"; cf.frequency.value = 700; cf.connect(l.crackle); l.crackle.connect(l.in);
+  for (const sec of [3.3, 4.7]) { const s = ctx.createBufferSource(); s.buffer = crackleBuffer(sec); s.loop = true; s.connect(cf); s.start(t); }
+  applyLayer(l);
+}
+function voicePop(l, t, v) {
+  const s = noiseSrc(t, 0.01), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = "highpass"; f.frequency.value = 1200;
+  g.gain.setValueAtTime(v * 0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.006);
+  s.connect(f); f.connect(g); g.connect(l.in);
+}
+
+// ---------- sequencer ----------
+function scheduleStep(s, t) {
+  const sd = stepDur();
+  if (s % 2 === 1) t += ($("#swing").value / 100) * sd * 0.66;
+  const hits = [];
+  for (const l of LAYERS) {
+    let p = l.pattern[s];
+    if (l.id === "drums" && fillBar && s >= 12) p = { vel: 0.3 + 0.17 * (s - 12), snare: 0.3 + 0.17 * (s - 12), kick: s === 12 ? 0.6 : 0 };
+    if (!p || !l.active || l.vol === 0) continue;
+    const v = p.vel * (0.88 + R() * 0.24);
+    if (l.id === "drums") {
+      if (p.kick) voiceKick(l, t + (R() - 0.5) * 0.003, p.kick * v / p.vel);
+      if (p.snare) voiceSnare(l, t + 0.008 + R() * 0.008, p.snare * v / p.vel); // laid back
+    } else if (l.id === "hats") voiceHat(l, t + (R() - 0.5) * 0.01, v, p.open);
+    else if (l.id === "keys") voiceKeys(l, t + R() * 0.006, v, (nextHit(l, s) - s) * sd + 0.05);
+    else if (l.id === "bass") {
+      const next = prog[(chordIdx + 1) % prog.length], nb = bassRoot(next.root);
+      const midi = p.approach ? nb + pick([-1, 1, -2]) : bassRoot(chord.root) + p.off;
+      voiceBass(l, t + (R() - 0.5) * 0.006, v, midi, Math.min(6, nextHit(l, s) - s) * sd * 0.9);
+    } else if (l.id === "melody") voiceMelody(l, t + (R() - 0.5) * 0.01, v, p.note, p.len * sd * 0.9);
+    else voicePop(l, t + R() * sd, v);
+    hits.push(l.id);
+  }
+  ui.push({ t, s, hits });
+}
+const bassRoot = root => 33 + (((root - 33) % 12) + 12) % 12; // A1 to Ab2
+
+function chooseNext() {
+  if (purpose === "sleep") return SLEEP_PATH[Math.max(SLEEP_PATH.indexOf(section), Math.min(2, Math.floor(settle * 3)))];
+  if (purpose === "focus") { const o = SECTIONS[section].next.filter(n => FOCUS.includes(n)); return pick(o.length ? o : FOCUS); }
+  return pick(SECTIONS[section].next);
+}
+function targetEnergy() {
+  const e = SECTIONS[section].energy;
+  if (purpose === "focus") return clamp(0.5 + (e - 0.5) * 0.25, 0.44, 0.56);
+  if (purpose === "sleep") return lerp(Math.min(e, 0.5), 0.04, settle);
+  return e;
+}
+function energyStep(a) {
+  const before = energy;
+  energy += (targetEnergy() - energy) * a;
+  if (purpose === "sleep") energy = Math.min(energy, before); // Sleep never climbs
+}
+function setProg(p) { progSrc = p; prog = p.map(([d, q]) => ({ root: (KEY + d) % 12, q })); }
+function enterChord(t) {
+  chord = prog[chordIdx % prog.length];
+  notes = voice(chord.root, chord.q, notes);
+  ui.push({ t, chords: prog.map((c, i) => i === chordIdx % prog.length ? `<b>${chordName(c)}</b>` : chordName(c)).join(" · ") });
+}
+function startSection(name, t) {
+  const sec = SECTIONS[name], same = name === section;
+  section = name; secBar = 0; fillBar = false;
+  secLen = fast() ? 4 : purpose === "focus" ? Math.max(24, sec.len) : sec.len;
+  let text = sec.note;
+  if (sec.prog === "new") { setProg(pick(PROGS.filter(p => p !== home && p !== progSrc))); chordIdx = 0; text += `: ${prog.map(chordName).join(", ")}`; }
+  else if (sec.prog === "home" || !prog) { const was = prog; setProg(home); chordIdx = 0; if (!was) text += `: ${prog.map(chordName).join(", ")}`; }
+  else chordIdx++;
+  enterChord(t);
+  for (const l of LAYERS) {
+    let on = sec.parts.includes(l.id);
+    if (l.id === "melody" && sec.melody) on = R() < sec.melody;
+    if (on && purpose === "relax" && ["hats", "bass", "melody"].includes(l.id) && R() < 0.12) on = false; // a part sits out now and then
+    if (purpose === "sleep" && l.id === "melody" && settle > 0.6) on = false;
+    setActive(l, on, t);
+    generate(l);
+  }
+  newMotif(); melodyBar();
+  energyStep(0.6); levels(t);
+  upcoming = chooseNext();
+  if (!same) note(`${sec.label}. ${text}`, t);
+  ui.push({ t, patterns: true, section: sec.label });
+}
+function onBar(t) {
+  if (bar === 0) return startSection(purpose === "relax" ? "intro" : "groove", t);
+  if (++secBar >= secLen) return startSection(upcoming, t);
+  energyStep(0.5);
+  chordIdx++; enterChord(t);
+  if (secBar % (fast() ? 1 : 4) === 0) LAYERS.forEach(mutate);
+  L.vinyl.pattern = Array.from({ length: 16 }, (_, s) => genStep(L.vinyl, s));
+  if (melodyBar()) note("A short melody floats in", t);
+  if (secBar === secLen - 1) transition(t);
+  levels(t);
+  if (purpose === "relax" && t > wowUntil && R() < (section === "breakdown" ? 0.12 : 0.04)) wobble(t);
+  ui.push({ t, patterns: true });
+}
+// The last bar of a Section. Relax gets the big moves; Focus and Sleep slide straight into the next Section.
+function transition(t) {
+  upcoming = chooseNext();
+  if (purpose !== "relax") return;
+  const drumsNow = SECTIONS[section].parts.includes("drums") && L.drums.active, drumsNext = SECTIONS[upcoming].parts.includes("drums");
+  const barDur = 16 * stepDur();
+  if (drumsNow && !drumsNext) { sweep(t, tapeBase(), 650, barDur); note("The tape filter closes", t + barDur * 0.3); }
+  else if (!drumsNow && drumsNext) { sweep(t, 700, tapeBase() * 1.1, barDur); note("The filter opens up for the drums", t + barDur * 0.3); }
+  else if (drumsNow) { fillBar = true; note("A little snare fill", t + barDur * 0.75); }
+}
+function sweep(t, from, to, dur) {
+  const f = tapeLP.frequency;
+  f.cancelScheduledValues(t); f.setValueAtTime(from, t); f.exponentialRampToValueAtTime(to, t + dur);
+  sweepUntil = t + dur;
+}
+function wobble(t) {
+  const dur = 32 * stepDur();
+  wowDepth.gain.setTargetAtTime(0.0034, t, 0.4); wowDepth.gain.setTargetAtTime(0.0011, t + dur, 0.8);
+  wowUntil = t + dur * 3;
+  note("The tape wobbles", t + 0.5);
+}
+function levels(t) {
+  for (const l of LAYERS) l.scene.gain.setTargetAtTime(dbToGain(lerp(l.edb[0], l.edb[1], energy) - l.sleepDb * settle), t, 0.8);
+  if (t >= sweepUntil) tapeLP.frequency.setTargetAtTime(tapeBase(), t, 0.8);
+  ui.push({ t, bar: true, label: SECTIONS[section].label, secBar, secLen, chord: chordName(chord), energy, settle });
+}
+function setActive(l, on, t) { l.active = on; l.mute.gain.setTargetAtTime(on ? 1 : 0, t, purpose === "relax" ? 0.01 : 0.4); }
+function note(text, t) { ui.push({ t, note: text }); }
+
+function scheduler() {
+  const now = ctx.currentTime;
+  if (purpose === "sleep") {
+    if (sleepStart === null) sleepStart = now;
+    settle = Math.min(1, (now - sleepStart) / (fast() ? 120 : 1800));
+  }
+  for (const l of LAYERS) if (now > l.wiggleAt) { // every part's level wanders a little
+    l.wiggle.gain.setTargetAtTime(dbToGain((R() * 2 - 1) * 1.5), now, 1 + R() * 2); l.wiggleAt = now + 2 + R() * 5;
+  }
+  L.melody.delay.delayTime.setTargetAtTime(stepDur() * 3, now, 0.05);
+  while (nextTime < now + 0.12) {
+    if (step === 0) onBar(nextTime);
+    scheduleStep(step, nextTime);
+    nextTime += stepDur();
+    if (++step === 16) { step = 0; bar++; }
+  }
+}
+
+// ---------- UI ----------
+function draw() {
+  if (ctx) while (ui.length && ui[0].t <= ctx.currentTime) {
+    const e = ui.shift();
+    if (e.note) { $("#happening").textContent = e.note; continue; }
+    if (e.chords) { $("#chords").innerHTML = e.chords; continue; }
+    if (e.patterns) { LAYERS.forEach(renderSteps); if (e.section) $("#scene-name").textContent = e.section; continue; }
+    if (e.bar) {
+      $("#status").textContent = `${e.label} ${e.secBar + 1}/${e.secLen} · ${e.chord}`;
+      $("#scene-info").textContent = purpose === "sleep" ? `settling ${Math.round(e.settle * 100)}%` : `bar ${e.secBar + 1} of ${e.secLen}`;
+      $("#energy-bar").style.width = `${Math.round(e.energy * 100)}%`;
+      for (const l of LAYERS) { const c = $(`#chip-${l.id}`); c.textContent = l.active ? "playing" : "resting"; c.classList.toggle("rest", !l.active); }
+      continue;
+    }
+    document.querySelectorAll(".step.now").forEach(x => x.classList.remove("now"));
+    document.querySelectorAll(`.step[data-s="${e.s}"]`).forEach(x => x.classList.add("now"));
+    for (const id of e.hits) { const d = $(`#dot-${id}`); d.classList.add("on"); setTimeout(() => d.classList.remove("on"), 70); }
+  }
+  requestAnimationFrame(draw);
+}
+function renderSteps(l) {
+  l.pattern.forEach((p, s) => {
+    const el = $(`#st-${l.id}-${s}`);
+    el.classList.toggle("hit", !!p); el.classList.toggle("loud", !!p && p.vel > 0.7);
+  });
+}
+const word = (w, x) => w[x < 0.3 ? 0 : x < 0.65 ? 1 : 2];
+function mixCode() {
+  const parts = [`lofi: tempo${bpm()} swing${$("#swing").value} purpose ${purpose}`];
+  for (const l of LAYERS) parts.push(`${l.id} vol${Math.round(l.vol * 100)} ${l.amt.toLowerCase().replace(" ", "")}${Math.round(l.busy * 100)} ${l.dst.toLowerCase()}${Math.round(l.dist * 100)}`);
+  $("#mixcode").textContent = parts.join(" · ");
+}
+function render() {
+  const root = $("#layers");
+  for (const l of LAYERS) {
+    const row = document.createElement("div"); row.className = "layer";
+    row.innerHTML = `
+      <div class="lhead">
+        <span class="name"><span class="dot" id="dot-${l.id}"></span>${l.name}</span>
+        <input type="range" id="vol-${l.id}" min="0" max="100" value="${Math.round(l.vol * 100)}" aria-label="${l.name} volume">
+        <button class="more" id="more-${l.id}" aria-expanded="false" aria-controls="det-${l.id}" aria-label="Tune ${l.name}">⋯</button>
+      </div>
+      <div class="detail" id="det-${l.id}" hidden>
+        <label class="lab" for="amt-${l.id}">${l.amt}</label>
+        <input type="range" id="amt-${l.id}" min="0" max="100" value="${Math.round(l.busy * 100)}">
+        <span class="readout" id="ar-${l.id}"></span>
+        <label class="lab" for="dst-${l.id}">${l.dst}</label>
+        <input type="range" id="dst-${l.id}" min="0" max="100" value="${Math.round(l.dist * 100)}">
+        <span class="readout" id="dr-${l.id}"></span>
+      </div>
+      <div class="strip">
+        <div class="steps" aria-hidden="true">${Array.from({ length: 16 }, (_, s) => `<span class="step" id="st-${l.id}-${s}" data-s="${s}"></span>`).join("")}</div>
+        <span class="chip" id="chip-${l.id}">ready</span>
+      </div>`;
+    root.appendChild(row);
+    const upd = () => { $(`#ar-${l.id}`).textContent = word(l.aw, l.busy); $(`#dr-${l.id}`).textContent = word(l.dw, l.dist); mixCode(); };
+    $(`#vol-${l.id}`).addEventListener("input", e => { l.vol = e.target.value / 100; applyLayer(l); mixCode(); });
+    $(`#amt-${l.id}`).addEventListener("input", e => { l.busy = e.target.value / 100; if (l.id !== "melody") generate(l); renderSteps(l); applyLayer(l); upd(); });
+    $(`#dst-${l.id}`).addEventListener("input", e => { l.dist = e.target.value / 100; applyLayer(l); upd(); });
+    $(`#more-${l.id}`).addEventListener("click", e => {
+      const det = $(`#det-${l.id}`), open = det.hidden; det.hidden = !open; e.currentTarget.setAttribute("aria-expanded", open);
+    });
+    generate(l); renderSteps(l); upd();
+  }
+}
+
+async function play() {
+  if (!ctx) initAudio();
+  await ctx.resume();
+  playing = true;
+  nextTime = ctx.currentTime + 0.1; step = 0;
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setTargetAtTime(Math.pow($("#master").value / 100, 2), ctx.currentTime, 0.05);
+  timer = setInterval(scheduler, 25);
+  setPlayUI();
+}
+function pause() {
+  playing = false; clearInterval(timer);
+  master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+  setTimeout(() => { if (!playing) ctx.suspend(); }, 800);
+  ui.length = 0; setPlayUI();
+}
+function setPlayUI() {
+  $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
+  $("#playicon").innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
+  $("#status").textContent = playing ? "Starting…" : "Paused";
+}
+function setPurpose(name) {
+  purpose = name; sleepStart = null; settle = 0;
+  for (const n of ["relax", "focus", "sleep"]) $(`#p-${n}`).setAttribute("aria-pressed", n === name);
+  const text = { relax: "Relax: the full arc, breakdowns included", focus: "Focus: a steady groove in the middle, no breakdowns", sleep: "Sleep: winding down, softer and sparser" }[name];
+  $("#happening").textContent = text;
+  if (section) {
+    if (name === "focus" && !FOCUS.includes(section)) secLen = Math.min(secLen, secBar + 1);
+    if (name === "sleep" && !SLEEP_PATH.includes(section)) secLen = Math.min(secLen, secBar + 1);
+    upcoming = chooseNext();
+  }
+  mixCode();
+}
+const tr = () => { $("#tempo-r").textContent = `${bpm()} BPM`; $("#swing-r").textContent = `${$("#swing").value}%`; mixCode(); };
+
+home = pick(PROGS);
+render(); tr();
+$("#play").addEventListener("click", () => (playing ? pause() : play()));
+$("#master").addEventListener("input", e => { if (ctx && playing) master.gain.setTargetAtTime(Math.pow(e.target.value / 100, 2), ctx.currentTime, 0.05); });
+$("#tempo").addEventListener("input", tr);
+$("#swing").addEventListener("input", tr);
+for (const n of ["relax", "focus", "sleep"]) $(`#p-${n}`).addEventListener("click", () => setPurpose(n));
+$("#fast").addEventListener("change", () => { if (fast() && secLen > 4) secLen = Math.max(secBar + 1, 4); });
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#mixcode").textContent); $("#copy").textContent = "Copied"; }
+  catch (e) { $("#copy").textContent = "Select the text above to copy"; }
+  setTimeout(() => ($("#copy").textContent = "Copy mix"), 2500);
+});
+requestAnimationFrame(draw);
+$("#skip").addEventListener("click", () => { secLen = Math.min(secLen, secBar + 1); }); // end the current section at the next chance
+</script>

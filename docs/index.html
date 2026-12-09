@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Tunerr plays calm, slowly changing soundscapes from your Mac's menu bar. Support and privacy policy.">
+<title>Tunerr: ambient sound in your menu bar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23985e54'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%23ffd58a'/%3E%3Cpath d='M0 21h32v11H0z' fill='%236c9a5e'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fffaf0;
+    --text: #2b2622;
+    --muted: #6b625a;
+    --rule: #e6dccb;
+    --link: #2e5c45;
+    --focus: #2c69ad;
+    --sky: linear-gradient(#654c64, #985e54 58%, #de9f71);
+    --sky-ink: #ffffff;
+    --glow: #ffd58a;
+    --hill-far: #b9c48d;
+    --hill-mid: #8fab72;
+    --stars: 0;
+    --hills-h: clamp(90px, 16vw, 200px);
+    --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171d33;
+      --text: #f4efe4;
+      --muted: #b4b2c2;
+      --rule: #2d3553;
+      --link: #ffd58a;
+      --focus: #ffd58a;
+      --sky: linear-gradient(#0c0f1f, #181e42 55%, #2c3461);
+      --sky-ink: #f4efe4;
+      --glow: #e9edff;
+      --hill-far: #3a4a72;
+      --hill-mid: #26345a;
+      --stars: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 var(--sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--link); text-underline-offset: 0.15em; }
+  a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  img { max-width: 100%; height: auto; }
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 6px;
+    z-index: 2;
+  }
+  .skip:focus { top: 1rem; }
+  .wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0 max(1.25rem, env(safe-area-inset-left)) 0 max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* Hero: a Purpose sky over paper-cut hills, as in the app's art */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--sky);
+    color: var(--sky-ink);
+    padding-bottom: calc(var(--hills-h) + 1rem);
+  }
+  .hero .wrap { max-width: 60rem; position: relative; z-index: 1; }
+  .sun {
+    position: absolute;
+    left: 16%;
+    bottom: calc(var(--hills-h) * 0.5);
+    width: clamp(40px, 5vw, 60px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--glow);
+    box-shadow: 0 0 36px 14px color-mix(in srgb, var(--glow) 40%, transparent);
+  }
+  .stars { position: absolute; inset: 0; opacity: var(--stars); }
+  .hills {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--hills-h);
+  }
+  .hills path { filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.18)); }
+  nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    padding: 1rem 0 0;
+    font-size: 0.95rem;
+  }
+  nav a { color: var(--sky-ink); }
+  .intro {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-top: 2.5rem;
+  }
+  @media (min-width: 760px) {
+    .intro { grid-template-columns: 1fr auto; padding-top: 3.5rem; }
+  }
+  h1 {
+    font: 600 clamp(2.75rem, 8vw, 4rem)/1.05 var(--serif);
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .pitch {
+    font: 500 clamp(1.3rem, 3.6vw, 1.6rem)/1.3 var(--serif);
+    margin: 0 0 1rem;
+  }
+  .lede { max-width: 30rem; margin: 0 0 1.25rem; }
+  .soon {
+    display: inline-block;
+    margin: 0;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--sky-ink) 55%, transparent);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .panel, figure img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 11px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Sections */
+  main section { padding: 2.5rem 0 1rem; }
+  main section + section { border-top: 1px solid var(--rule); }
+  h2 {
+    font: 600 1.75rem/1.2 var(--serif);
+    margin: 0 0 1rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin: 1.75rem 0 0.35rem;
+  }
+  p, li, dd { max-width: 65ch; }
+  p { margin: 0 0 0.85rem; }
+  .date { color: var(--muted); font-size: 0.95rem; }
+  dl.scenes { margin: 0 0 1rem; }
+  dl.scenes dt { color: var(--muted); margin-top: 0.5rem; }
+  dl.scenes dd { margin: 0; }
+  @media (min-width: 560px) {
+    dl.scenes { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.3rem 1rem; }
+    dl.scenes dt { margin: 0; }
+  }
+  .shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 2rem 0 1rem;
+  }
+  figure { margin: 0; width: 312px; max-width: 100%; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  .contact { padding-left: 1.2rem; margin: 0 0 0.85rem; }
+  footer {
+    margin-top: 2rem;
+    padding: 1.75rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  footer p { margin: 0 0 0.4rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <svg class="stars" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g fill="#e9edff" opacity="0.7">
+      <circle cx="120" cy="60" r="1.4"/><circle cx="310" cy="140" r="1"/><circle cx="520" cy="40" r="1.2"/>
+      <circle cx="690" cy="110" r="1"/><circle cx="860" cy="70" r="1.5"/><circle cx="1010" cy="160" r="1"/>
+      <circle cx="1180" cy="50" r="1.2"/><circle cx="1330" cy="120" r="1"/><circle cx="420" cy="210" r="0.9"/>
+      <circle cx="960" cy="230" r="0.9"/><circle cx="1260" cy="240" r="1.1"/><circle cx="1100" cy="300" r="1"/>
+    </g>
+  </svg>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="var(--hill-far)" d="M0 96C180 70 360 58 560 74S940 118 1120 92S1340 52 1440 62V200H0Z"/>
+    <path fill="var(--hill-mid)" d="M0 140C220 112 430 108 660 126S1060 156 1260 132S1400 112 1440 116V200H0Z"/>
+    <path fill="var(--bg)" d="M0 178C260 156 520 160 780 172S1180 182 1440 160V200H0Z"/>
+  </svg>
+  <div class="wrap">
+    <nav aria-label="Page">
+      <a href="#support">Support</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div class="intro">
+      <div>
+        <h1>Tunerr</h1>
+        <p class="pitch">Ambient sound in your menu bar</p>
+        <p class="lede">Calm soundscapes that live in your Mac's menu bar. Pick a Scene, choose Relax, Focus or Sleep, close the menu, and get back to what you were doing.</p>
+        <p class="soon">Coming soon to the Mac App Store</p>
+      </div>
+      <img class="panel" src="images/menu-relax.jpg" srcset="images/menu-relax.jpg 1x, images/menu-relax@2x.jpg 2x" width="312" height="222"
+        alt="The Tunerr menu under its menu bar icon. The Forest Scene plays in Relax, shown as green paper hills under a dusk sky with a low sun. Below are a pause button, a volume slider, and the Remix, Sleep timer, Tune and Scenes buttons.">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <p>Tunerr plays calm, slowly changing soundscapes. Click the sun on a horizon in your menu bar, pick a Scene, and close the menu. The sound keeps playing while you work. Tunerr has no Dock icon and no window.</p>
+
+      <h3>Three Purposes</h3>
+      <p>Relax, Focus and Sleep shape each Scene. The list shows the Scenes that suit the Purpose you picked and names the ones it left out, with the reason. Library is left out for Sleep, for example, because a cough or a moving chair can wake you.</p>
+
+      <h3>Scenes</h3>
+      <dl class="scenes">
+        <dt>Nature</dt><dd>Forest, Rain storm, Rain on a tent, Night meadow, Campfire, Ocean beach</dd>
+        <dt>Urban</dt><dd>Library, Train ride</dd>
+        <dt>Music</dt><dd>Lo-fi, Lounge, Techno, Jam, Kalimba, Drift</dd>
+        <dt>Noise</dt><dd>White, pink and brown noise, made on your Mac</dd>
+      </dl>
+      <p>The nature and urban Scenes are built from field recordings. Each one mixes several separate sounds, and Tunerr decides when each plays: birds come and go, thunder rolls in now and then, and the balance drifts slowly over time.</p>
+
+      <h3>Tune</h3>
+      <p>Set the volume, or open Tune to set each sound on its own. Remix gives you a new balance, and you can undo it if you liked the old one better.</p>
+
+      <h3>Sleep timer</h3>
+      <p>Set a sleep timer, and the minutes left show next to the menu bar icon. At the end the Scene winds down: it gets quieter and plays fewer sounds, then stops.</p>
+
+      <div class="shots">
+        <figure>
+          <img src="images/menu-tune.jpg" srcset="images/menu-tune.jpg 1x, images/menu-tune@2x.jpg 2x" width="312" height="505"
+            alt="The Tunerr menu with Tune open for Rain storm in Focus. An Intensity dial sits above sliders for Light rain, Heavy rain, Wind, Thunder and Drips.">
+          <figcaption>Tune in Rain storm: one slider for each sound.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/menu-sleep.jpg" srcset="images/menu-sleep.jpg 1x, images/menu-sleep@2x.jpg 2x" width="312" height="222"
+            alt="The Tunerr menu playing Night meadow in Sleep, under a night sky with a crescent moon. The sleep timer button shows 45 min.">
+          <figcaption>Night meadow in Sleep, with 45 minutes left on the timer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Support</h2>
+      <h3>Get help</h3>
+      <ul class="contact">
+        <li><a href="https://github.com/oribarilan/tunerr/issues/new">Open an issue on GitHub</a></li>
+      </ul>
+      <p>Tell me what happened, and add your Tunerr version (Settings, About) and your macOS version.</p>
+
+      <h3>I opened Tunerr and nothing appeared</h3>
+      <p>Tunerr lives in the menu bar, at the top right of the screen. Look for a small sun on a horizon. It has no Dock icon and no window. If your menu bar is full, macOS may hide the icon behind the camera notch. Quit a few other menu bar apps, or hold Command and drag other icons to make room.</p>
+
+      <h3>How do I start a sound?</h3>
+      <p>Click the icon, then click a Scene in the list. Click outside the menu to close it. The sound keeps playing. Open the menu again to pause, change the volume or pick another Scene. While the menu is open, Space plays and pauses.</p>
+
+      <h3>A Scene is missing from the list</h3>
+      <p>The list shows the Scenes that suit the current Purpose (Relax, Focus or Sleep). The line at the bottom of the list names the Scenes it left out. Point at that line to see why. Another Purpose may show them.</p>
+
+      <h3>Tunerr gets quieter on its own</h3>
+      <p>That is Duck under other audio. Tunerr turns itself down while another app plays sound and comes back when it stops. To turn this off, right-click the icon, choose Settings, and set Other audio to Play alongside.</p>
+
+      <h3>The sound stopped</h3>
+      <p>Tunerr pauses when your Mac goes to sleep and when your headphones disconnect. It also stops when a sleep timer runs out. Click the icon and press play to start again.</p>
+
+      <h3>Can Tunerr start when I log in?</h3>
+      <p>Yes. Right-click the icon, choose Settings, and turn on Open at login. Tunerr then starts with nothing playing.</p>
+
+      <h3>How do I quit?</h3>
+      <p>Right-click the icon and choose Quit Tunerr.</p>
+
+      <h3>Who made the sounds?</h3>
+      <p>The recordings come from people on Freesound. Settings, Credits lists each one with its author and license.</p>
+
+      <h3>What about privacy?</h3>
+      <p>Tunerr collects nothing and makes no network connections. See the <a href="#privacy">privacy policy</a>.</p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy policy</h2>
+      <p class="date">Last updated 2026-12-09</p>
+      <p>This policy is about Tunerr for Mac from the Mac App Store.</p>
+
+      <h3>What Tunerr collects</h3>
+      <p>Nothing. Tunerr has no account, no analytics, no ads and no tracking. It sends no information about you or your Mac to me or to anyone else.</p>
+
+      <h3>No network access</h3>
+      <p>The Mac App Store version of Tunerr makes no network connections. Every sound is inside the app, so it works the same with Wi-Fi off. The links on the Credits page open in your own web browser. Your browser makes that connection, not Tunerr.</p>
+
+      <h3>What Tunerr reads on your Mac, and why</h3>
+      <p>Tunerr can get quieter while another app plays sound, such as a video or a call. This is called Duck under other audio, and it is on unless you change it.</p>
+      <p>macOS doesn't tell an app when another app starts playing sound. So while a Scene plays, Tunerr asks macOS once a second for the list of programs that use audio, and checks whether any of them is playing sound right now. That yes or no is all it reads. It cannot hear the other sound, it doesn't use the microphone, and it records, stores and sends nothing about other apps.</p>
+      <p>You can choose Play alongside in Settings, General, Other audio. Then Tunerr keeps its own level whatever else plays.</p>
+
+      <h3>What stays on your Mac</h3>
+      <p>Tunerr remembers your settings and your changes to each Scene, such as the last Scene you played, your Purpose and your Tune levels. It keeps them on your Mac, and Tunerr never sends them anywhere. Like any audio app, Tunerr gives macOS the name of the playing Scene, so it can show it in Now Playing and the play/pause key works.</p>
+
+      <h3>Questions</h3>
+      <ul class="contact">
+        <li><a href="https://github.com/oribarilan/tunerr/issues/new">Open an issue on GitHub</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>The recordings come from people on Freesound. Each one is listed in Settings, Credits.</p>
+    <p><a href="https://github.com/oribarilan/tunerr">Tunerr on GitHub</a></p>
+    <p>&copy; 2026 Tunerr</p>
+  </div>
+</footer>
+</body>
+</html>

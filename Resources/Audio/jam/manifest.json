@@ -1,0 +1,1927 @@
+{
+ "kick": {
+  "kind": "notes",
+  "files": [
+   "kick.caf"
+  ],
+  "layer": "drums",
+  "voice": "kick",
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "snare-v20": {
+  "kind": "notes",
+  "files": [
+   "snare-v20.caf"
+  ],
+  "layer": "drums",
+  "voice": "snare",
+  "velocity": 0.2,
+  "levelDb": -22.1
+ },
+ "snare-v90": {
+  "kind": "notes",
+  "files": [
+   "snare-v90.caf"
+  ],
+  "layer": "drums",
+  "voice": "snare",
+  "velocity": 0.9,
+  "levelDb": -20.8
+ },
+ "rim": {
+  "kind": "notes",
+  "files": [
+   "rim.caf"
+  ],
+  "layer": "drums",
+  "voice": "rim",
+  "velocity": 1,
+  "levelDb": -31.1
+ },
+ "hat-v30": {
+  "kind": "notes",
+  "files": [
+   "hat-v30.caf"
+  ],
+  "layer": "drums",
+  "voice": "hat",
+  "velocity": 0.3,
+  "levelDb": -48.9
+ },
+ "hat-v75": {
+  "kind": "notes",
+  "files": [
+   "hat-v75.caf"
+  ],
+  "layer": "drums",
+  "voice": "hat",
+  "velocity": 0.75,
+  "levelDb": -49.2
+ },
+ "hat-open": {
+  "kind": "notes",
+  "files": [
+   "hat-open.caf"
+  ],
+  "layer": "drums",
+  "voice": "hat-open",
+  "velocity": 0.6,
+  "levelDb": -47.4
+ },
+ "crash": {
+  "kind": "notes",
+  "files": [
+   "crash.caf"
+  ],
+  "layer": "drums",
+  "voice": "crash",
+  "velocity": 0.8,
+  "levelDb": -22.3
+ },
+ "tom-0": {
+  "kind": "notes",
+  "files": [
+   "tom-0.caf"
+  ],
+  "layer": "drums",
+  "voice": "tom-0",
+  "velocity": 0.7,
+  "levelDb": -16.2
+ },
+ "tom-1": {
+  "kind": "notes",
+  "files": [
+   "tom-1.caf"
+  ],
+  "layer": "drums",
+  "voice": "tom-1",
+  "velocity": 0.7,
+  "levelDb": -16.1
+ },
+ "tom-2": {
+  "kind": "notes",
+  "files": [
+   "tom-2.caf"
+  ],
+  "layer": "drums",
+  "voice": "tom-2",
+  "velocity": 0.7,
+  "levelDb": -16.2
+ },
+ "bass-b0-26": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "bass-b0-30": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b0-34": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b0-38": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b0-42": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b0-46": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b0-50": {
+  "kind": "notes",
+  "files": [
+   "bass-b0-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b0",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b1-26": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "bass-b1-30": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b1-34": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b1-38": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b1-42": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b1-46": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b1-50": {
+  "kind": "notes",
+  "files": [
+   "bass-b1-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b1",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b2-26": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "bass-b2-30": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b2-34": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b2-38": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b2-42": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b2-46": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b2-50": {
+  "kind": "notes",
+  "files": [
+   "bass-b2-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b2",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b3-26": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "bass-b3-30": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-b3-34": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b3-38": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b3-42": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b3-46": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-b3-50": {
+  "kind": "notes",
+  "files": [
+   "bass-b3-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-b3",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-dead-26": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -19.5
+ },
+ "bass-dead-30": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -19.6
+ },
+ "bass-dead-34": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -19.7
+ },
+ "bass-dead-38": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -19.8
+ },
+ "bass-dead-42": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -19.8
+ },
+ "bass-dead-46": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -19.8
+ },
+ "bass-dead-50": {
+  "kind": "notes",
+  "files": [
+   "bass-dead-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-dead",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -19.8
+ },
+ "bass-slide-26": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-26.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 26,
+  "velocity": 1,
+  "levelDb": -11.9
+ },
+ "bass-slide-30": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-30.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 30,
+  "velocity": 1,
+  "levelDb": -12
+ },
+ "bass-slide-34": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-34.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 34,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-slide-38": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-38.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 38,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-slide-42": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-42.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 42,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-slide-46": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-46.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 46,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "bass-slide-50": {
+  "kind": "notes",
+  "files": [
+   "bass-slide-50.caf"
+  ],
+  "layer": "bass",
+  "voice": "bass-slide",
+  "midi": 50,
+  "velocity": 1,
+  "levelDb": -12.1
+ },
+ "clav-64-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-64-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 64,
+  "velocity": 0.4,
+  "levelDb": -19.1
+ },
+ "clav-64-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-64-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 64,
+  "velocity": 0.6,
+  "levelDb": -19
+ },
+ "clav-64-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-64-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 64,
+  "velocity": 0.8,
+  "levelDb": -18.9
+ },
+ "clav-64-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-64-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 64,
+  "velocity": 1,
+  "levelDb": -18.8
+ },
+ "clav-68-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-68-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 68,
+  "velocity": 0.4,
+  "levelDb": -19.4
+ },
+ "clav-68-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-68-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 68,
+  "velocity": 0.6,
+  "levelDb": -19.4
+ },
+ "clav-68-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-68-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 68,
+  "velocity": 0.8,
+  "levelDb": -19.3
+ },
+ "clav-68-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-68-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 68,
+  "velocity": 1,
+  "levelDb": -19.2
+ },
+ "clav-72-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-72-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 72,
+  "velocity": 0.4,
+  "levelDb": -19.6
+ },
+ "clav-72-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-72-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 72,
+  "velocity": 0.6,
+  "levelDb": -19.6
+ },
+ "clav-72-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-72-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 72,
+  "velocity": 0.8,
+  "levelDb": -19.5
+ },
+ "clav-72-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-72-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 72,
+  "velocity": 1,
+  "levelDb": -19.4
+ },
+ "clav-76-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-76-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 76,
+  "velocity": 0.4,
+  "levelDb": -19.5
+ },
+ "clav-76-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-76-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 76,
+  "velocity": 0.6,
+  "levelDb": -19.6
+ },
+ "clav-76-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-76-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 76,
+  "velocity": 0.8,
+  "levelDb": -19.4
+ },
+ "clav-76-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-76-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 76,
+  "velocity": 1,
+  "levelDb": -19.3
+ },
+ "clav-80-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-80-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 80,
+  "velocity": 0.4,
+  "levelDb": -19.3
+ },
+ "clav-80-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-80-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 80,
+  "velocity": 0.6,
+  "levelDb": -19.6
+ },
+ "clav-80-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-80-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 80,
+  "velocity": 0.8,
+  "levelDb": -19.6
+ },
+ "clav-80-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-80-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 80,
+  "velocity": 1,
+  "levelDb": -19.5
+ },
+ "clav-84-v40": {
+  "kind": "notes",
+  "files": [
+   "clav-84-v40.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 84,
+  "velocity": 0.4,
+  "levelDb": -18.8
+ },
+ "clav-84-v60": {
+  "kind": "notes",
+  "files": [
+   "clav-84-v60.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 84,
+  "velocity": 0.6,
+  "levelDb": -19.1
+ },
+ "clav-84-v80": {
+  "kind": "notes",
+  "files": [
+   "clav-84-v80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 84,
+  "velocity": 0.8,
+  "levelDb": -19.4
+ },
+ "clav-84-v100": {
+  "kind": "notes",
+  "files": [
+   "clav-84-v100.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav",
+  "midi": 84,
+  "velocity": 1,
+  "levelDb": -19.4
+ },
+ "clav-mute-64": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-64.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 64,
+  "velocity": 1,
+  "levelDb": -28.8
+ },
+ "clav-mute-68": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-68.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 68,
+  "velocity": 1,
+  "levelDb": -29.4
+ },
+ "clav-mute-72": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-72.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 72,
+  "velocity": 1,
+  "levelDb": -29.9
+ },
+ "clav-mute-76": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-76.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 76,
+  "velocity": 1,
+  "levelDb": -27.9
+ },
+ "clav-mute-80": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-80.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 80,
+  "velocity": 1,
+  "levelDb": -30.5
+ },
+ "clav-mute-84": {
+  "kind": "notes",
+  "files": [
+   "clav-mute-84.caf"
+  ],
+  "layer": "clav",
+  "voice": "clav-mute",
+  "midi": 84,
+  "velocity": 1,
+  "levelDb": -27.3
+ },
+ "keys-52-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-52-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 52,
+  "velocity": 0.45,
+  "levelDb": -21.5
+ },
+ "keys-52-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-52-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 52,
+  "velocity": 0.85,
+  "levelDb": -19.5
+ },
+ "keys-56-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-56-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 56,
+  "velocity": 0.45,
+  "levelDb": -21.6
+ },
+ "keys-56-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-56-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 56,
+  "velocity": 0.85,
+  "levelDb": -19.5
+ },
+ "keys-60-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-60-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 60,
+  "velocity": 0.45,
+  "levelDb": -21.5
+ },
+ "keys-60-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-60-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 60,
+  "velocity": 0.85,
+  "levelDb": -19.5
+ },
+ "keys-64-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-64-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 64,
+  "velocity": 0.45,
+  "levelDb": -21.6
+ },
+ "keys-64-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-64-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 64,
+  "velocity": 0.85,
+  "levelDb": -19.5
+ },
+ "keys-68-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-68-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 68,
+  "velocity": 0.45,
+  "levelDb": -21.6
+ },
+ "keys-68-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-68-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 68,
+  "velocity": 0.85,
+  "levelDb": -19.4
+ },
+ "keys-72-v45": {
+  "kind": "notes",
+  "files": [
+   "keys-72-v45.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 72,
+  "velocity": 0.45,
+  "levelDb": -21.6
+ },
+ "keys-72-v85": {
+  "kind": "notes",
+  "files": [
+   "keys-72-v85.caf"
+  ],
+  "layer": "keys",
+  "voice": "keys",
+  "midi": 72,
+  "velocity": 0.85,
+  "levelDb": -19.4
+ },
+ "guitar-60": {
+  "kind": "notes",
+  "files": [
+   "guitar-60.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -8.6
+ },
+ "guitar-64": {
+  "kind": "notes",
+  "files": [
+   "guitar-64.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -9
+ },
+ "guitar-68": {
+  "kind": "notes",
+  "files": [
+   "guitar-68.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -9.5
+ },
+ "guitar-72": {
+  "kind": "notes",
+  "files": [
+   "guitar-72.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -9.8
+ },
+ "guitar-76": {
+  "kind": "notes",
+  "files": [
+   "guitar-76.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -9.5
+ },
+ "guitar-80": {
+  "kind": "notes",
+  "files": [
+   "guitar-80.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -9.6
+ },
+ "guitar-84": {
+  "kind": "notes",
+  "files": [
+   "guitar-84.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-88": {
+  "kind": "notes",
+  "files": [
+   "guitar-88.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 88,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-92": {
+  "kind": "notes",
+  "files": [
+   "guitar-92.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar",
+  "midi": 92,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-vib-60": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-60.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -8.6
+ },
+ "guitar-vib-64": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-64.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -9
+ },
+ "guitar-vib-68": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-68.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-vib-72": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-72.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-vib-76": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-76.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -9.4
+ },
+ "guitar-vib-80": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-80.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -9.6
+ },
+ "guitar-vib-84": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-84.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-vib-88": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-88.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 88,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-vib-92": {
+  "kind": "notes",
+  "files": [
+   "guitar-vib-92.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-vib",
+  "midi": 92,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-bend1-60": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-60.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -8.6
+ },
+ "guitar-bend1-64": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-64.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -9
+ },
+ "guitar-bend1-68": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-68.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-bend1-72": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-72.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-bend1-76": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-76.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -9.4
+ },
+ "guitar-bend1-80": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-80.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -9.6
+ },
+ "guitar-bend1-84": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-84.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -9.4
+ },
+ "guitar-bend1-88": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-88.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 88,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-bend1-92": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend1-92.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend1",
+  "midi": 92,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "guitar-bend2-60": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-60.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -8.5
+ },
+ "guitar-bend2-64": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-64.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -8.9
+ },
+ "guitar-bend2-68": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-68.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -9.3
+ },
+ "guitar-bend2-72": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-72.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -9.4
+ },
+ "guitar-bend2-76": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-76.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -9.5
+ },
+ "guitar-bend2-80": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-80.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -9.6
+ },
+ "guitar-bend2-84": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-84.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -9.5
+ },
+ "guitar-bend2-88": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-88.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 88,
+  "velocity": 0.75,
+  "levelDb": -9.2
+ },
+ "guitar-bend2-92": {
+  "kind": "notes",
+  "files": [
+   "guitar-bend2-92.caf"
+  ],
+  "layer": "guitar",
+  "voice": "guitar-bend2",
+  "midi": 92,
+  "velocity": 0.75,
+  "levelDb": -9.1
+ },
+ "horn-52": {
+  "kind": "notes",
+  "files": [
+   "horn-52.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 52,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-56": {
+  "kind": "notes",
+  "files": [
+   "horn-56.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 56,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-60": {
+  "kind": "notes",
+  "files": [
+   "horn-60.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-64": {
+  "kind": "notes",
+  "files": [
+   "horn-64.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-68": {
+  "kind": "notes",
+  "files": [
+   "horn-68.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-72": {
+  "kind": "notes",
+  "files": [
+   "horn-72.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-76": {
+  "kind": "notes",
+  "files": [
+   "horn-76.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -10.9
+ },
+ "horn-80": {
+  "kind": "notes",
+  "files": [
+   "horn-80.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -11.5
+ },
+ "horn-84": {
+  "kind": "notes",
+  "files": [
+   "horn-84.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -12.2
+ },
+ "horn-vib-52": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-52.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 52,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-vib-56": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-56.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 56,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-vib-60": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-60.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-vib-64": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-64.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-vib-68": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-68.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-vib-72": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-72.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-vib-76": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-76.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -10.8
+ },
+ "horn-vib-80": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-80.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-vib-84": {
+  "kind": "notes",
+  "files": [
+   "horn-vib-84.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-vib",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-fall-30-52": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-52.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 52,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-30-56": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-56.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 56,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-30-60": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-60.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-30-64": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-64.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-30-68": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-68.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-fall-30-72": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-72.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-fall-30-76": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-76.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -10.9
+ },
+ "horn-fall-30-80": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-80.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -11.5
+ },
+ "horn-fall-30-84": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-30-84.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-30",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -10.1
+ },
+ "horn-fall-55-52": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-52.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 52,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-55-56": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-56.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 56,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-55-60": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-60.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-55-64": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-64.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-55-68": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-68.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-fall-55-72": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-72.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-fall-55-76": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-76.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -10.8
+ },
+ "horn-fall-55-80": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-80.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-fall-55-84": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-55-84.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-55",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-fall-85-52": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-52.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 52,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-85-56": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-56.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 56,
+  "velocity": 0.75,
+  "levelDb": -10.2
+ },
+ "horn-fall-85-60": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-60.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 60,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-85-64": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-64.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 64,
+  "velocity": 0.75,
+  "levelDb": -10.3
+ },
+ "horn-fall-85-68": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-68.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 68,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ },
+ "horn-fall-85-72": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-72.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 72,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-fall-85-76": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-76.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 76,
+  "velocity": 0.75,
+  "levelDb": -10.8
+ },
+ "horn-fall-85-80": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-80.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 80,
+  "velocity": 0.75,
+  "levelDb": -10.6
+ },
+ "horn-fall-85-84": {
+  "kind": "notes",
+  "files": [
+   "horn-fall-85-84.caf"
+  ],
+  "layer": "horn",
+  "voice": "horn-fall-85",
+  "midi": 84,
+  "velocity": 0.75,
+  "levelDb": -10.4
+ }
+}

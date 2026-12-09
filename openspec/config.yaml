@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Tunerr is a free, open-source (MIT) ambient soundscape app. The owner builds it for personal use first and publishes it later.
+  Version 1 ships on iPhone (iOS 27) and Mac (macOS 27). On the Mac it is a menu bar app. Keep the code in three modules: Core (all code that works on both platforms, in the local package Core/), iOS (the iPhone app target) and macOS (the Mac app target). The iPhone app, the Mac app and Core each have their own version. Use iOS 27 and macOS 27 APIs where they help. Use native SwiftUI and AVAudioEngine. Do not add an iPad layout or iCloud sync in version 1.
+  Ship all audio in the app bundle. Do not download audio at runtime.
+  Use only Freesound audio with a CC0 or CC-BY license. Record the source URL, author and license of each audio file in CREDITS. Do not add CC-BY-NC or commercially licensed audio.
+  Synthesize white, pink and brown noise on the device.
+  Version 1 scenes are the nine recorded prototype scenes (Forest, Rain storm, Rain on a tent, Night meadow, Campfire, Ocean beach, Cafe, Library, Train ride) and Noise. Music scenes come after version 1. A scene offers only its own elements.
+  Each scene has one kind: Nature, Urban, Music or Noise.
+  The definition of each recorded scene (elements, sources, Dials, Sections, Reactions) is its prototype file prototypes/scenes/<id>/scene.json.
+  Use these domain terms in all artifacts: Purpose, Scene, Section, Dial, Reaction, Space, Clock, Element, Sound, Timing, Placement, Movement, Controls, Mix. Name the Swift type for an element SceneElement, because Swift collections already use Element.
+  A Section sets Dial targets. Each Element declares how it responds to Dials. Do not store per-element values in a Section.
+  A Reaction is one event that changes another element or the same element (a gust hushes the birds, a bird answers a bird). Timing has three modes only: continuous, random and grid.
+  Each Element has fixed control slots in this order: Volume, Amount, Distance, then element-specific extras. Each slot label is the element's own word. Left is always less or nearer.
+  Space is one shared acoustic environment per Scene. In version 1 the user cannot see or change Space.
+  A Mix stores only the user's changes to a Scene and the chosen Purpose.
+  Each Element level always has a small, slow random movement: at most about ±2.5 dB, and each move takes 4 seconds or more. Focus and Sleep use a smaller movement (about ±1.5 dB).
+  The Purpose defaults (Relax, Focus, Sleep), the sleep timer defaults and the scene fit table come from research/reports/Listening targets and tuning defaults.md. Most of their numbers are cautious defaults without a direct study. Tune them by ear and record each change in the design notes. The Relax Section size, the Sleep event rate, the steady scene marks and the sharp Element marks stay provisional until the owner answers the listening round prototypes/assessment/rounds/2026-11-29-tuning.json. Mark those as provisional.
+  Home is the Horizon stream in the Paper glow look, and each scene shows only one or two details for its signature sounds. The scene-finder and scene-library specs define them.
+  Describe each Purpose and scene by what the sound does, not by a health result. Do not claim that Tunerr diagnoses, treats, relieves or improves sleep, focus, anxiety, tinnitus, ADHD or any other condition, or that it deepens sleep or helps memory. Noise colour is a preference, not a health feature.
+  The app never raises the system volume and adds no loudness boost. It relies on the iOS headphone safety features for listening dose.
+  Help text for Sleep tells parents to keep the phone out of the crib and across the room, keep the volume low and use the timer. Help text sends people who hear ringing, find sounds hard to bear or often sleep badly to a clinician, in sound words: app text never uses the words tinnitus or mask (see the profile spec). Do not add an infant, tinnitus, ADHD or therapy Purpose.
+  Sound profile answers stay on the device in every version. They never sync, never leave the device and never go into the iCloud backup.
+  Name code, comments and docs after sound behavior and answers, not after conditions (for example softerSound, hidePeopleSounds).
+  The prototypes are reference only. Do not copy their code into the app.
+  Version 1 is done when the owner uses the iPhone app every night for one week and the Mac app for five work days, with no audible loop seam and no crash.
+
+rules:
+  proposal:
+    - State what is out of scope.

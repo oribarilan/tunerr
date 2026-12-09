@@ -1,0 +1,41 @@
+# Xcode and build products
+*.xcodeproj/
+build/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+
+.DS_Store
+.claude/
+
+# Written by xcodegen generate from the info: keys in project.yml
+iOS/Info.plist
+macOS/Info.plist
+macOS/AppStore/Info.plist
+
+# The recordings of the nine recorded scenes. They live in the private repo tunerr-private, and
+# scripts/fetch-recordings.py copies them here. The six music folders are public and tracked.
+/Resources/Audio/forest/
+/Resources/Audio/rain/
+/Resources/Audio/tent/
+/Resources/Audio/night/
+/Resources/Audio/campfire/
+/Resources/Audio/ocean/
+/Resources/Audio/cafe/
+/Resources/Audio/library/
+/Resources/Audio/train/
+
+# The checkout of tunerr-private, and the local signing and pattern files.
+/.private/
+/Config/*.local*
+
+# The links that scripts/link-private.sh makes into .private/. git sees a link as a file, so no trailing slash.
+/research
+/showcases
+/prototypes/*
+!/prototypes/music
+!/prototypes/techno
+
+# Python bytecode of the script tests
+__pycache__/

@@ -1,0 +1,77 @@
+# Checks what a stranger's clone gets: no recordings, no signing and no secret.
+name: CI
+
+on:
+  # Every branch push and the release tags. public-scan runs on each of them.
+  push:
+    branches: ["**"]
+    tags: ["macos/*", "core/*", "ios/*"]
+  pull_request:
+  schedule:
+    # The full-history scan, each Monday. GitHub turns off scheduled workflows after 60 days without activity in the
+    # repository. Turn it on again on the workflow's page in the Actions tab.
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    # If GitHub retires this label, change it to the newest Xcode image. scripts/ci-build-test.sh runs only the lint
+    # and the release script tests on a macOS older than 27. The schedule and a tag push need no build. A push builds
+    # only on main: another branch builds through its pull request, so a branch with an open pull request builds once.
+    runs-on: xcode-27
+    timeout-minutes: 60
+    if: >-
+      github.event_name != 'schedule' && !startsWith(github.ref, 'refs/tags/') &&
+      (github.event_name != 'push' || github.ref == 'refs/heads/main')
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install XcodeGen
+        env:
+          XCODEGEN_VERSION: 2.46.0
+          XCODEGEN_SHA256: 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+        run: |
+          archive="$RUNNER_TEMP/xcodegen.zip"
+          curl -sSfL -o "$archive" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $archive" | shasum -a 256 -c -
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Lint, test and build
+        run: scripts/ci-build-test.sh
+
+  public-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v$GITLEAKS_VERSION/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "$GITLEAKS_SHA256  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Test the scripts
+        run: python3 -I -m unittest discover scripts/tests
+      - name: Scan the new commits
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_REF: ${{ github.base_ref }}
+          BASE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
+          OWNER: ${{ github.repository_owner }}
+        run: scripts/ci-public-scan.sh

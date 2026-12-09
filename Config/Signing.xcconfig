@@ -1,0 +1,16 @@
+// Signing defaults for both apps. Without a local file, each build is signed to run on this Mac only, with no team.
+// Put your own settings in Config/Signing.local.xcconfig, which git ignores: DEVELOPMENT_TEAM for your team, and
+// TUNERR_BUNDLE_ID_PREFIX for your own bundle id. Never commit a team id. See CONTRIBUTING.md.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+// An iPhone app on a device cannot be signed to run locally, so a device build signs automatically with the team
+// from the local file. The simulator build keeps the local signature above.
+CODE_SIGN_STYLE[sdk=iphoneos*] = Automatic
+CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Development
+
+TUNERR_BUNDLE_ID_PREFIX = app.tunerr
+PRODUCT_BUNDLE_IDENTIFIER = $(TUNERR_BUNDLE_ID_PREFIX).Tunerr
+
+// The path is relative to this folder, so a linked worktree has no local file and signs locally.
+#include? "Signing.local.xcconfig"
