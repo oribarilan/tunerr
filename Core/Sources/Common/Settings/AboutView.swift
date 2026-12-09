@@ -1,8 +1,8 @@
 import Foundation
 import SwiftUI
 
-/// The app version, the core version, the license of the code, the source repository, what Tunerr is not and the line
-/// that credits the sound makers.
+/// The app's name and its line, the app version, the core version, the license of the code, the source repository,
+/// what Tunerr is not and the line that credits the sound makers.
 public struct AboutView: View {
     /// The source repository. It has no public address yet, so About shows no link until this is set.
     static let repositoryURL: URL? = nil
@@ -10,6 +10,21 @@ public struct AboutView: View {
 
     public var body: some View {
         Form {
+            Section {
+                VStack(spacing: 2) {
+                    Text("Tunerr")
+                        .font(.system(.title, design: .serif, weight: .semibold))
+                    Text("Silence is overrated.")
+                        .font(.system(.callout, design: .serif).italic())
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("appName")
+                .listRowBackground(Color.clear)
+            }
             if let version = Self.version {
                 LabeledContent("Version", value: version)
                     .accessibilityIdentifier("version")

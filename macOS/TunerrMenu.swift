@@ -2,9 +2,10 @@ import Common
 import PlayerLayout
 import SwiftUI
 
-/// The Tunerr menu: a line about a found update, the open Scene's card and volume slider, the control row, and the
-/// section that is open, which scrolls when the menu would be taller than the screen. Its panel sets `MenuState`'s
-/// rule each time it opens. While it is open, the keys of `MenuKeys.swift` act on it.
+/// The Tunerr menu: a line about a found update, the open Scene's card and volume slider (or a short line before the
+/// first Scene), the control row, and the section that is open, which scrolls when the menu would be taller than the
+/// screen. Its panel sets `MenuState`'s rule each time it opens. While it is open, the keys of `MenuKeys.swift` act on
+/// it.
 struct TunerrMenu: View {
     let playback: ScenePlayback
     let catalog: SceneCatalog?
@@ -30,6 +31,14 @@ struct TunerrMenu: View {
                     PurposeMenu(playback: playback, catalog: catalog, style: .card, animation: animation)
                 }
                 VolumeSlider(playback: playback)
+            } else {
+                Text("Silence is overrated.")
+                    .font(.system(size: 13, design: .serif).italic())
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.top, 4)
+                    .transition(.opacity)
+                    .accessibilityIdentifier("firstLine")
             }
             ControlRow(
                 playback: playback, catalog: catalog, menu: $model.state, animation: animation,
@@ -39,7 +48,7 @@ struct TunerrMenu: View {
                 FittingScroll { section }
             }
         }
-        // The first Scene's card fades in, in one animation with the list that folds away.
+        // The first Scene's card fades in over the first line, in one animation with the list that folds away.
         .animation(animation, value: playback.sceneID != nil)
         .padding(MenuLayout.inset)
         .frame(width: MenuLayout.width)

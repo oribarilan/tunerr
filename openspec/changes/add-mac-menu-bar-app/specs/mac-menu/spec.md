@@ -32,7 +32,7 @@ The menu bar icon SHALL be a template image that follows the menu bar's colour: 
 - **THEN** the menu bar shows the filled icon and "24 min", and VoiceOver reads "Tunerr, Campfire, playing, timer 24 minutes"
 
 ### Requirement: Horizon card
-The top of the menu SHALL show the current scene's horizon card: the Purpose sky with its sun or moon, the scene's Paper glow land and details from the scene-library spec, the Purpose, the scene name and the current Section. The play and pause button SHALL sit on the near land's crest, in the same place for every scene. With no scene played yet, the menu SHALL show no card.
+The top of the menu SHALL show the current scene's horizon card: the Purpose sky with its sun or moon, the scene's Paper glow land and details from the scene-library spec, the Purpose, the scene name and the current Section. The play and pause button SHALL sit on the near land's crest, in the same place for every scene. With no scene played yet, the menu SHALL show no card. In the card's place, it SHALL show the line "Silence is overrated."
 
 #### Scenario: Paused scene
 - **WHEN** the user paused Ocean beach and opens the menu
@@ -40,7 +40,7 @@ The top of the menu SHALL show the current scene's horizon card: the Purpose sky
 
 #### Scenario: First open
 - **WHEN** the user opens the menu for the first time
-- **THEN** the menu shows the Scenes section and no card
+- **THEN** the menu shows the line "Silence is overrated.", the Scenes section and no card
 
 ### Requirement: Volume slider
 Directly under the card, the menu SHALL always show a full-width slider for the open scene's overall volume, with `speaker.fill` at the leading end and `speaker.wave.3.fill` at the trailing end, as the Sound slider in Control Center. It SHALL change the overall volume of the scene-player spec while the scene keeps playing. VoiceOver SHALL read it as "Volume" with the value as a percent. With no card, it SHALL not show.
