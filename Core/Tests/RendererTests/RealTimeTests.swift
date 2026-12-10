@@ -22,7 +22,7 @@ func inRealTimeAnEventStartsAtItsTimeWhenRendersRunAfterTheClockReading() async 
     // each gap of more than 0.5 s between two readings.
     await renderer.setLevelNow(of: "birds", to: 1)
     guard try await renderer.waitUntilItAnswersOnTime() else {
-        Issue.record("The renderer's actor did not answer on time within 30 s: the shared pool stayed full")
+        Issue.record("The renderer's actor did not answer on time within 6 minutes: the shared pool stayed full")
         return
     }
 
@@ -75,9 +75,11 @@ extension SceneRenderer {
     }
 
     /// Waits until the actor answers a 10 ms sleep within 20 ms five times in a row. The gate keeps the heavy tests
-    /// out, but when RendererTests starts, its many short offline tests fill the shared pool for a few seconds too.
+    /// out, but RendererTests' many short offline tests fill the shared pool too: for about 20 s on a fast Mac, and
+    /// for more than 30 s on a CI machine. The wait ends only after the whole RendererTests run would have, about
+    /// 5 minutes on a CI machine.
     nonisolated func waitUntilItAnswersOnTime() async throws -> Bool {
-        let deadline = ContinuousClock.now + .seconds(30)
+        let deadline = ContinuousClock.now + .seconds(360)
         var onTime = 0
         while onTime < 5 {
             guard ContinuousClock.now < deadline else { return false }
