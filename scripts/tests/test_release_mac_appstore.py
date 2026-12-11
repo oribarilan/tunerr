@@ -58,6 +58,14 @@ if [ "$destination" = upload ]; then exit "${UPLOAD_EXIT:-0}"; fi
 mkdir -p "$out" && echo pkg > "$out/Tunerr.pkg"
 """
 
+# The stub submit-appstore.py logs its arguments, so no request reaches App Store Connect.
+SUBMIT = """\
+import os, sys
+with open(os.environ["STUB_LOG"], "a") as log:
+    log.write("submit-appstore.py " + " ".join(sys.argv[1:]) + "\\n")
+sys.exit(int(os.environ.get("SUBMIT_EXIT", "0")))
+"""
+
 ICONS = '[{}, {"AssetType": "Icon Image", "Name": "AppIcon", "PixelWidth": 1024, "Scale": 2}]'
 SMALL_ICONS = '[{}, {"AssetType": "Icon Image", "Name": "AppIcon", "PixelWidth": 512, "Scale": 2}]'
 
@@ -93,6 +101,7 @@ class ReleaseMacAppStoreTests(unittest.TestCase):
         (repo / "Core/Sources/Common/CoreVersion.swift").write_text(
             'enum CoreVersion {\n    static let current = "1.0.0"\n}\n')
         stub(repo / "scripts", "check-swift.sh", 'exit "${CHECK_SWIFT_EXIT:-0}"')
+        (repo / "scripts/submit-appstore.py").write_text(SUBMIT)
         (repo / "scripts/fetch-recordings.py").write_text("print('All recordings agree with the manifest.')\n")
         (repo / "scripts/recordings.json").write_text(f'{{"commit": "{self.recordings_commit}", "files": []}}\n')
         (repo / "project.yml").write_text(PROJECT)
@@ -125,7 +134,8 @@ class ReleaseMacAppStoreTests(unittest.TestCase):
         subprocess.run(["plutil", "-create", "xml1", str(app / "Contents/Resources/PrivacyInfo.xcprivacy")], check=True)
         plist = app / "Contents/Info.plist"
         subprocess.run(["plutil", "-create", "xml1", str(plist)], check=True)
-        for key, value in (("CFBundleExecutable", "Tunerr"), ("CFBundleShortVersionString", "1.1.0"),
+        for key, value in (("CFBundleExecutable", "Tunerr"), ("CFBundleIdentifier", "app.tunerr.Tunerr"),
+                           ("CFBundleShortVersionString", "1.1.0"),
                            ("CFBundleVersion", "2"), ("LSApplicationCategoryType", "public.app-category.music")):
             subprocess.run(["plutil", "-insert", key, "-string", value, str(plist)], check=True)
         subprocess.run(["plutil", "-insert", "ITSAppUsesNonExemptEncryption", "-bool", "NO", str(plist)], check=True)
@@ -177,6 +187,36 @@ class ReleaseMacAppStoreTests(unittest.TestCase):
         self.assertNotIn("xcodebuild archive", self.calls())
         self.assertIn("manageAppVersionAndBuildNumber</key>\n\t<false/>",
                       (self.repo / STATE / "ExportOptions-upload.plist").read_text())
+
+    def test_without_the_submit_flag_it_prints_the_command_and_submits_nothing(self):
+        self.run_script()
+        self.run_script("--approve", "upload")
+        result, output = self.run_script()
+        self.assertEqual(result.returncode, 0, output)
+        self.assertIn("scripts/release-mac-appstore.sh 1.1.0 --approve submit", output)
+        self.assertNotIn("submit-appstore.py", self.calls())
+        self.assertFalse(self.done("submit"))
+
+    def test_the_submit_flag_submits_once(self):
+        self.run_script()
+        self.run_script("--approve", "upload")
+        result, output = self.run_script("--approve", "submit")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertTrue(self.done("submit"))
+        self.assertIn("submit-appstore.py macos app.tunerr.Tunerr 1.1.0 2 ReleaseNotes/macos/1.1.0.md\n", self.calls())
+        self.assertNotIn("xcodebuild", self.calls())
+        self.assertIn("release the version by hand in App Store Connect", output)
+        self.assertIn("The tag macos/1.1.0 comes from the tag step", output)
+        result, output = self.run_script()
+        self.assertEqual(result.returncode, 0, output)
+        self.assertNotIn("submit-appstore.py", self.calls())
+        self.assertIn("is in review in App Store Connect", output)
+
+    def test_a_failing_submit_stops_the_script(self):
+        self.run_script()
+        self.run_script("--approve", "upload")
+        result, output = self.run_script("--approve", "submit", SUBMIT_EXIT="1")
+        self.assertStopped(result, output, "submit")
 
     def test_a_sparkle_framework_in_the_archive_stops_the_script(self):
         (self.app / "Contents/Frameworks/Sparkle.framework").mkdir(parents=True)

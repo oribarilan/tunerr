@@ -1,7 +1,7 @@
 #!/bin/bash
 # Uploads the Mac app to the Mac App Store, one step at a time. Run it again after each step.
 #
-#   scripts/release-mac-appstore.sh <version> [--core-version <x.y.z>] [--approve provisioning|upload]
+#   scripts/release-mac-appstore.sh <version> [--core-version <x.y.z>] [--approve provisioning|upload|submit]
 #
 # Steps, as openspec/changes/add-public-repo-and-releases/design.md decision 25 describes them:
 #   prepare   runs the prepare step of scripts/release-mac.sh, because one Mac version and build ship on both channels.
@@ -10,11 +10,14 @@
 #   verify    scripts/check-mac-appstore-app.sh on the archived app, and its version and build number.
 #   export    the App Store package in the state folder, signed by Xcode for the App Store.
 #   upload    (--approve upload) sends the archive to App Store Connect, with the account in Xcode's Accounts settings.
-# Then it prints what the owner does in App Store Connect.
+#   submit    (--approve submit) scripts/submit-appstore.py waits for the processed build, attaches it to the macOS
+#             version with What's New from the notes, and submits it for review through the App Store Connect API,
+#             with the key that Config/appstore-api.local names. The owner releases the approved version by hand.
 #
 # Xcode signs this build automatically. --approve provisioning lets Xcode create or update certificates and profiles
 # in the developer account for that run; without it, no step changes the account. The upload runs only with
-# --approve upload. Without it, the script prints the command with the flag and exits 0.
+# --approve upload, and the submit only with --approve submit. Without the flag, the script prints the command with
+# the flag and exits 0.
 #
 # The state is in build/release/macos-<version>-<build>/appstore/, inside the state folder of release-mac.sh, with
 # the SHA of the release commit. A later run skips finished steps. It stops when HEAD is not that SHA, or not the SHA
@@ -31,7 +34,7 @@ say() {
     echo "release-mac-appstore.sh: $*"
 }
 
-usage="usage: scripts/release-mac-appstore.sh <version> [--core-version <x.y.z>] [--approve provisioning|upload]"
+usage="usage: scripts/release-mac-appstore.sh <version> [--core-version <x.y.z>] [--approve provisioning|upload|submit]"
 semver='^[0-9]+\.[0-9]+\.[0-9]+$'
 version=
 core_version=
@@ -58,7 +61,7 @@ while [ $# -gt 0 ]; do
 done
 [[ $version =~ $semver ]] || stop "$usage. The version has the form MAJOR.MINOR.PATCH."
 case $approve in
-"" | provisioning | upload) ;;
+"" | provisioning | upload | submit) ;;
 *) stop "$usage" ;;
 esac
 
@@ -159,6 +162,13 @@ step_upload() {
         -exportPath "$state/upload" || stop "$upload_hint"
 }
 
+step_submit() {
+    local bundle_id
+    bundle_id=$(pb CFBundleIdentifier "$app/Contents/Info.plist") ||
+        stop "cannot read the bundle id of $app. Remove $state and run the build step again."
+    python3 -I scripts/submit-appstore.py macos "$bundle_id" "$version" "$build" "$notes"
+}
+
 if [ -f "$release_state/sha" ] && [ "$(git rev-parse HEAD)" != "$(cat "$release_state/sha")" ]; then
     stop "HEAD is $(git rev-parse HEAD), but the Developer ID release of $version ($build) in $release_state recorded $(cat "$release_state/sha"). Both channels ship the same commit."
 fi
@@ -187,9 +197,16 @@ if ! finished upload; then
     step_upload
     finish upload
 fi
+if ! finished submit; then
+    if [ "$approve" != submit ]; then
+        say "the next step, submit, sends the build for review in App Store Connect. When you are ready, run:"
+        echo "  scripts/release-mac-appstore.sh $version --approve submit"
+        exit 0
+    fi
+    step_submit
+    finish submit
+fi
 
-say "Tunerr for Mac $version ($build) is in App Store Connect. Next, by hand in App Store Connect:"
-echo "  1. Wait until the build has finished processing in the macOS platform of the app."
-echo "  2. Add the build to the macOS version $version, with its What's New text from $notes."
-echo "  3. Submit the version for review, and choose when it is released."
+say "Tunerr for Mac $version ($build) is in review in App Store Connect."
+echo "  After Apple approves it, release the version by hand in App Store Connect."
 echo "  The tag macos/$version comes from the tag step of scripts/release-mac.sh on the same commit."

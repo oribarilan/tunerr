@@ -26,7 +26,7 @@ macOS/AppStore/Info.plist
 /Resources/Audio/library/
 /Resources/Audio/train/
 
-# The checkout of tunerr-private, and the local signing and pattern files.
+# The checkout of tunerr-private, and the local files: signing, private patterns and the App Store Connect API key settings.
 /.private/
 /Config/*.local*
 

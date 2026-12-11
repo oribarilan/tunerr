@@ -127,6 +127,7 @@ No repository holds a secret, and the private repository is no exception. The De
 - Do not edit files in the GitHub web editor. A web edit skips the local hook.
 - GitHub releases exist only for the Mac app. The Mac app reads its update feed from the newest release, so a release of anything else breaks the Mac updates.
 - Release each app only with its release script: `scripts/release-mac.sh` for the Mac app on GitHub, `scripts/release-mac-appstore.sh` for the Mac app on the Mac App Store, and `scripts/release-ios.sh` for the iPhone app (added by a later change). Each step that sends data to GitHub or Apple needs its approval flag. Give a flag only after the owner approves that step in the session.
+- `scripts/submit-appstore.py` submits an uploaded build for App Store review through the App Store Connect API. `scripts/release-mac-appstore.sh --approve submit` runs it. It reads the key id and the issuer id from `Config/appstore-api.local` in the main checkout, which git ignores. The `.p8` key stays in `$HOME/.appstoreconnect/private_keys/`. Never put the key, its contents or a token in the repository, in a GitHub secret or in a log.
 
 ## Side items
 

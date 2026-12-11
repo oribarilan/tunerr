@@ -171,7 +171,7 @@ Before the export and the upload, the Mac App Store release script SHALL check t
 - **THEN** the script stops before the export, names the Sparkle part, and uploads nothing
 
 ### Requirement: Mac App Store upload
-The Mac App Store release script SHALL archive the Mac App Store build, export a signed App Store package to a local folder, and upload the archive to App Store Connect only with the upload flag, signed in through Xcode's Accounts settings. Xcode SHALL NOT change the build number during the export. The owner SHALL add the build to a macOS version and submit it for review in App Store Connect.
+The Mac App Store release script SHALL archive the Mac App Store build, export a signed App Store package to a local folder, and upload the archive to App Store Connect only with the upload flag, signed in through Xcode's Accounts settings. Xcode SHALL NOT change the build number during the export. The script SHALL submit the build for review only with the submit flag, as "Mac App Store submit" states. The owner SHALL release the approved version by hand in App Store Connect.
 
 #### Scenario: No upload flag
 - **WHEN** the owner runs the Mac App Store release script without the upload flag
@@ -180,6 +180,21 @@ The Mac App Store release script SHALL archive the Mac App Store build, export a
 #### Scenario: Failed step
 - **WHEN** a step of the Mac App Store release script fails
 - **THEN** the script stops with a non-zero exit and does not mark the step as finished
+
+### Requirement: Mac App Store submit
+After the upload, and only with the submit flag, the Mac App Store release script SHALL submit the build for review through the App Store Connect API: it SHALL wait until the build is processed, attach it to the macOS version, set What's New from the release notes and submit the version. A version that the script creates SHALL have the manual release type. The owner's API key SHALL stay outside every repository and GitHub, named by a local file that git ignores.
+
+#### Scenario: No submit flag
+- **WHEN** the upload is finished and the owner runs the Mac App Store release script without the submit flag
+- **THEN** the script submits nothing, prints the command with the submit flag and exits with success
+
+#### Scenario: Submit flag
+- **WHEN** the upload is finished and the owner runs the Mac App Store release script with the submit flag
+- **THEN** the script submits the macOS version with the uploaded build for review, and a later run does not submit it again
+
+#### Scenario: New version
+- **WHEN** App Store Connect has no macOS version of the release version
+- **THEN** the script creates it with the manual release type before it submits it
 
 ### Requirement: One Mac version on both channels
 The Developer ID build and the Mac App Store build SHALL take the version and the build number from the `TunerrMac` target. A Mac release SHALL ship one release commit with one version and one build number on both channels. The Mac App Store release script SHALL run the prepare step of the Mac release script for a new version, and SHALL stop when the Developer ID release of the same version and build recorded another commit.

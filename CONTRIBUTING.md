@@ -101,7 +101,7 @@ In a fork, the hook skips the checks that need my local files and says which one
 Only the Mac app has releases so far. Each channel has its own script, and each step that sends something to Apple or GitHub runs only with its own `--approve` flag. Without the flag, the script prints the command and stops.
 
 - `scripts/release-mac.sh <version>` builds, signs, notarizes and staples the Mac app, tags `macos/<version>`, and creates a draft GitHub release with the disk image and the update feed that Sparkle reads. The flags are `--approve notarize`, `--approve tag` and `--approve release`.
-- `scripts/release-mac-appstore.sh <version>` archives the same version without Sparkle and uploads it to App Store Connect, with `--approve provisioning` and `--approve upload`.
+- `scripts/release-mac-appstore.sh <version>` archives the same version without Sparkle, uploads it to App Store Connect and submits it for review, with `--approve provisioning`, `--approve upload` and `--approve submit`. The submit step uses the App Store Connect API through `scripts/submit-appstore.py`, with the owner's API key. `Config/appstore-api.local` in the main checkout names the key id and the issuer id, and git ignores it. The owner releases the approved version by hand.
 
 Both read the release notes from `ReleaseNotes/macos/<version>.md`, and both take `--core-version <x.y.z>` when the release changes `Core/`. [AGENTS.md](AGENTS.md) explains how the three versions (iPhone, Mac and core) move.
 

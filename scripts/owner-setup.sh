@@ -341,6 +341,20 @@ check_untracked_ignored() {
     || { FAIL_MSG="git status shows $1. Do not commit it. Fix the ignore rule."; return 1; }
 }
 check_appstore() { ask_manual appstore_record "Does App Store Connect list the app, and does Xcode show your team under Accounts?"; }
+asc_setting() { grep -E "^[[:space:]]*$1[[:space:]]*=" "$2" | tail -n1 | cut -d= -f2- | tr -d '[:space:]' || true; }
+check_asc_key() {
+  local f="$MAIN/Config/appstore-api.local" id k
+  [[ -f "$f" ]] || { FAIL_MSG="$f does not exist."; return 1; }
+  id=$(asc_setting ASC_KEY_ID "$f")
+  [[ -n "$id" ]] || { FAIL_MSG="The file has no ASC_KEY_ID line."; return 1; }
+  [[ -n "$(asc_setting ASC_ISSUER_ID "$f")" ]] || { FAIL_MSG="The file has no ASC_ISSUER_ID line."; return 1; }
+  k=$(asc_setting ASC_KEY_PATH "$f")
+  k="${k:-$HOME/.appstoreconnect/private_keys/AuthKey_$id.p8}"
+  k="${k/#\~/$HOME}"
+  [[ -s "$k" ]] || { FAIL_MSG="No key file at $k. Save the .p8 file from App Store Connect there."; return 1; }
+  [[ "$(stat -f %Lp "$k")" == 600 ]] || { FAIL_MSG="The key file must have mode 600. Run: chmod 600 on it."; return 1; }
+  check_untracked_ignored Config/appstore-api.local
+}
 check_tools_cli() {
   command -v gitleaks >/dev/null 2>&1 || { FAIL_MSG="gitleaks is missing. Run: brew install gitleaks"; return 1; }
   local v; v=$(gitleaks version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)
@@ -399,7 +413,7 @@ locate_gk() {
 
 run_wizard() {
 
-TOTAL_STAGES=12
+TOTAL_STAGES=13
 ENV_FILE=/dev/null   # this wizard writes no .env
 
 [[ -n "$MAIN" && -d "$MAIN" ]] || { echo "Cannot find the main checkout. Set TUNERR_MAIN to its path." >&2; exit 1; }
@@ -565,6 +579,21 @@ if already check_appstore; then :; else
   step "My Apps > + > New App. Platform iOS, bundle id app.tunerr.Tunerr (register it first at developer.apple.com > Identifiers if it is not listed), any SKU."
   step "In Xcode: Settings > Accounts. Your team must be listed."
   verify check_appstore
+fi
+
+# ── 7b ────────────────────────────────────────────────────────────────────
+stage "App Store Connect API key"
+say "The submit step of the Mac App Store release sends the build for review through the App Store Connect API. It needs a Team key, which stays on this Mac and outside every repo."
+if already check_asc_key; then :; else
+  open_url "https://appstoreconnect.apple.com/access/integrations/api"
+  step "Users and Access > Integrations > App Store Connect API > Team Keys > +. Name it tunerr-release, with the App Manager role."
+  step "Download the .p8 file. Apple lets you download it only once. Save it as $HOME/.appstoreconnect/private_keys/AuthKey_<key id>.p8, where Xcode's tools also look."
+  step "Run:  chmod 600 on the key file."
+  step "Write the key id and the issuer id (above the key list) to $MAIN/Config/appstore-api.local:"
+  say "  ASC_KEY_ID=<key id>"
+  say "  ASC_ISSUER_ID=<issuer id>"
+  note "Add ASC_KEY_PATH=<path> only when the key is in another folder. Git ignores the file. Never commit the key."
+  verify check_asc_key
 fi
 
 # ── 8 ─────────────────────────────────────────────────────────────────────
