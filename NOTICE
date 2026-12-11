@@ -1,7 +1,8 @@
 Tunerr
 
 The name "Tunerr" and the Tunerr app icon (Resources/AppIcon.icon) are not
-licensed under the MIT license in LICENSE or under CC0 1.0 in AUDIO-LICENSE.
+licensed under the Mozilla Public License 2.0 in LICENSE or under CC0 1.0 in
+AUDIO-LICENSE.
 They are held by the repository owner, GitHub user oribarilan. The icon file is
 in this repository so that the apps build. If you publish your own build or a
 fork, give it another name and another icon.

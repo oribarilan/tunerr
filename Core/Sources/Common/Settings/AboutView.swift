@@ -32,7 +32,7 @@ public struct AboutView: View {
             LabeledContent("Core", value: CoreVersion.current)
                 .accessibilityIdentifier("coreVersion")
             Section {
-                Text("The code is open source under the MIT license.")
+                Text("The code is open source under the Mozilla Public License 2.0.")
                 if let url = Self.repositoryURL {
                     Link("Source code", destination: url)
                 }

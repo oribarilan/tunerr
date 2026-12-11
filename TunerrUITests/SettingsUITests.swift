@@ -94,7 +94,7 @@ final class SettingsUITests: XCTestCase {
         XCTAssertTrue("\(version.label) \(version.value ?? "")".contains("1.0.0 (1)"), version.debugDescription)
         let core = app.descendants(matching: .any)["coreVersion"]
         XCTAssertTrue("\(core.label) \(core.value ?? "")".contains("1.0.0"), core.debugDescription)
-        XCTAssertTrue(app.staticTexts["The code is open source under the MIT license."].exists)
+        XCTAssertTrue(app.staticTexts["The code is open source under the Mozilla Public License 2.0."].exists)
         // A query by a label longer than 128 characters needs a predicate.
         let line =
             "Tunerr plays sounds for relaxing, focusing and sleeping. It is not a medical device and does not "

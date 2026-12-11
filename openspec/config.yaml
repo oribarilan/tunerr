@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Tunerr is a free, open-source (MIT) ambient soundscape app. The owner builds it for personal use first and publishes it later.
+  Tunerr is a free, open-source (MPL 2.0) ambient soundscape app. The owner builds it for personal use first and publishes it later.
   Version 1 ships on iPhone (iOS 27) and Mac (macOS 27). On the Mac it is a menu bar app. Keep the code in three modules: Core (all code that works on both platforms, in the local package Core/), iOS (the iPhone app target) and macOS (the Mac app target). The iPhone app, the Mac app and Core each have their own version. Use iOS 27 and macOS 27 APIs where they help. Use native SwiftUI and AVAudioEngine. Do not add an iPad layout or iCloud sync in version 1.
   Ship all audio in the app bundle. Do not download audio at runtime.
   Use only Freesound audio with a CC0 or CC-BY license. Record the source URL, author and license of each audio file in CREDITS. Do not add CC-BY-NC or commercially licensed audio.

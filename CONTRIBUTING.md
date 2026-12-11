@@ -120,7 +120,7 @@ GitHub releases exist only for the Mac app, because the Mac app reads its update
 
 ## Licenses
 
-- The code and everything else in the repository, except the rendered music and the app icon: MIT, in [LICENSE](LICENSE).
+- The code and everything else in the repository, except the rendered music and the app icon: the Mozilla Public License 2.0, in [LICENSE](LICENSE).
 - The rendered music in the six music folders of `Resources/Audio/`: CC0 1.0, in [AUDIO-LICENSE](AUDIO-LICENSE).
 - The recordings: each keeps its own license, listed in [CREDITS](CREDITS).
 - Sparkle, in the Mac app from GitHub: its own license, in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).

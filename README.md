@@ -43,6 +43,6 @@ Found a bug or have an idea? [Open an issue](../../issues/new/choose).
 
 ## License
 
-Tunerr's code is free software under the [MIT license](LICENSE). The rendered music is under [CC0 1.0](AUDIO-LICENSE). The field recordings come from the [Freesound](https://freesound.org) community and keep their own licenses, listed in [CREDITS](CREDITS). The Mac app from GitHub includes [Sparkle](THIRD-PARTY-NOTICES) for its updates.
+Tunerr's code is free software under the [Mozilla Public License 2.0](LICENSE). The rendered music is under [CC0 1.0](AUDIO-LICENSE). The field recordings come from the [Freesound](https://freesound.org) community and keep their own licenses, listed in [CREDITS](CREDITS). The Mac app from GitHub includes [Sparkle](THIRD-PARTY-NOTICES) for its updates.
 
 The name Tunerr and the app icon are not covered by these licenses. Please don't use them for your own app. [NOTICE](NOTICE) says who holds them.

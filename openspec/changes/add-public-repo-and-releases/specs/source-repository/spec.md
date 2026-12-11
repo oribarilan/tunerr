@@ -116,11 +116,11 @@ The first push to the public repository SHALL happen only after the audio split 
 - **THEN** no push happens until the path is removed and the scan passes
 
 ### Requirement: Code license
-The public repository SHALL hold a `LICENSE` file with the exact standard MIT license text, so that GitHub detects it as MIT. The MIT license SHALL cover every file of the repository except the rendered music audio, which `AUDIO-LICENSE` covers, and the app icon. A `NOTICE` file SHALL state that the name Tunerr and the app icon are licensed under neither MIT nor CC0, and that the repository owner holds them. The icon file SHALL stay in the public repository.
+The public repository SHALL hold a `LICENSE` file with the exact text of the Mozilla Public License 2.0, so that GitHub detects it as MPL-2.0. The MPL 2.0 SHALL cover every file of the repository except the rendered music audio, which `AUDIO-LICENSE` covers, and the app icon. A `NOTICE` file SHALL state that the name Tunerr and the app icon are licensed under neither the MPL 2.0 nor CC0, and that the repository owner holds them. The icon file SHALL stay in the public repository.
 
 #### Scenario: License file
 - **WHEN** a person opens the repository root
-- **THEN** a `LICENSE` file holds the standard MIT license, and a `NOTICE` file states that neither MIT nor CC0 covers the name Tunerr or the app icon
+- **THEN** a `LICENSE` file holds the Mozilla Public License 2.0, and a `NOTICE` file states that neither the MPL 2.0 nor CC0 covers the name Tunerr or the app icon
 
 ### Requirement: Rendered music license
 One `AUDIO-LICENSE` file at the repository root SHALL give the license of the rendered music audio in the six music folders: lofi, lounge, techno, jam, kalimba and drift. That license SHALL be CC0 1.0. The note SHALL state that the recorded audio is not in the repository and keeps its own licenses.
@@ -148,7 +148,7 @@ The public `AGENTS.md` and `CONTRIBUTING.md` SHALL each have a section about the
 - **THEN** the section states that the recordings are other people's work under CC0 and CC BY, and that the project does not publish them as source, also where the license would allow it
 
 ### Requirement: Contributor guide
-The public repository SHALL hold `CONTRIBUTING.md`. It SHALL tell people how to report a bug and suggest an idea through the issue templates in `.github/ISSUE_TEMPLATE/`, and SHALL state that Tunerr takes no pull requests and that a fork is welcome under the licenses. It SHALL hold the commands to build both apps and run the core tests, and SHALL state the lint rule. `AGENTS.md` SHALL keep the full list of commands. It SHALL name the licenses: MIT for everything except the music audio, CC0 for the music audio, the name and the icon held by the owner as `NOTICE` states, and the recordings under their own licenses.
+The public repository SHALL hold `CONTRIBUTING.md`. It SHALL tell people how to report a bug and suggest an idea through the issue templates in `.github/ISSUE_TEMPLATE/`, and SHALL state that Tunerr takes no pull requests and that a fork is welcome under the licenses. It SHALL hold the commands to build both apps and run the core tests, and SHALL state the lint rule. `AGENTS.md` SHALL keep the full list of commands. It SHALL name the licenses: the Mozilla Public License 2.0 for everything except the music audio, CC0 for the music audio, the name and the icon held by the owner as `NOTICE` states, and the recordings under their own licenses.
 
 #### Scenario: Report a bug
 - **WHEN** a person wants to report a bug

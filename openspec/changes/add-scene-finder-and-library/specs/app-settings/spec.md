@@ -35,7 +35,7 @@ The Show test panel switch SHALL be off by default. When it is on, the player SH
 - **THEN** the player shows the test panel button
 
 ### Requirement: About
-About SHALL show the app version and build, the core version, the MIT license of the code, a link to the source repository and the line "Tunerr plays sounds for relaxing, focusing and sleeping. It is not a medical device and does not diagnose or treat any condition."
+About SHALL show the app version and build, the core version, the Mozilla Public License 2.0 of the code, a link to the source repository and the line "Tunerr plays sounds for relaxing, focusing and sleeping. It is not a medical device and does not diagnose or treat any condition."
 
 #### Scenario: Open About
 - **WHEN** the user opens About
