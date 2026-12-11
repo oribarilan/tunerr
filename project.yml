@@ -134,8 +134,8 @@ targets:
         INFOPLIST_KEY_LSUIElement: YES
         # Where the updater reads the feed: the newest published GitHub release.
         TUNERR_FEED_URL: https://github.com/oribarilan/tunerr/releases/latest/download/appcast.xml
-        # Sparkle's public EdDSA key, which `generate_keys -p` prints. It is empty until the owner makes the key.
-        SUPublicEDKey: ""
+        # Sparkle's public EdDSA key, which `generate_keys --account tunerr -p` prints.
+        SUPublicEDKey: "A9BqCK1wDXaKIFbM/UxcCYWf4LB4xofBfPo1qK9hK7E="
   # The Mac App Store build (design.md decision 25): the same app without Sparkle. It links no Sparkle package, has no
   # SU keys, no mach-lookup entitlements and no updater code, and bundles no Sparkle license. Its version and build come
   # from TunerrMac.
