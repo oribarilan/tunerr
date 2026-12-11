@@ -320,6 +320,8 @@ The owner asked on 2026-12-03: "The private repo and its reasoning should live i
 
 `CONTRIBUTING.md` also covers the basics: build and test with the commands in `AGENTS.md`, the lint and the 700-line rule, the licenses, how a contributor sets their own bundle id prefix in the local signing file, and how to propose a change as an OpenSpec change under `openspec/changes/`. Neither file names the owner or holds the team id, and the scan checks them like every other file.
 
+On 2026-12-11 the owner asked for the repository to read like a product page. The README opens with the icon, the name, the tagline, the website and a GIF of the Mac menu in each Purpose, then says what Tunerr does, where to get it, where to send feedback and the licenses. Its images live in `.github/readme/`. Tunerr takes no pull requests (the owner's choice): `CONTRIBUTING.md` sends bugs and ideas to the issue templates in `.github/ISSUE_TEMPLATE/`, welcomes forks, and holds the commands to build your own copy. This replaces the OpenSpec proposal flow and the contribution license above. `AGENTS.md` keeps the full command list for agents.
+
 ### 23. Backlog items become GitHub issues
 
 `backlog.md` goes to neither repo. Each open item becomes one issue on https://github.com/oribarilan/tunerr. The old repo keeps the file and its history.

@@ -1,45 +1,48 @@
-# Tunerr
+<p align="center">
+  <img src=".github/readme/icon.png" width="128" alt="Tunerr's app icon, a round window onto a sunset over the hills">
+</p>
 
-Tunerr plays ambient soundscapes on iPhone and Mac. On the Mac it lives in the menu bar. Pick a scene, such as Forest, Rain storm, Cafe or a lo-fi beat, and a Purpose: Relax, Focus or Sleep. The scene keeps changing slowly while it plays, and the Purpose sets how busy it gets. Noise is white, pink and brown noise made on the device.
+<h1 align="center">Tunerr</h1>
 
-The code is Swift, SwiftUI and AVAudioEngine. The iPhone app needs iOS 27, and the Mac app needs macOS 27.
+<p align="center">
+  <strong>Silence is overrated.</strong><br>
+  Calm soundscapes for your iPhone and Mac.
+</p>
 
-## Build it
+<p align="center">
+  <a href="https://oribarilan.github.io/tunerr/">oribarilan.github.io/tunerr</a>
+</p>
 
-You need a Mac with macOS 27, Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+<p align="center">
+  <img src=".github/readme/screens.gif" width="312" alt="Tunerr's Mac menu in Relax, Focus and Sleep in turn, each Scene with its own sky over paper hills">
+</p>
 
-```sh
-git clone https://github.com/oribarilan/tunerr.git
-cd tunerr
-xcodegen generate
-xcodebuild -scheme TunerrMac -destination 'platform=macOS' build
-xcodebuild -scheme Tunerr -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
-```
+## What it does
 
-You can also open `Tunerr.xcodeproj` in Xcode after `xcodegen generate` and run either scheme. Without any setup, both apps are signed to run on your own Mac or simulator only. To sign with your own team, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Pick a Scene.** Forest, rain on a tent, a campfire, a lo-fi beat, brown noise and more. A Scene keeps changing slowly while it plays.
 
-To run the tests of the shared code:
+**Relax, Focus or Sleep.** Choose a Purpose and the Scene follows it: how busy it gets, and which Scenes the list offers. The three Purposes come from studies on sound, rest and focus.
 
-```sh
-cd Core
-swift test --skip tenMinutes
-```
+**Tune each sound.** One slider per sound, or Remix for a fresh mix.
 
-## Why some scenes are missing in your build
+**Sleep timer.** The sound winds down, then stops.
 
-Nine scenes play field recordings from [Freesound](https://freesound.org): Forest, Rain storm, Rain on a tent, Night meadow, Campfire, Ocean beach, Cafe, Library and Train ride. Other people made those recordings and shared them under CC0 and CC BY, so this repository does not publish them as source. They live in a private companion repository, and the released apps include them.
+**Lives in your menu bar.** On the Mac, Tunerr is a small menu under its icon, with keyboard shortcuts.
 
-A clone without the recordings still builds and runs. Each build prints one warning about the missing recordings, and the apps hide those nine scenes. The six music scenes (Lo-fi, Lounge, Techno, Jam, Kalimba and Drift) and Noise work as usual. Tests that need a recording skip with a note.
+**Yours, really.** No account, no ads, no tracking. Tunerr collects nothing, and the Mac App Store version makes no network connections. The code is open, so you can check.
 
-[CREDITS](CREDITS) lists every recording with its author, its license and a link to its Freesound page.
+## Get it
 
-## Licenses
+Tunerr is coming soon to the Mac App Store. The iPhone app follows. Until then you can [build your own copy](CONTRIBUTING.md#build-your-own-copy).
 
-- Everything in this repository is under the MIT license in [LICENSE](LICENSE), except the rendered music and the app icon.
-- The rendered music in the six music folders of `Resources/Audio/` is CC0 1.0, as [AUDIO-LICENSE](AUDIO-LICENSE) says.
-- The recordings keep their own licenses, listed in [CREDITS](CREDITS).
-- Neither license covers the name Tunerr or the app icon. [NOTICE](NOTICE) says who holds them.
+It runs on macOS 27 and iOS 27.
 
-## Contributing
+## Feedback
 
-[CONTRIBUTING.md](CONTRIBUTING.md) covers the build, the tests, the lint and how to propose a change. Coding agents read [AGENTS.md](AGENTS.md).
+Found a bug or have an idea? [Open an issue](../../issues/new/choose).
+
+## License
+
+Tunerr's code is free software under the [MIT license](LICENSE). The rendered music is under [CC0 1.0](AUDIO-LICENSE). The field recordings come from the [Freesound](https://freesound.org) community and keep their own licenses, listed in [CREDITS](CREDITS). The Mac app from GitHub includes [Sparkle](THIRD-PARTY-NOTICES) for its updates.
+
+The name Tunerr and the app icon are not covered by these licenses. Please don't use them for your own app. [NOTICE](NOTICE) says who holds them.

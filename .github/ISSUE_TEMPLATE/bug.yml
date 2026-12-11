@@ -1,0 +1,39 @@
+name: Bug
+description: Something in Tunerr doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Mac
+        - iPhone
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Scene and Purpose
+      description: If it's about one Scene, its name and the Purpose you had on.
+      placeholder: Rain storm, Focus
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Your Mac or iPhone model, your macOS or iOS version, and the Tunerr version from About in Settings.
+      placeholder: MacBook Air M4, macOS 27.1, Tunerr 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or recording
+      description: Drag one in if it helps.

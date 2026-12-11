@@ -1,104 +1,127 @@
-# Contributing to Tunerr
+# Contributing
 
-Thanks for looking. This guide covers how to build and test Tunerr, what you get without the private recordings, and how to propose a change.
+Tunerr is made by one person. Here's how to help in a way that fits.
 
-## Build and test
+## Report a bug
 
-The commands live in one place, the "Build and test" section of [AGENTS.md](AGENTS.md), so they stay current. In short: install XcodeGen, run `xcodegen generate`, build the `Tunerr` and `TunerrMac` schemes with `xcodebuild`, and run `swift test --skip tenMinutes` in `Core/`. You need macOS 27 and Xcode 27, because the core package targets macOS 27.
+[Open a bug report](../../issues/new?template=bug.yml). Say what you did, what you expected, and what happened instead. Include whether it's the Mac or the iPhone app, your Mac or iPhone model, your macOS or iOS version, and the Tunerr version from About in Settings. The Scene's name and a screenshot or screen recording help a lot.
 
-After you clone, turn on the git hooks once:
+## Suggest an idea
 
-```sh
-git config core.hooksPath .githooks
-```
+[Open an idea](../../issues/new?template=idea.yml). Start with the problem you have, not only the feature you'd like. Tunerr aims to stay small and calm, so the best ideas make it easier to use or add as little as possible. Some good ideas won't fit, and that's okay.
 
-The pre-push hook runs the lint, the 700-line check and the pre-publish scan described below.
+## Pull requests
 
-## The private repository
+Tunerr doesn't take pull requests. Writing every line myself keeps the app small and consistent, and keeps review from eating the time I have for it. You're welcome to fork it under the [licenses](#licenses), with your own name and icon.
 
-Tunerr has a private companion repository, `tunerr-private`. It holds:
+## Build your own copy
 
-- the Freesound recordings that the nine recorded scenes play (Forest, Rain storm, Rain on a tent, Night meadow, Campfire, Ocean beach, Cafe, Library and Train ride),
-- the raw Freesound sources those clips were cut from,
-- the prototypes other than the two music pages in `prototypes/music/` and `prototypes/techno/`,
-- the maintainer's notes and research.
-
-The recordings are other people's work, shared on Freesound under CC0 and CC BY. Even where the license would allow it, the project does not republish them as source. They ship inside the released apps, and [CREDITS](CREDITS) names every recording, its author and its license. The notes and the experiments are not part of the product, so they stay out of the public tree.
-
-### Without access
-
-Most contributors won't have access, and that's fine. Here is what you get:
-
-- Both apps build. Each build prints one warning that the recordings are missing and names the fetch script.
-- The apps hide the nine recorded scenes. The six music scenes (Lo-fi, Lounge, Techno, Jam, Kalimba and Drift) and Noise work normally.
-- A core test that needs one recorded scene skips, and its note names the fetch script.
-- A core test that loops over all scenes still runs, for the music scenes and Noise.
-- The UI tests open recorded scenes, so they need the recordings. CI doesn't run them.
-
-If your change touches a recorded scene, say so in the pull request, so a maintainer can run the parts you can't.
-
-### With access
-
-A maintainer with access fetches the recordings with:
+You need a Mac with macOS 27, Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The Xcode project is generated from `project.yml` and isn't checked in.
 
 ```sh
-python3 -I scripts/fetch-recordings.py
+brew install xcodegen
+xcodegen generate
+open Tunerr.xcodeproj
 ```
 
-The script copies the recordings from the commit that `scripts/recordings.json` pins, and checks each file's size and SHA-256 against that manifest. It copies only files that are missing or different. `python3 -I scripts/fetch-recordings.py --check` runs the same comparison with no network and changes nothing. Without access, the script stops with exit code 3 and a short message. It never asks for a password.
-
-### Secrets
-
-No repository holds a secret, the private one included. The signing certificate, the update signing key and the notary credentials stay in the maintainer's keychain. The team id lives in a local file that git ignores.
-
-## Signing and your own bundle id
-
-Out of the box, both apps are signed to run on your own Mac or simulator, with no team. `Config/Signing.xcconfig` sets those defaults and the bundle id prefix `app.tunerr`. It also reads `Config/Signing.local.xcconfig` if that file exists. Git ignores it, so put your own settings there:
+Run the `TunerrMac` scheme for the Mac app and `Tunerr` for the iPhone app. Out of the box, both are signed to run only on your own Mac or simulator. To run on your own iPhone, create `Config/Signing.local.xcconfig`, which git ignores, with your team and your own bundle id prefix:
 
 ```
 DEVELOPMENT_TEAM = <your team id>
 TUNERR_BUNDLE_ID_PREFIX = com.example
 ```
 
-With that file, both apps get the bundle id `com.example.Tunerr`, and an iPhone build for a device signs automatically with your team. Don't put a team id in any tracked file, and don't set signing or the bundle id in `project.yml`, because target settings there override the xcconfig.
+Both apps then get the bundle id `com.example.Tunerr`. Don't set signing or the bundle id in `project.yml`, because target settings there override the xcconfig.
 
-## Lint and file size
+Run the core tests (the scene logic, the audio engine and the player layout) on your Mac:
 
-All Swift code in `iOS/`, `macOS/`, `Core/`, `TunerrUITests/` and `TunerrMacTests/` goes through swift-format with the settings in `.swift-format`. The lint must show no findings. AGENTS.md has the format and lint commands. Fix what the formatter leaves by hand, and don't change `.swift-format` to make a finding go away.
+```sh
+cd Core
+swift test --skip tenMinutes
+```
 
-Keep each Swift file at 700 lines or less, with one responsibility per file and per type. When a type grows too big, split it into extensions in separate files.
+`--skip tenMinutes` leaves out three renders of ten minutes of noise each. The full `swift test` includes them.
 
-## The pre-publish scan
+[AGENTS.md](AGENTS.md) lists every command, including the UI tests and the Mac tests.
 
-The repository is public, so `scripts/check-public.sh` checks each pushed commit for secrets, emails, home folder paths, recordings and paths outside `scripts/public-paths.txt`. The pre-push hook runs it, and CI runs it again on every push and pull request. To check a single file before you commit it:
+### Why some Scenes are missing
+
+Nine Scenes play field recordings from [Freesound](https://freesound.org): Forest, Rain storm, Rain on a tent, Night meadow, Campfire, Ocean beach, Cafe, Library and Train ride. Other people made those recordings and shared them under CC0 and CC BY. Even where the license would allow it, Tunerr doesn't republish them as source. The released apps include them, and [CREDITS](CREDITS) names every recording, its author and its license.
+
+They live in a private companion repository, `tunerr-private`, together with the raw Freesound sources, the prototypes other than `prototypes/music/` and `prototypes/techno/`, and my notes. The notes and the experiments aren't part of the product, so they stay out of the public tree.
+
+Without the recordings, your copy still works:
+
+- Both apps build. Each build prints one warning that the recordings are missing and names the fetch script.
+- The apps hide the nine recorded Scenes. The six music Scenes (Lo-fi, Lounge, Techno, Jam, Kalimba and Drift) and Noise work as usual.
+- A core test that needs one recorded Scene skips with a note. A test that loops over all Scenes runs for the music Scenes and Noise.
+- The UI tests open recorded Scenes, so they need the recordings. CI doesn't run them.
+
+With access, fetch the recordings once in each clone:
+
+```sh
+python3 -I scripts/fetch-recordings.py
+```
+
+It copies the recordings from the commit that `scripts/recordings.json` pins, and checks each file's size and SHA-256 against it. `--check` compares without the network and changes nothing. Without access, it stops with exit code 3 and never asks for a password.
+
+No repository holds a secret, the private one included. The signing certificate, the update signing key and the notary credentials stay in my keychain, and the team id lives in the local signing file.
+
+### Code style
+
+The code is formatted and linted with swift-format, which comes with Xcode. Its settings are in `.swift-format`: the defaults, with 4-space indents and 120-character lines.
+
+```sh
+swift format -i -r -p iOS macOS Core/Sources Core/Tests Core/Package.swift TunerrUITests TunerrMacTests
+swift format lint --strict -r -p iOS macOS Core/Sources Core/Tests Core/Package.swift TunerrUITests TunerrMacTests
+```
+
+The lint must show no findings. Fix what the formatter leaves by hand rather than changing `.swift-format`.
+
+Keep each Swift file at 700 lines or less, and give each file and each type one job. When a type grows, split it into extensions in their own files, the way `SceneConductor` is split in `Core/Sources/Conductor/`.
+
+A pre-push hook runs the lint, the 700-line check and the pre-publish scan. Turn it on once after cloning:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+### The pre-publish scan
+
+The repository is public, so `scripts/check-public.sh` checks each pushed commit for secrets, emails, home folder paths, recordings and paths that `scripts/public-paths.txt` doesn't allow. The hook runs it, and CI runs it again on every push and once a week on the whole history. To check one file before you commit it:
 
 ```sh
 scripts/check-public.sh --path README.md
 ```
 
-When you push to your own fork, the hook skips the checks that need the maintainer's local files and tells you which ones it skipped. CI uses gitleaks 8.30.1, so if you run gitleaks yourself, use that version.
+In a fork, the hook skips the checks that need my local files and says which ones it skipped.
 
-A pull request that changes the scan's rules or code, the git hooks, the workflows in `.github/` or the CI scripts fails the checks public-scan and rule-files, unless the maintainer opened it. `scripts/ci-rule-files.sh` has the full list. If your change needs one of those files, say so in the pull request.
+## Releasing
 
-CI also scans the whole history once a week. GitHub turns off a scheduled workflow after 60 days without activity in the repository. The maintainer turns it on again on the CI workflow's page in the Actions tab.
+Only the Mac app has releases so far. Each channel has its own script, and each step that sends something to Apple or GitHub runs only with its own `--approve` flag. Without the flag, the script prints the command and stops.
 
-Please don't edit files in the GitHub web editor. A web edit skips the local hook.
+- `scripts/release-mac.sh <version>` builds, signs, notarizes and staples the Mac app, tags `macos/<version>`, and creates a draft GitHub release with the disk image and the update feed that Sparkle reads. The flags are `--approve notarize`, `--approve tag` and `--approve release`.
+- `scripts/release-mac-appstore.sh <version>` archives the same version without Sparkle and uploads it to App Store Connect, with `--approve provisioning` and `--approve upload`.
 
-## Propose a change
+Both read the release notes from `ReleaseNotes/macos/<version>.md`, and both take `--core-version <x.y.z>` when the release changes `Core/`. [AGENTS.md](AGENTS.md) explains how the three versions (iPhone, Mac and core) move.
 
-Tunerr plans its changes with [OpenSpec](https://github.com/Fission-AI/OpenSpec). The specs live in `openspec/`, and the project context and domain terms are in `openspec/config.yaml`. For anything bigger than a small fix, such as a new scene or a new setting, propose an OpenSpec change under `openspec/changes/<name>/` with a proposal, the spec changes, a design if it needs one, and tasks.
+GitHub releases exist only for the Mac app, because the Mac app reads its update feed from the newest release.
 
-Before you open a pull request, run the lint and `swift test --skip tenMinutes` in `Core/`, and build both apps.
+## How the project is laid out
 
-## Issues
-
-Bugs and ideas live in GitHub issues. Give an issue a title someone can scan in one line, and a body of a few sentences on what's wrong or wanted and why. Coding agents that work on this repository draft side issues in their reports and create one only when the maintainer asks.
+- `macOS/` is the Mac menu bar app, `iOS/` the iPhone app, and `TunerrMacTests/` and `TunerrUITests/` their tests.
+- `Core/` is a Swift package with the code both apps share: `Conductor` (the scene logic), `Renderer` (the audio engine), `PlayerLayout` (the player screen's logic) and `Common` (scene loading, the player and the shared views). Most of the tests are here.
+- `Resources/` holds the Scenes and their audio.
+- `openspec/` holds a spec for every behavior and the history of each change. `openspec/config.yaml` defines the words the app uses, such as Scene and Purpose.
+- `AGENTS.md` lists the rules the code follows, written for coding agents and useful for people too.
+- `docs/` is the website, a single page that GitHub Pages serves from main.
+- `tools/music-render/` renders the music Scenes from `prototypes/music/` and `prototypes/techno/`.
+- `scripts/` holds the release, recordings, credits and scan scripts, with their tests in `scripts/tests/`.
 
 ## Licenses
 
-- Everything except the rendered music and the app icon: MIT, in [LICENSE](LICENSE).
-- Rendered music in the six music folders of `Resources/Audio/`: CC0 1.0, in [AUDIO-LICENSE](AUDIO-LICENSE).
-- Recordings: each keeps its own license, listed in [CREDITS](CREDITS).
-- The name Tunerr and the app icon are not covered by either license. See [NOTICE](NOTICE).
-
-A contribution is licensed like the folder it goes to: code and other files under MIT, rendered music audio under CC0 1.0.
+- The code and everything else in the repository, except the rendered music and the app icon: MIT, in [LICENSE](LICENSE).
+- The rendered music in the six music folders of `Resources/Audio/`: CC0 1.0, in [AUDIO-LICENSE](AUDIO-LICENSE).
+- The recordings: each keeps its own license, listed in [CREDITS](CREDITS).
+- Sparkle, in the Mac app from GitHub: its own license, in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
+- The name Tunerr and the app icon are covered by none of these. See [NOTICE](NOTICE).

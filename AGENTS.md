@@ -20,6 +20,8 @@ Tunerr is an ambient soundscape app for iPhone and Mac. On the Mac it is a menu 
 - `scripts/` holds the scripts for the recordings, the pre-publish scan, the credits, the links into `.private/`, the public cut, the Swift check and the CI jobs. Their tests are in `scripts/tests/`. To run the tests, run `python3 -I -m unittest discover scripts/tests`.
 - `Config/` holds `Signing.xcconfig`, the signing defaults of both apps, and `release.env`, the values that the release scripts read. None of these values is a secret.
 - `.github/workflows/ci.yml` holds the CI. Its jobs run `scripts/ci-build-test.sh` and `scripts/ci-public-scan.sh`. `.github/workflows/rule-guard.yml` runs `scripts/ci-rule-files.sh` from the base branch for each pull request.
+- `.github/ISSUE_TEMPLATE/` holds the bug form and the idea form. `.github/readme/` holds the images that only the README shows.
+- `README.md` is the product page for people: what Tunerr does, where to get it, feedback and the licenses. `CONTRIBUTING.md` holds the build for people, the private repository and the release overview. Do not put build commands in `README.md`. Tunerr takes no pull requests.
 - `prototypes/music/` and `prototypes/techno/` hold the music prototypes that `tools/music-render/` reads. The other prototypes, `research/` and `showcases/` are in the private repository. See "Private repository".
 - All prototypes and showcases are reference material. Do not copy their code into the app.
 

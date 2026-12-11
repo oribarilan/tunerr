@@ -148,18 +148,22 @@ The public `AGENTS.md` and `CONTRIBUTING.md` SHALL each have a section about the
 - **THEN** the section states that the recordings are other people's work under CC0 and CC BY, and that the project does not publish them as source, also where the license would allow it
 
 ### Requirement: Contributor guide
-The public repository SHALL hold `CONTRIBUTING.md`. It SHALL point to the build and test commands in `AGENTS.md` and state the lint rule. It SHALL name the licenses: MIT for everything except the music audio, CC0 for the music audio, the name and the icon held by the owner as `NOTICE` states, and the recordings under their own licenses. It SHALL explain how to propose a change as an OpenSpec change under `openspec/changes/`.
+The public repository SHALL hold `CONTRIBUTING.md`. It SHALL tell people how to report a bug and suggest an idea through the issue templates in `.github/ISSUE_TEMPLATE/`, and SHALL state that Tunerr takes no pull requests and that a fork is welcome under the licenses. It SHALL hold the commands to build both apps and run the core tests, and SHALL state the lint rule. `AGENTS.md` SHALL keep the full list of commands. It SHALL name the licenses: MIT for everything except the music audio, CC0 for the music audio, the name and the icon held by the owner as `NOTICE` states, and the recordings under their own licenses.
 
-#### Scenario: Propose a change
-- **WHEN** a contributor wants to add a scene
-- **THEN** `CONTRIBUTING.md` tells them to propose an OpenSpec change under `openspec/changes/` and to run the lint and the core tests before a pull request
+#### Scenario: Report a bug
+- **WHEN** a person wants to report a bug
+- **THEN** `CONTRIBUTING.md` links the bug template, and the template asks what happened, which app, the device, the system version and the Tunerr version
 
-### Requirement: Contribution license
-`CONTRIBUTING.md` SHALL state that a contribution takes the license of the folder it goes to: MIT for code and other files, CC0 1.0 for rendered music audio.
+#### Scenario: Offer a change
+- **WHEN** a person wants to add a scene
+- **THEN** `CONTRIBUTING.md` tells them that Tunerr takes no pull requests, that an idea issue is the way to suggest it, and that they can fork the code under the licenses
 
-#### Scenario: New music audio
-- **WHEN** a contributor adds rendered audio to a music folder
-- **THEN** `CONTRIBUTING.md` tells them that the audio is under CC0 1.0
+### Requirement: Product README
+`README.md` SHALL open with the app icon, the name, the tagline "Silence is overrated.", a link to the website and an animated image of the app. It SHALL say what the app does, where to get it, where to send feedback and which licenses apply. It SHALL link `CONTRIBUTING.md` for the build. The images that only the README shows SHALL live in `.github/readme/`.
+
+#### Scenario: First visit
+- **WHEN** a person opens the repository on GitHub
+- **THEN** the README shows the icon, the name, the tagline and the app before any build command
 
 ### Requirement: No personal data in public docs
 `README.md`, `AGENTS.md` and `CONTRIBUTING.md` SHALL hold no personal detail of the owner and no team id. The pre-publish scan SHALL check them like every other file.
