@@ -27,7 +27,19 @@ public struct TuneSection: View {
                         }
                     }
                 }
-                heading("Elements")
+                HStack(alignment: .firstTextBaseline) {
+                    heading("Elements")
+                    Spacer()
+                    Button("Reset") { model.resetToDefaults() }
+                        .buttonStyle(.plain)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(model.atDefaults ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.tint))
+                        .disabled(model.atDefaults)
+                        .padding(.trailing, 6)
+                        .help("Bring back the default levels of \(model.scene.title)")
+                        .accessibilityLabel("Reset to defaults")
+                        .accessibilityIdentifier("tuneReset")
+                }
                 group {
                     let elements = model.scene.elements.filter(\.inTune)
                     ForEach(elements, id: \.id) { element in

@@ -132,6 +132,28 @@ final class PlayerUITests: XCTestCase {
         XCTAssertTrue(wait(until: !app.buttons["undo"].exists, timeout: 7))
     }
 
+    func testResetBringsBackTheDefaultsWithUndo() {
+        app.buttons["play"].tap()
+        app.buttons["tune"].tap()
+        let elements = ["wind", "stream", "birds", "woodpecker"]
+        let defaults = elements.map(volume)
+        let reset = app.buttons["tuneReset"]
+        XCTAssertFalse(reset.isEnabled)
+
+        app.buttons["remix"].tap()
+        XCTAssertTrue(wait(until: reset.isEnabled, timeout: 2))
+        let remixed = elements.map(volume)
+        reset.tap()
+
+        XCTAssertEqual(elements.map(volume), defaults)
+        XCTAssertFalse(reset.isEnabled)
+        XCTAssertEqual(app.buttons["undo"].label, "Undo reset")
+        app.buttons["undo"].tap()
+
+        XCTAssertEqual(elements.map(volume), remixed)
+        XCTAssertTrue(reset.isEnabled)
+    }
+
     func testTuneShowsTheElementRowsAndTheirControls() {
         app.buttons["play"].tap()
         app.buttons["tune"].tap()

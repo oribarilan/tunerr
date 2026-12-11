@@ -55,11 +55,12 @@ struct TunerrMenu: View {
         .overlay(alignment: .top) {
             // The offer comes and goes outside any transaction, also when it expires, so it animates here.
             ZStack {
-                if playback.canUndoRemix {
-                    UndoOffer(playback: playback).padding(.top, MenuLayout.cardHeight - 40).transition(.opacity)
+                if let message = playback.undoMessage {
+                    UndoOffer(playback: playback, message: message).padding(.top, MenuLayout.cardHeight - 40)
+                        .transition(.opacity)
                 }
             }
-            .animation(animation, value: playback.canUndoRemix)
+            .animation(animation, value: playback.undoMessage)
         }
         .onGeometryChange(for: Double.self) {
             $0.size.height
@@ -247,24 +248,25 @@ struct UpdateLine: View {
     }
 }
 
-/// "Remixed" with Undo, while Remix offers it. Command-Z also undoes.
+/// "Remixed" or "Back to defaults" with Undo, while Remix or Reset offers it. Command-Z also undoes.
 struct UndoOffer: View {
     let playback: ScenePlayback
+    let message: String
 
     var body: some View {
         HStack(spacing: 8) {
-            Text("Remixed").padding(.leading, 10)
-            Button("Undo") { playback.undoRemix() }
+            Text(message).padding(.leading, 10)
+            Button("Undo") { playback.undo() }
                 .keyboardShortcut("z", modifiers: .command)
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
-                .help("Undo Remix (⌘Z)")
-                .accessibilityLabel("Undo remix")
+                .help("Undo (⌘Z)")
+                .accessibilityLabel(playback.undoLabel)
         }
         .font(.system(size: 13, weight: .medium))
         .padding(4)
         .background(.regularMaterial, in: Capsule())
         .shadow(color: .black.opacity(0.2), radius: 8, y: 3)
-        .onAppear { AccessibilityNotification.Announcement("Remixed").post() }
+        .task(id: message) { AccessibilityNotification.Announcement(message).post() }
     }
 }

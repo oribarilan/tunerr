@@ -71,9 +71,9 @@ public struct PlayerScreen: View {
                     if let failure = model.failure {
                         toast(failure, action: "Try again", identifier: "retry") { model.retry() }
                     }
-                    if model.remixUndo != nil {
-                        toast("Remixed", action: "Undo", actionLabel: "Undo remix", identifier: "undo") {
-                            model.undoRemix()
+                    if let offer = model.undoOffer {
+                        toast(offer.message, action: "Undo", actionLabel: offer.actionLabel, identifier: "undo") {
+                            model.undo()
                         }
                     }
                 }
@@ -249,7 +249,7 @@ public struct PlayerScreen: View {
         .padding(4)
         .background(Color(white: 0.12).opacity(0.75), in: Capsule())
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .onAppear { AccessibilityNotification.Announcement(message).post() }
+        .task(id: message) { AccessibilityNotification.Announcement(message).post() }
     }
 }
 

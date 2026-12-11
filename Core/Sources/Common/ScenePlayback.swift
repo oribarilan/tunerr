@@ -187,7 +187,7 @@ public final class ScenePlayback {
         model?.setOverallVolume(volume)
     }
 
-    // MARK: Timer and Remix
+    // MARK: Timer, Remix and Undo
 
     /// The whole minutes left on the sleep timer. Nil while no timer runs.
     public var timerMinutesLeft: Int? { model?.snapshot.timerMinutesLeft }
@@ -208,12 +208,16 @@ public final class ScenePlayback {
         model?.remix()
     }
 
-    /// True while Remix offers Undo.
-    public var canUndoRemix: Bool { model?.remixUndo != nil }
+    /// The toast's message while Remix or Reset offers Undo, else nil.
+    public var undoMessage: String? { model?.undoOffer?.message }
 
-    /// Brings back the Volumes and the Section from before the Remix.
-    public func undoRemix() {
-        model?.undoRemix()
+    /// The Undo button's VoiceOver label.
+    public var undoLabel: String { model?.undoOffer?.actionLabel ?? "Undo" }
+
+    /// Takes back the last Remix or Reset: the Volumes and the Section from before a Remix, or the tuning from before a
+    /// Reset.
+    public func undo() {
+        model?.undo()
     }
 
     /// Fades the Scene out over about a second and closes it. The next launch opens it again.

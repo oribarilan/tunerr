@@ -88,12 +88,41 @@ extension SystemNowPlaying {
         let section = model.snapshot.section
 
         playback.remix()
-        #expect(try await waitUntil { playback.canUndoRemix })
-        playback.undoRemix()
+        #expect(try await waitUntil { playback.undoMessage == "Remixed" })
+        playback.undo()
 
         #expect(try await waitUntil { model.controls == before })
-        #expect(!playback.canUndoRemix)
+        #expect(playback.undoMessage == nil)
         #expect(try await waitUntil { model.snapshot.section == section })
+        await playback.stop()
+    }
+
+    @Test(.needsRecordings, .enabled(if: hasAudioOutput, "Needs an audio output device"))
+    func resetBringsBackTheDefaultsAndUndoTakesItBack() async throws {
+        let playback = silentPlayback()
+        await playback.start("forest")
+        let model = try #require(playback.model)
+        let defaults = model.controls
+        model.setPurpose(.focus)
+
+        model.resetToDefaults()
+        #expect(model.atDefaults)
+        #expect(playback.undoMessage == nil, "A Reset with nothing to reset offers no Undo")
+
+        model.setControl(.volume, of: "birds", to: 0.1)
+        let changed = model.controls
+        #expect(!model.atDefaults)
+        model.resetToDefaults()
+
+        #expect(model.controls == defaults)
+        #expect(model.atDefaults)
+        #expect(model.purpose == .focus)
+        #expect(playback.undoMessage == "Back to defaults")
+        #expect(playback.undoLabel == "Undo reset")
+
+        playback.undo()
+        #expect(model.controls == changed)
+        #expect(playback.undoMessage == nil)
         await playback.stop()
     }
 

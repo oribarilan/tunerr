@@ -13,6 +13,13 @@ struct TuneView: View {
             HStack {
                 Text("Tune").font(.headline).accessibilityAddTraits(.isHeader)
                 Spacer()
+                Button("Reset") { model.resetToDefaults() }
+                    .opacity(model.atDefaults ? 0.4 : 0.78)
+                    .disabled(model.atDefaults)
+                    .padding(.trailing, 18)
+                    .accessibilityLabel("Reset to defaults")
+                    .accessibilityHint("Brings back the default levels of \(model.scene.title)")
+                    .accessibilityIdentifier("tuneReset")
                 Button("Done") { model.setTuning(false) }
                     .font(.body.weight(.semibold))
                     .accessibilityLabel("Close Tune")

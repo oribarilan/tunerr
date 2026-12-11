@@ -8,7 +8,7 @@ import os
 /// The state of the player screen. It sends each change to the `ScenePlayer` and shows its snapshots.
 @MainActor @Observable
 final class PlayerModel {
-    /// How long Remix offers Undo.
+    /// How long Remix and Reset offer Undo.
     static let undoSeconds = 5.0
     private static let restCheck = Duration.milliseconds(250)
     private static let log = Logger(subsystem: "app.tunerr", category: "Player")
@@ -24,8 +24,8 @@ final class PlayerModel {
     private(set) var overallVolume = 1.0
     private(set) var fastForward = false
     private(set) var panel = Panel(at: PlayerModel.now)
-    /// Set while Remix offers Undo.
-    private(set) var remixUndo: RemixUndo?
+    /// Set while Remix or Reset offers Undo.
+    private(set) var undoOffer: UndoOffer?
     /// True when the system paused the Scene, as for a call, until it plays again.
     private(set) var pausedBySystem = false
     /// A short message when the sound could not start or stopped on its own. The screen shows it with a way to retry.
@@ -109,7 +109,7 @@ final class PlayerModel {
 
     private func updateRest() {
         let held =
-            purposeMenuOpen || timerMenuOpen || testPanelOpen || remixUndo != nil || failure != nil
+            purposeMenuOpen || timerMenuOpen || testPanelOpen || undoOffer != nil || failure != nil
             || voiceOverRunning || saveOpen
         panel.update(at: Self.now, playing: playing, held: held)
     }
@@ -320,24 +320,74 @@ final class PlayerModel {
         Task.immediate {
             let result = await player.remix()
             controls = result.controls
-            offerUndo(result.undo)
+            offerUndo(.remix(result.undo))
         }
     }
 
-    func undoRemix() {
-        guard let undo = remixUndo else { return }
-        offerUndo(nil)
-        Task.immediate { controls = await player.undo(undo) }
+    // MARK: Reset
+
+    /// True when every Control and user Dial has the Scene's default value.
+    var atDefaults: Bool { changes.values.isEmpty }
+
+    /// Brings back the Scene's default Controls and user Dials, with Undo for `undoSeconds`. The Purpose, the overall
+    /// volume and the Section stay as they are.
+    func resetToDefaults() {
+        let before = changes
+        guard !before.values.isEmpty else { return }
+        setTuning(player.defaultTuning)
+        offerUndo(.reset(before))
     }
 
-    private func offerUndo(_ undo: RemixUndo?) {
-        remixUndo = undo
+    // MARK: Undo
+
+    /// Takes back the last Remix or Reset while it offers Undo.
+    func undo() {
+        guard let offer = undoOffer else { return }
+        offerUndo(nil)
+        switch offer {
+        case .remix(let undo):
+            Task.immediate { controls = await player.undo(undo) }
+        case .reset(let before):
+            setTuning(before.applied(to: player.defaultTuning))
+        }
+    }
+
+    private func setTuning(_ tuning: SceneTuning) {
+        controls = tuning.controls
+        userDials = tuning.userDials
+        Task.immediate { await player.setTuning(tuning) }
+    }
+
+    private func offerUndo(_ offer: UndoOffer?) {
+        undoOffer = offer
         undoTask?.cancel()
-        guard undo != nil else { return }
+        guard offer != nil else { return }
         undoTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(Self.undoSeconds))
             guard !Task.isCancelled else { return }
-            self?.remixUndo = nil
+            self?.undoOffer = nil
+        }
+    }
+}
+
+/// What Undo takes back: a Remix, or a Reset with the changes from before it.
+enum UndoOffer {
+    case remix(RemixUndo)
+    case reset(SceneChanges)
+
+    /// The toast's message.
+    var message: String {
+        switch self {
+        case .remix: "Remixed"
+        case .reset: "Back to defaults"
+        }
+    }
+
+    /// The Undo button's VoiceOver label.
+    var actionLabel: String {
+        switch self {
+        case .remix: "Undo remix"
+        case .reset: "Undo reset"
         }
     }
 }
