@@ -7,14 +7,11 @@ import SwiftUI
 public struct HorizonCard<Heading: View>: View {
     private let playback: ScenePlayback
     private let heading: Heading
-    private let moving: Bool
     @Environment(\.colorScheme) private var scheme
 
-    /// `heading` sits over the name, in the name's ink, such as the Mac's Purpose menu. The art moves only while
-    /// `moving` is true and the Scene plays, so a hidden card costs nothing.
-    public init(playback: ScenePlayback, moving: Bool = true, @ViewBuilder heading: () -> Heading) {
+    /// `heading` sits over the name, in the name's ink, such as the Mac's Purpose menu.
+    public init(playback: ScenePlayback, @ViewBuilder heading: () -> Heading) {
         self.playback = playback
-        self.moving = moving
         self.heading = heading()
     }
 
@@ -23,9 +20,7 @@ public struct HorizonCard<Heading: View>: View {
             let art = SceneArt.of(
                 model.scene.id, purpose: model.purpose, look: PlayerLook(sleep: false, scheme: scheme))
             ZStack(alignment: .topLeading) {
-                CardArt(
-                    art: art, scene: model.scene.id, events: model.snapshot.events, playing: model.playing && moving,
-                    pace: model.landPace)
+                CardArt(art: art, scene: model.scene.id)
                 words(model, ink: art.skyInk)
                 playButton(model, art: art)
                     .position(x: MenuLayout.playX, y: MenuLayout.crest - MenuLayout.playAboveCrest)
@@ -73,53 +68,37 @@ public struct HorizonCard<Heading: View>: View {
     }
 }
 
-/// The card's art: the player's art scaled down so that the land fills the lower half of the card, with the near
-/// crest under the play button. The first frame shows a still image from `CardArtCache`, so the card is complete at
-/// once; while the Scene plays, the moving art takes over a moment later, unless Reduce Motion is on.
+/// The card's art: a still frame of the player's art from `CardArtCache`, scaled down so that the land fills the lower
+/// half of the card, with the near crest under the play button. The art does not move: at the card's size the motion
+/// draws poorly, so the card stays complete and calm.
 struct CardArt: View {
     var art: SceneArt
     var scene: String
-    var events: [String: Int]
-    var playing: Bool
-    var pace = LandPace()
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
-    @State private var shown = false
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             if let image = CardArtCache.image(scene: scene, art: art, scale: displayScale) {
                 Image(decorative: image, scale: displayScale)
             }
-            if shown, playing, !reduceMotion {
-                Self.scaled(art: art, events: events, playing: true, pace: pace)
-            }
         }
         .frame(width: MenuLayout.cardWidth, height: MenuLayout.cardHeight, alignment: .topLeading)
-        // Each time the art starts moving, as when the menu opens on a playing Scene, the still image shows first.
-        .task(id: playing) {
-            shown = false
-            guard playing else { return }
-            try? await Task.sleep(for: .milliseconds(100))
-            if !Task.isCancelled { shown = true }
-        }
         .accessibilityHidden(true)
     }
 
     /// How much the phone's art shrinks in the card: the land box fills `MenuLayout.landShare` of its height.
     static let scale = MenuLayout.cardHeight * MenuLayout.landShare / SceneArtSettings.landHeight
 
-    /// The player's art laid out on a screen as large as the card divided by `scale`, then scaled into the card. The
-    /// width stretches, so the land reads as a wide horizon, and the details stand `MenuLayout.cardDetailScale` times
-    /// larger. Nothing is flattened before the scale-down, so the moving art should be as sharp as the still image;
-    /// that holds off screen, and on screen it follows from how a compositing group draws.
-    static func scaled(art: SceneArt, events: [String: Int], playing: Bool, pace: LandPace = LandPace()) -> some View {
+    /// The player's art at rest, laid out on a screen as large as the card divided by `scale`, then scaled into the
+    /// card. The width stretches, so the land reads as a wide horizon, and the details stand
+    /// `MenuLayout.cardDetailScale` times larger. Nothing is flattened before the scale-down, so the image stays sharp.
+    static func scaled(art: SceneArt) -> some View {
         let size = CGSize(width: MenuLayout.cardWidth / scale, height: MenuLayout.cardHeight / scale)
         var art = art.withDetails(scaledBy: MenuLayout.cardDetailScale)
         art.wordsBottom = MenuLayout.cardWordsBottom / scale
         return PlayerArt(
             art: art, size: size, lift: 0,
-            crest: MenuLayout.crest / scale, events: events, playing: playing, pace: pace,
+            crest: MenuLayout.crest / scale, events: [:], playing: false,
             panelAnimation: nil, crestX: MenuLayout.playX / MenuLayout.cardWidth
         )
         .frame(width: size.width, height: size.height)
@@ -154,7 +133,7 @@ enum CardArtCache {
         lastScale = scale
         let key = Key(scene: scene, purpose: art.purpose, look: art.look, scale: scale)
         if let image = images[key] { return image }
-        let renderer = ImageRenderer(content: CardArt.scaled(art: art, events: [:], playing: false))
+        let renderer = ImageRenderer(content: CardArt.scaled(art: art))
         renderer.scale = scale
         guard let image = renderer.cgImage else { return nil }
         images[key] = image

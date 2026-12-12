@@ -1,5 +1,7 @@
 import AppKit
 import Common
+import PlayerLayout
+import SwiftUI
 import Testing
 
 @testable import Tunerr
@@ -50,6 +52,29 @@ struct MenuPanelTests {
         #expect(menu.isVisible)
         #expect(menu.frame.height < full - 100)
         #expect(menu.frame.height > 1)
+        menu.close()
+    }
+
+    /// A section that opens grows the panel downward, and the content above it stays where it is. Content that took
+    /// its new height while the panel was still short was clipped at the top, so the whole menu jumped up and slid back.
+    @Test(.enabled(if: !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion, "Reduce Motion skips the growing"))
+    func aSectionThatOpensKeepsTheContentAtTheTop() async throws {
+        let menu = try makeMenu()
+        open(menu)
+        await waitUntil { menu.frame.height > 200 }
+        let animation = Animation.easeInOut(duration: MenuLayout.sectionSeconds)
+        withAnimation(animation) { menu.model.state.scenesClicked() }
+        let short = menu.frame.height
+        await waitUntil { menu.frame.height < short - 100 }
+        try await Task.sleep(for: .milliseconds(500))
+        try #require(menu.frame.height < short - 100)
+
+        withAnimation(animation) { menu.model.state.scenesClicked() }
+        // While the panel grows, the content is already at its full height, with its top at the panel's top.
+        await waitUntil { menu.host.frame.height > menu.frame.height + 50 }
+        let content = try #require(menu.host.superview)
+        #expect(menu.host.frame.height > menu.frame.height + 50)
+        #expect(menu.host.frame.maxY == content.bounds.maxY)
         menu.close()
     }
 

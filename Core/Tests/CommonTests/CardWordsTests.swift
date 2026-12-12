@@ -21,7 +21,7 @@ enum CardWords {
     /// The card's art, as `CardArt` draws it while the Scene plays.
     @MainActor
     static func image(_ art: SceneArt) throws -> Rendered {
-        let view = CardArt.scaled(art: art, events: [:], playing: false)
+        let view = CardArt.scaled(art: art)
         return try Rendered(
             view.environment(\.colorScheme, art.look.scheme),
             size: CGSize(width: MenuLayout.cardWidth, height: MenuLayout.cardHeight))

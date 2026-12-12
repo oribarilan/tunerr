@@ -27,7 +27,7 @@ struct TunerrMenu: View {
                 }
             }
             if catalog?.scene(playback.sceneID) != nil {
-                HorizonCard(playback: playback, moving: model.visible) {
+                HorizonCard(playback: playback) {
                     PurposeMenu(playback: playback, catalog: catalog, style: .card, animation: animation)
                 }
                 VolumeSlider(playback: playback)
@@ -78,19 +78,25 @@ struct TunerrMenu: View {
         .onChange(of: playback.purpose) { model.state.select(row: SceneListRow.firstScene(in: rows), rows: rows.count) }
     }
 
+    /// Tune and Scenes replace each other without overlap: the old section goes at once and the new one fades in, so
+    /// two lists never show on top of each other while the panel grows.
     @ViewBuilder
     private var section: some View {
+        let swap = AnyTransition.asymmetric(insertion: .opacity, removal: .identity)
         if model.state.section == .tune {
-            TuneSection(playback: playback)
+            TuneSection(playback: playback).transition(swap)
         } else if model.state.section == .scenes {
-            if let catalog {
-                ScenesSection(
-                    playback: playback, catalog: catalog, rows: rows, collapsed: collapsedKinds,
-                    selection: model.state.selection, pick: pick,
-                    toggle: toggleFold)
-            } else {
-                Text("The scenes could not load.").foregroundStyle(.secondary).padding(8)
+            Group {
+                if let catalog {
+                    ScenesSection(
+                        playback: playback, catalog: catalog, rows: rows, collapsed: collapsedKinds,
+                        selection: model.state.selection, pick: pick,
+                        toggle: toggleFold)
+                } else {
+                    Text("The scenes could not load.").foregroundStyle(.secondary).padding(8)
+                }
             }
+            .transition(swap)
         }
     }
 

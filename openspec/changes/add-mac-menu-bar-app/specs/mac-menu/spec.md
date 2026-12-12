@@ -42,6 +42,20 @@ The top of the menu SHALL show the current scene's horizon card: the Purpose sky
 - **WHEN** the user opens the menu for the first time
 - **THEN** the menu shows the line "Silence is overrated.", the Scenes section and no card
 
+### Requirement: Sections open in place
+When Tune or Scenes opens, closes or replaces the other, the card, the volume slider and the control row SHALL stay where they are, and the menu SHALL grow or shrink at its bottom edge. When one section replaces the other, the old section SHALL go at once and the new one SHALL fade in, so that the two never show on top of each other. The owner asked for this on 2026-12-11.
+
+#### Scenario: Switch from Tune to Scenes
+- **WHEN** Tune is open and the user clicks Scenes
+- **THEN** the card and the row do not move, Tune goes at once, and the scene list fades in as the menu grows
+
+### Requirement: Still card art
+The card SHALL show a still frame of the scene's art, also while the scene plays, because the art's motion draws poorly at the card's size. The owner chose this on 2026-12-11.
+
+#### Scenario: Playing scene
+- **WHEN** the Forest plays and the menu is open
+- **THEN** the card shows the Forest's art without motion
+
 ### Requirement: Volume slider
 Directly under the card, the menu SHALL always show a full-width slider for the open scene's overall volume, with `speaker.fill` at the leading end and `speaker.wave.3.fill` at the trailing end, as the Sound slider in Control Center. It SHALL change the overall volume of the scene-player spec while the scene keeps playing. VoiceOver SHALL read it as "Volume" with the value as a percent. With no card, it SHALL not show.
 

@@ -148,7 +148,7 @@ private func windowTop(_ art: SceneArt, screenHeight: Double) throws -> Double {
     @Test func theCardDrawsTheWallBehindItsWords() throws {
         let art = try windowArt("lofi", wordsBottom: nil)
         let card = CGSize(width: MenuLayout.cardWidth, height: MenuLayout.cardHeight)
-        let image = try Rendered(CardArt.scaled(art: art, events: [:], playing: false), size: card)
+        let image = try Rendered(CardArt.scaled(art: art), size: card)
         let wall = art.paper(0)
 
         #expect(near(image.color(x: 150, y: Int(MenuLayout.cardWordsBottom) - 2), wall, within: 0.06))

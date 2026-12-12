@@ -9,7 +9,9 @@ import SwiftUI
 @MainActor
 final class MenuPanelController: NSObject, NSWindowDelegate {
     private let panel = MenuPanel()
-    private let host: NSHostingView<TunerrMenu>
+    /// The menu's content at the height it reports, pinned to the panel's top edge. While the panel grows, its bottom
+    /// edge reveals the content; the content never moves.
+    let host: NSHostingView<TunerrMenu>
     let model: MenuModel
     private let playback: ScenePlayback
     private let catalog: SceneCatalog?
@@ -66,7 +68,7 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
         background.layer?.cornerRadius = MenuLayout.panelCorner
         background.layer?.masksToBounds = true
         host.frame = background.bounds
-        host.autoresizingMask = [.width, .height]
+        host.autoresizingMask = [.width, .minYMargin]
         background.addSubview(host)
         panel.contentView = background
         panel.delegate = self
@@ -101,7 +103,6 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
         model.state.startRow = SceneListRow.firstScene(in: model.rows(catalog, playback.purpose))
         model.state.menuOpened(playing: playback.isPlaying)
         model.opens += 1
-        model.visible = true
         // This layout runs the content's height report at once when the content changed while the panel was closed,
         // so the panel opens at the right height. With no sizing options the host's fittingSize is zero, and the
         // content reports its height only when it changes, so with no change it opens at the last height reported.
@@ -112,6 +113,7 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
                 x: Self.x(under: item, on: screen), y: item.minY - MenuLayout.panelGap - height,
                 width: MenuLayout.width, height: height),
             display: true)
+        pinContent(height: height)
         settled = false
         // An open that needs no fit settles after a moment, so the next section change animates. The moment is long
         // enough for the first geometry report of an open that does need one, such as on the scene list.
@@ -128,7 +130,6 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
     func close() {
         guard panel.isVisible else { return }
         panel.orderOut(nil)
-        model.visible = false
         closedAt = .now
         if let outsideClicks { NSEvent.removeMonitor(outsideClicks) }
         outsideClicks = nil
@@ -175,6 +176,8 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
     private func fit(height: Double) {
         contentHeight = height
         guard panel.isVisible, abs(panel.frame.height - height) > 0.5 else { return }
+        // The content takes its new height at once. Pinned to the top, it does not move while the panel's edge does.
+        pinContent(height: height)
         let animates = settled
         settled = true
         var frame = panel.frame
@@ -199,6 +202,12 @@ final class MenuPanelController: NSObject, NSWindowDelegate {
         }
     }
 
+    /// Sizes the content to `height` with its top at the panel's top edge. The panel clips what is below its bottom.
+    private func pinContent(height: Double) {
+        guard let bounds = panel.contentView?.bounds else { return }
+        host.frame = CGRect(x: 0, y: bounds.maxY - height, width: bounds.width, height: height)
+    }
+
     /// A click in another app closes the menu. A click in one of Tunerr's own windows takes the keyboard from the
     /// panel, which closes it too (`windowDidResignKey`).
     private func watchOutsideClicks() {
@@ -221,8 +230,6 @@ final class MenuModel {
     var state = MenuState()
     /// One more each time the menu opens; the menu takes the keyboard on each.
     var opens = 0
-    /// True while the panel shows. The card's art moves only then.
-    var visible = false
     /// The collapsed groups of the scene list for each Purpose, kept between launches in `defaults`.
     var folds: SceneGroupFolds {
         didSet { defaults.set(folds.stored, forKey: SceneGroupFolds.storageKey) }
